@@ -1,0 +1,2 @@
+== Estado inicial (debe estar sin modificaciones en src/main/java/pe/edu/unsa/calidad/restaurante/domain/ValidadorPago.java)
+revision de la copia de trabajo: r20

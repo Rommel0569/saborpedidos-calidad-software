@@ -1,0 +1,24 @@
+@startuml 03_estados_pedido
+title Diagrama de estados - ciclo de vida del Pedido (reglas 6, 7, 8 y 9)
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+
+[*] --> PENDIENTE : Mesero registra pedido\n[mesa LIBRE, items validos]\n/ mesa = OCUPADA
+PENDIENTE --> EN_PREPARACION : Cocina inicia preparacion\n[rol COCINA]
+EN_PREPARACION --> LISTO : Cocina marca listo\n[rol COCINA]
+LISTO --> ENTREGADO : Mesero confirma entrega\n[rol MESERO]
+ENTREGADO --> CERRADO : Cajero registra cobro\n[rol CAJERO, monto >= total]\n/ mesa = LIBRE
+CERRADO --> [*]
+PENDIENTE --> ANULADO : Mesero anula (CC-01 / RF-25)\n[rol MESERO, solo desde PENDIENTE]\n/ mesa = LIBRE
+ANULADO --> [*]
+
+note right of PENDIENTE
+  Cualquier salto, retroceso o repeticion
+  de estado se rechaza con HTTP 409
+  y no modifica los datos (RF-15).
+end note
+note right of CERRADO
+  Un pedido cerrado no puede
+  modificarse ni cobrarse otra vez.
+end note
+@enduml

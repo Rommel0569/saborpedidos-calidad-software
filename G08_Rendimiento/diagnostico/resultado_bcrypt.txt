@@ -1,0 +1,1 @@
+BCrypt (factor 10): 50.2 ms por comparacion (promedio de 40)

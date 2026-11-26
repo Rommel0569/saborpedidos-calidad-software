@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MaquinaEstados.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.domain</a> &gt; <span class="el_source">MaquinaEstados.java</span></div><h1>MaquinaEstados.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.domain;
+
+import pe.edu.unsa.calidad.restaurante.model.EstadoPedido;
+import pe.edu.unsa.calidad.restaurante.model.Rol;
+
+/**
+ * RF-12..RF-15, RF-19 (cada transicion queda en el historial) y RF-25 (CC-01):
+ * flujo PENDIENTE -&gt; EN_PREPARACION -&gt; LISTO -&gt; ENTREGADO -&gt; CERRADO, o PENDIENTE -&gt; ANULADO.
+ * Reglas 6, 7, 8 y 9. El cierre solo lo produce el cobro (servicio de pagos), no el endpoint de estado.
+ */
+public final class MaquinaEstados {
+
+    private MaquinaEstados() { }
+
+    /** Siguiente estado en el orden estricto; CERRADO no tiene siguiente. */
+    public static EstadoPedido siguiente(EstadoPedido actual) {
+<span class="fc bfc" id="L17" title="All 5 branches covered.">        return switch (actual) {</span>
+<span class="fc" id="L18">            case PENDIENTE -&gt; EstadoPedido.EN_PREPARACION;</span>
+<span class="fc" id="L19">            case EN_PREPARACION -&gt; EstadoPedido.LISTO;</span>
+<span class="fc" id="L20">            case LISTO -&gt; EstadoPedido.ENTREGADO;</span>
+<span class="fc" id="L21">            case ENTREGADO -&gt; EstadoPedido.CERRADO;</span>
+<span class="fc" id="L22">            case CERRADO, ANULADO -&gt; null;</span>
+        };
+    }
+
+    /** Rol autorizado para ejecutar la transicion hacia el estado indicado (regla 7). */
+    public static Rol rolResponsable(EstadoPedido destino) {
+<span class="fc bfc" id="L28" title="All 4 branches covered.">        return switch (destino) {</span>
+<span class="fc" id="L29">            case EN_PREPARACION, LISTO -&gt; Rol.COCINA;</span>
+<span class="fc" id="L30">            case ENTREGADO, ANULADO -&gt; Rol.MESERO;</span>
+<span class="fc" id="L31">            case CERRADO -&gt; Rol.CAJERO;</span>
+<span class="fc" id="L32">            case PENDIENTE -&gt; null;</span>
+        };
+    }
+
+    /**
+     * Valida una transicion solicitada por un usuario via cambio de estado.
+     *
+     * @throws ReglaNegocioException 409 si no respeta el flujo, 403 si el rol no corresponde
+     */
+    public static void validarTransicion(EstadoPedido actual, EstadoPedido destino, Rol rol) {
+<span class="pc bpc" id="L42" title="2 of 6 branches missed.">        if (actual == null || destino == null || rol == null) {</span>
+<span class="fc" id="L43">            throw ReglaNegocioException.invalida(&quot;Estado o rol no informado&quot;);</span>
+        }
+<span class="fc bfc" id="L45" title="All 4 branches covered.">        if (actual == EstadoPedido.CERRADO || actual == EstadoPedido.ANULADO) {</span>
+<span class="fc" id="L46">            throw ReglaNegocioException.conflicto(&quot;El pedido esta cerrado o anulado y no admite cambios&quot;);</span>
+        }
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (destino == EstadoPedido.CERRADO) {</span>
+<span class="fc" id="L49">            throw ReglaNegocioException.conflicto(&quot;El cierre solo se produce al registrar el cobro&quot;);</span>
+        }
+        // CC-01: la anulacion solo es posible mientras cocina no haya iniciado la preparacion.
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (destino == EstadoPedido.ANULADO) {</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">            if (actual != EstadoPedido.PENDIENTE) {</span>
+<span class="fc" id="L54">                throw ReglaNegocioException.conflicto(</span>
+                        &quot;Solo se puede anular un pedido PENDIENTE (estado actual: &quot; + actual + &quot;)&quot;);
+            }
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        } else if (siguiente(actual) != destino) {</span>
+<span class="fc" id="L58">            throw ReglaNegocioException.conflicto(</span>
+                    &quot;Transicion no permitida: &quot; + actual + &quot; -&gt; &quot; + destino
+<span class="fc" id="L60">                            + &quot; (el siguiente estado valido es &quot; + siguiente(actual) + &quot;)&quot;);</span>
+        }
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        if (rolResponsable(destino) != rol) {</span>
+<span class="fc" id="L63">            throw ReglaNegocioException.prohibida(</span>
+                    &quot;El rol &quot; + rol + &quot; no puede registrar el estado &quot; + destino);
+        }
+<span class="fc" id="L66">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

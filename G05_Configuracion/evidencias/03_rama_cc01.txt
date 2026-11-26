@@ -1,0 +1,145 @@
+$ s desarrollador copy svn://localhost/restaurante/trunk svn://localhost/restaurante/branches/cc-01-anulacion -m r12: rama para el cambio CC-01 (anulacion de pedidos PENDIENTES) creada desde trunk@11
+Committing transaction...
+Committed revision 12.
+(codigo de salida: 0)
+
+$ s desarrollador checkout svn://localhost/restaurante/branches/cc-01-anulacion /c/Users/USER/Documents/CALIDADLAB+/wc-cc01
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\png
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\png\01_casos_de_uso.png
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\png\02_clases.png
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\png\03_estados_pedido.png
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\png\04_secuencia_registrar_pedido.png
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\png\05_actividad_flujo_completo.png
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\png\06_secuencia_preparacion_entrega.png
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\png\07_secuencia_cobro.png
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\png\08_arquitectura.png
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\png\09_modelo_datos.png
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\uml
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\uml\01_casos_de_uso.puml
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\uml\02_clases.puml
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\uml\03_estados_pedido.puml
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\uml\04_secuencia_registrar_pedido.puml
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\uml\05_actividad_flujo_completo.puml
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\uml\06_secuencia_preparacion_entrega.puml
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\uml\07_secuencia_cobro.puml
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\uml\08_arquitectura.puml
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G03_Analisis\uml\09_modelo_datos.puml
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G04_Dimensionamiento
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G04_Dimensionamiento\G04_Estimacion_Restaurante.xlsx
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G04_Dimensionamiento\generar_libro.py
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento\plan
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento\plan\carga.jmx
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento\plan\estabilidad.jmx
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento\plan\estres.jmx
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento\plan\humo.jmx
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento\plan\pico.jmx
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento\scripts
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento\scripts\ejecutar-escenario.ps1
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento\scripts\ejecutar-todos.ps1
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento\scripts\generar_jmx.py
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\G08_Rendimiento\scripts\monitor.ps1
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\README.md
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\pom.xml
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\RestauranteApplication.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\config
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\DatosDemo.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\SecurityConfig.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\CalculadoraImportes.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\ReglaNegocioException.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\ValidadorPago.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\ValidadorPedido.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\DetallePedido.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\EstadoMesa.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\EstadoPedido.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\EventoAuditoria.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\HistorialEstado.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Mesa.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Pago.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Pedido.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Producto.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Rol.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Usuario.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\EventoAuditoriaRepository.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\HistorialEstadoRepository.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\MesaRepository.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\PagoRepository.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\PedidoRepository.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\ProductoRepository.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\UsuarioRepository.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\service
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\AuditoriaService.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\CatalogoService.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\PagoService.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\PedidoService.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\ReporteService.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\UsuarioService.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\web
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\web\ApiController.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\java\pe\edu\unsa\calidad\restaurante\web\UiController.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\application-carga.properties
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\application-postgres.properties
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\application.properties
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\static
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\static\css
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\static\css\app.css
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\templates
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\templates\acceso-denegado.html
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\templates\admin.html
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\templates\caja.html
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\templates\cocina.html
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\templates\fragments.html
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\templates\login.html
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\templates\mesero.html
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\templates\pedido-nuevo.html
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\templates\reportes.html
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\main\resources\templates\usuarios.html
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\CalculadoraImportesTest.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\ValidadoresTest.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\service
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\service\CatalogoUsuarioServiceTest.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\service\PagoReporteServiceTest.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\service\PedidoServiceTest.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\web
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\AceptacionWebIT.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\resources
+A    C:\Users\USER\Documents\CALIDADLAB+\wc-cc01\producto\src\test\resources\application-test.properties
+Checked out revision 12.
+(codigo de salida: 0)
+
+$ s desarrollador log -v -l 1 svn://localhost/restaurante/branches/cc-01-anulacion
+------------------------------------------------------------------------
+r12 | desarrollador | 2026-11-23 20:43:17 -0500 (lun., 23 nov. 2026) | 1 line
+Changed paths:
+   A /branches/cc-01-anulacion (from /trunk:11)
+
+r12: rama para el cambio CC-01 (anulacion de pedidos PENDIENTES) creada desde trunk@11
+------------------------------------------------------------------------
+(codigo de salida: 0)
+

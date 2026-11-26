@@ -1,0 +1,247 @@
+$ s desarrollador commit -m r17: CC-01 (RF-25) anulacion de pedidos PENDIENTES: estado ANULADO, transicion PENDIENTE->ANULADO solo MESERO, libera la mesa, boton en pantalla, pruebas PU-59..PU-64 y SE-12 .
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\EstadoPedido.java
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\PedidoService.java
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\web\UiController.java
+Sending        producto\src\main\resources\static\css\app.css
+Sending        producto\src\main\resources\templates\mesero.html
+Sending        producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+Sending        producto\src\test\java\pe\edu\unsa\calidad\restaurante\service\PedidoServiceTest.java
+Sending        producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\AceptacionWebIT.java
+Transmitting file data .........done
+Committing transaction...
+Committed revision 17.
+(codigo de salida: 0)
+
+### ESTADO ANTERIOR (evidencia): version de la rama y de trunk de MaquinaEstados.validarTransicion
+$ s desarrollador update .
+Updating '.':
+At revision 17.
+(codigo de salida: 0)
+
+### SINCRONIZAR la rama con trunk (svn merge ^/trunk) -> se espera CONFLICTO en MaquinaEstados.java
+$ s desarrollador merge --accept postpone svn://localhost/restaurante/trunk .
+--- Merging r12 through r17 into '.':
+A    producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCache.java
+U    producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\SecurityConfig.java
+U    producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\ConcurrenciaIT.java
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\RespaldoPersistenciaIT.java
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\config
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCacheTest.java
+U    producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\SeguridadApiIT.java
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\CapturasPantallasIT.java
+U    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+--- Recording mergeinfo for merge of r12 through r17 into '.':
+ U   .
+(codigo de salida: 0)
+
+$ s desarrollador status
+ M      .
+A  +    producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCache.java
+M       producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\SecurityConfig.java
+M       producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\ConcurrenciaIT.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\RespaldoPersistenciaIT.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\config
+M       producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\SeguridadApiIT.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\CapturasPantallasIT.java
+M       producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+### NOTA: la primera sincronizacion (merge de trunk r12-r17 en la rama) se fusiono SIN conflicto porque las ediciones no coincidian en lineas. Se descarta (svn revert) para demostrar un conflicto real.
+$ s desarrollador revert -R .
+Reverted '.'
+Reverted 'producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java'
+Reverted 'producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\CapturasPantallasIT.java'
+Reverted 'producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\SeguridadApiIT.java'
+Reverted 'producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java'
+Reverted 'producto\src\test\java\pe\edu\unsa\calidad\restaurante\ConcurrenciaIT.java'
+Reverted 'producto\src\test\java\pe\edu\unsa\calidad\restaurante\RespaldoPersistenciaIT.java'
+Reverted 'producto\src\test\java\pe\edu\unsa\calidad\restaurante\config'
+Reverted 'producto\src\test\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCacheTest.java'
+Reverted 'producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\SecurityConfig.java'
+Reverted 'producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCache.java'
+Reverted 'producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java'
+(codigo de salida: 0)
+
+$ s desarrollador commit -m r18: CC-01 documenta la rama de anulacion en el comentario de cabecera de MaquinaEstados producto/src/main/java/pe/edu/unsa/calidad/restaurante/domain/MaquinaEstados.java
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+Transmitting file data .done
+Committing transaction...
+Committed revision 18.
+(codigo de salida: 0)
+
+$ s desarrollador commit -m r19: trunk documenta en MaquinaEstados la relacion con el historial (RF-19) en el mismo comentario de cabecera producto/src/main/java/pe/edu/unsa/calidad/restaurante/domain/MaquinaEstados.java
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+Transmitting file data .done
+Committing transaction...
+Committed revision 19.
+(codigo de salida: 0)
+
+### SINCRONIZAR la rama con trunk (svn merge ^/trunk): ahora SI hay conflicto en la misma linea
+$ s desarrollador update .
+Updating '.':
+At revision 19.
+(codigo de salida: 0)
+
+$ s desarrollador merge --accept postpone svn://localhost/restaurante/trunk .
+--- Merging r12 through r19 into '.':
+A    producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCache.java
+U    producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\SecurityConfig.java
+C    producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\ConcurrenciaIT.java
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\RespaldoPersistenciaIT.java
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\config
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCacheTest.java
+U    producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\SeguridadApiIT.java
+A    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\CapturasPantallasIT.java
+U    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+--- Recording mergeinfo for merge of r12 through r19 into '.':
+ U   .
+Summary of conflicts:
+  Text conflicts: 1
+(codigo de salida: 0)
+
+$ s desarrollador status
+ M      .
+A  +    producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCache.java
+M       producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\SecurityConfig.java
+C       producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+?       producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java.merge-left.r11
+?       producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java.merge-right.r19
+?       producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java.working
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\ConcurrenciaIT.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\RespaldoPersistenciaIT.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\config
+M       producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\SeguridadApiIT.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\CapturasPantallasIT.java
+M       producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+Summary of conflicts:
+  Text conflicts: 1
+(codigo de salida: 0)
+
+### CONTENIDO CON MARCAS DE CONFLICTO
+package pe.edu.unsa.calidad.restaurante.domain;
+
+import pe.edu.unsa.calidad.restaurante.model.EstadoPedido;
+import pe.edu.unsa.calidad.restaurante.model.Rol;
+
+/**
+<<<<<<< .working
+ * RF-12..RF-15 y RF-25 (CC-01): flujo PENDIENTE -> EN_PREPARACION -> LISTO -> ENTREGADO -> CERRADO, o PENDIENTE -> ANULADO.
+||||||| .merge-left.r11
+ * RF-12, RF-13, RF-14, RF-15: flujo PENDIENTE -> EN_PREPARACION -> LISTO -> ENTREGADO -> CERRADO.
+=======
+ * RF-12, RF-13, RF-14, RF-15 y RF-19 (cada transicion queda en el historial): flujo PENDIENTE -> EN_PREPARACION -> LISTO -> ENTREGADO -> CERRADO.
+>>>>>>> .merge-right.r19
+ * Reglas 6, 7, 8 y 9. El cierre solo lo produce el cobro (servicio de pagos), no el endpoint de estado.
+ */
+public final class MaquinaEstados {
+
+    private MaquinaEstados() { }
+
+    /** Siguiente estado en el orden estricto; CERRADO no tiene siguiente. */
+    public static EstadoPedido siguiente(EstadoPedido actual) {
+        return switch (actual) {
+            case PENDIENTE -> EstadoPedido.EN_PREPARACION;
+            case EN_PREPARACION -> EstadoPedido.LISTO;
+            case LISTO -> EstadoPedido.ENTREGADO;
+### DECISION: conservar ambas ideas (la rama documenta CC-01/RF-25 y trunk documenta RF-19) en un solo comentario
+/**
+ * RF-12..RF-15, RF-19 (cada transicion queda en el historial) y RF-25 (CC-01):
+ * flujo PENDIENTE -> EN_PREPARACION -> LISTO -> ENTREGADO -> CERRADO, o PENDIENTE -> ANULADO.
+ * Reglas 6, 7, 8 y 9. El cierre solo lo produce el cobro (servicio de pagos), no el endpoint de estado.
+ */
+public final class MaquinaEstados {
+
+$ s desarrollador resolve --accept working producto/src/main/java/pe/edu/unsa/calidad/restaurante/domain/MaquinaEstados.java
+Merge conflicts in 'producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java' marked as resolved.
+(codigo de salida: 0)
+
+$ s desarrollador status
+ M      .
+A  +    producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCache.java
+M       producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\SecurityConfig.java
+M       producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\ConcurrenciaIT.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\RespaldoPersistenciaIT.java
+A  +    producto\src\test\java\pe\edu\unsa\calidad\restaurante\config
+M       producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+### Verificar el resultado: pruebas tras la resolucion
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in pe.edu.unsa.calidad.restaurante.service.PedidoServiceTest
+[INFO] Tests run: 73, Failures: 0, Errors: 0, Skipped: 0
+[INFO] All coverage checks have been met.
+[INFO] BUILD SUCCESS
+$ s desarrollador commit -m r20: sincronizacion de la rama con trunk (r12-r19) con el conflicto de MaquinaEstados resuelto conservando ambas ideas; DEF-08/DEF-09: espera de navegacion robusta en las pruebas Selenium .
+Sending        .
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCache.java
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\SecurityConfig.java
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\ConcurrenciaIT.java
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\RespaldoPersistenciaIT.java
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\config
+Sending        producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\SeguridadApiIT.java
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\CapturasPantallasIT.java
+Sending        producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+Transmitting file data ....done
+Committing transaction...
+Committed revision 20.
+(codigo de salida: 0)
+
+### REINTEGRAR la rama cc-01-anulacion en trunk
+$ s desarrollador update .
+Updating '.':
+At revision 20.
+(codigo de salida: 0)
+
+$ s desarrollador merge svn://localhost/restaurante/branches/cc-01-anulacion .
+--- Merging differences between repository URLs into '.':
+U    producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+U    producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\EstadoPedido.java
+U    producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\PedidoService.java
+U    producto\src\main\java\pe\edu\unsa\calidad\restaurante\web\UiController.java
+U    producto\src\main\resources\static\css\app.css
+U    producto\src\main\resources\templates\mesero.html
+U    producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+U    producto\src\test\java\pe\edu\unsa\calidad\restaurante\service\PedidoServiceTest.java
+U    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\AceptacionWebIT.java
+U    producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+--- Recording mergeinfo for merge between repository URLs into '.':
+ U   .
+(codigo de salida: 0)
+
+$ s desarrollador status
+ M      .
+M       producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+M       producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\EstadoPedido.java
+M       producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\PedidoService.java
+M       producto\src\main\java\pe\edu\unsa\calidad\restaurante\web\UiController.java
+M       producto\src\main\resources\static\css\app.css
+M       producto\src\main\resources\templates\mesero.html
+M       producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+M       producto\src\test\java\pe\edu\unsa\calidad\restaurante\service\PedidoServiceTest.java
+M       producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\AceptacionWebIT.java
+M       producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+(codigo de salida: 0)
+
+$ s desarrollador commit -m r21: reintegracion de la rama cc-01-anulacion en trunk (CC-01 / RF-25 anulacion de pedidos PENDIENTES) .
+Sending        .
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\EstadoPedido.java
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\PedidoService.java
+Sending        producto\src\main\java\pe\edu\unsa\calidad\restaurante\web\UiController.java
+Sending        producto\src\main\resources\static\css\app.css
+Sending        producto\src\main\resources\templates\mesero.html
+Sending        producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+Sending        producto\src\test\java\pe\edu\unsa\calidad\restaurante\service\PedidoServiceTest.java
+Sending        producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\AceptacionWebIT.java
+Sending        producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+Transmitting file data ..........done
+Committing transaction...
+Committed revision 21.
+(codigo de salida: 0)
+

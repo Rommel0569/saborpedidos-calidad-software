@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Caja | SaborPedidos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="layout">
+    <div th:replace="~{fragments :: sidebar('caja')}"></div>
+    <main class="main">
+        <h1>Caja</h1>
+        <div class="sub">Cobro en efectivo de pedidos entregados (P03). Al cobrar se cierra el pedido y se libera la mesa.</div>
+        <div th:replace="~{fragments :: mensajes}"></div>
+        <div class="msg ok" id="msg-cambio" th:if="${cambio != null}" th:text="'Cambio a entregar: S/ ' + ${cambio}"></div>
+        <div class="card">
+            <p class="empty" id="sin-pedidos" th:if="${#lists.isEmpty(pedidos)}">No hay pedidos entregados pendientes de cobro.</p>
+            <table id="tabla-caja" th:unless="${#lists.isEmpty(pedidos)}">
+                <thead><tr><th>#</th><th>Mesa</th><th>Detalle</th><th class="num">Total</th><th>Monto recibido (S/)</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${pedidos}" th:id="'pedido-' + ${p.id}">
+                    <td th:text="${p.id}">1</td>
+                    <td th:text="${p.mesa.numero}">1</td>
+                    <td><span th:each="d, st : ${p.detalles}" th:text="${d.cantidad} + 'x ' + ${d.producto.nombre} + (${st.last} ? '' : ', ')"></span></td>
+                    <td class="num" th:id="'total-' + ${p.id}" th:text="${#numbers.formatDecimal(p.total, 1, 2)}">0.00</td>
+                    <td>
+                        <form class="row" method="post" th:action="@{/caja/pedidos/{id}/cobrar(id=${p.id})}">
+                            <input type="text" inputmode="decimal" style="width:110px" th:id="'recibido-' + ${p.id}" name="monto" placeholder="0.00">
+                            <button class="btn small" type="submit" th:id="'btn-cobrar-' + ${p.id}">Cobrar y cerrar</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

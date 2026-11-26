@@ -1,0 +1,35 @@
+@startuml 08_arquitectura
+!pragma layout smetana
+title Arquitectura monolitica por capas
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam componentStyle rectangle
+
+node "Equipo del usuario" {
+  [Navegador\n(HTML + CSS, Thymeleaf)] as NAV
+}
+node "Servidor de aplicacion (JVM 17)" {
+  component "Spring Security\n(form login, HTTP Basic, roles, CSRF)" as SEC
+  component "Controladores\nUiController / ApiController" as CTRL
+  component "Servicios\nPedido, Pago, Catalogo, Usuario,\nReporte, Auditoria" as SRV
+  component "Dominio\nCalculadora, MaquinaEstados,\nValidadores" as DOM
+  component "Repositorios\nSpring Data JPA" as REP
+}
+database "H2 en archivo (demo/pruebas)\nPostgreSQL (produccion)" as BD
+node "Herramientas de calidad" {
+  [JUnit 5 + Mockito + JaCoCo] as JU
+  [Selenium WebDriver + Chrome] as SE
+  [Apache JMeter 5.6.3] as JM
+}
+
+NAV --> SEC : HTTP
+SEC --> CTRL
+CTRL --> SRV
+SRV --> DOM
+SRV --> REP
+REP --> BD : JDBC
+JU ..> DOM : prueba
+JU ..> SRV : prueba (dobles)
+SE ..> NAV : automatiza
+JM ..> SEC : carga /api/**
+@enduml

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mesas y pedidos | SaborPedidos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="layout">
+    <div th:replace="~{fragments :: sidebar('mesero')}"></div>
+    <main class="main">
+        <h1>Mesas y pedidos</h1>
+        <div class="sub">Seleccione una mesa libre para registrar un pedido (P01) y confirme las entregas (P02).</div>
+        <div th:replace="~{fragments :: mensajes}"></div>
+
+        <div class="card">
+            <h2>Disponibilidad de mesas</h2>
+            <div class="grid mesas" id="mesas">
+                <div class="mesa" th:each="m : ${mesas}" th:id="'mesa-' + ${m.numero}"
+                     th:classappend="${m.estado.name() == 'LIBRE'} ? 'libre' : 'ocupada'">
+                    <strong th:text="'Mesa ' + ${m.numero}">Mesa 1</strong>
+                    <span class="badge" th:classappend="${m.estado.name()}" th:text="${m.estado.name() == 'LIBRE'} ? 'Libre' : 'Ocupada'"
+                          th:id="'estado-mesa-' + ${m.numero}">Libre</span>
+                    <div style="margin-top:10px" th:if="${m.estado.name() == 'LIBRE'}">
+                        <a class="btn small" th:id="'btn-nuevo-' + ${m.numero}" th:href="@{/mesero/nuevo(mesaId=${m.id})}">Nuevo pedido</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Pedidos en curso</h2>
+            <p class="empty" id="sin-pedidos" th:if="${#lists.isEmpty(pedidos)}">No hay pedidos abiertos.</p>
+            <table id="tabla-pedidos" th:unless="${#lists.isEmpty(pedidos)}">
+                <thead><tr><th>#</th><th>Mesa</th><th>Detalle</th><th class="num">Total</th><th>Estado</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${pedidos}" th:id="'pedido-' + ${p.id}">
+                    <td th:text="${p.id}">1</td>
+                    <td th:text="${p.mesa.numero}">1</td>
+                    <td><span th:each="d, st : ${p.detalles}" th:text="${d.cantidad} + 'x ' + ${d.producto.nombre} + (${st.last} ? '' : ', ')"></span></td>
+                    <td class="num" th:text="'S/ ' + ${#numbers.formatDecimal(p.total, 1, 2)}">S/ 0.00</td>
+                    <td><span class="badge" th:classappend="${p.estado.name()}" th:id="'estado-' + ${p.id}" th:text="${p.estado.etiqueta}">Pendiente</span></td>
+                    <td>
+                        <form class="inline" method="post" th:action="@{/mesero/pedidos/{id}/entregar(id=${p.id})}" th:if="${p.estado.name() == 'LISTO'}">
+                            <button class="btn small" type="submit" th:id="'btn-entregar-' + ${p.id}">Confirmar entrega</button>
+                        </form>
+                        <form class="inline" method="post" th:action="@{/mesero/pedidos/{id}/anular(id=${p.id})}" th:if="${p.estado.name() == 'PENDIENTE'}">
+                            <button class="btn sec small" type="submit" th:id="'btn-anular-' + ${p.id}">Anular pedido</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

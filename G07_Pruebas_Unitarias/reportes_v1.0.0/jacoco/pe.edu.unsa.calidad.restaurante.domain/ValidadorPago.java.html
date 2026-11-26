@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ValidadorPago.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.domain</a> &gt; <span class="el_source">ValidadorPago.java</span></div><h1>ValidadorPago.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.domain;
+
+import java.math.BigDecimal;
+import pe.edu.unsa.calidad.restaurante.model.EstadoPedido;
+import pe.edu.unsa.calidad.restaurante.model.Pedido;
+
+/** RF-16 y reglas 8 y 9: condiciones para registrar un cobro. */
+public final class ValidadorPago {
+
+    private ValidadorPago() { }
+
+    public static void validar(Pedido pedido, BigDecimal montoRecibido) {
+<span class="fc bfc" id="L13" title="All 2 branches covered.">        if (pedido == null) {</span>
+<span class="fc" id="L14">            throw ReglaNegocioException.noEncontrada(&quot;El pedido no existe&quot;);</span>
+        }
+<span class="fc bfc" id="L16" title="All 2 branches covered.">        if (pedido.getEstado() == EstadoPedido.CERRADO) {</span>
+<span class="fc" id="L17">            throw ReglaNegocioException.conflicto(&quot;El pedido ya fue cobrado y cerrado&quot;);</span>
+        }
+<span class="fc bfc" id="L19" title="All 2 branches covered.">        if (pedido.getEstado() != EstadoPedido.ENTREGADO) {</span>
+<span class="fc" id="L20">            throw ReglaNegocioException.conflicto(&quot;Solo se puede cobrar un pedido entregado&quot;);</span>
+        }
+<span class="fc bfc" id="L22" title="All 4 branches covered.">        if (montoRecibido == null || montoRecibido.signum() &lt;= 0) {</span>
+<span class="fc" id="L23">            throw ReglaNegocioException.invalida(&quot;El monto recibido debe ser mayor que cero&quot;);</span>
+        }
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        if (montoRecibido.compareTo(pedido.getTotal()) &lt; 0) {</span>
+<span class="fc" id="L26">            throw ReglaNegocioException.invalida(&quot;Monto insuficiente: el total es &quot; + pedido.getTotal());</span>
+        }
+<span class="fc" id="L28">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

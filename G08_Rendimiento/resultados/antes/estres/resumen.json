@@ -1,0 +1,166 @@
+{
+  "etiqueta": "antes",
+  "escenario": "estres",
+  "duracion_s": 539,
+  "global": {
+    "muestras": 26609,
+    "errores": 0,
+    "error_pct": 0.0,
+    "media": 60,
+    "p50": 57,
+    "p90": 73,
+    "p95": 78,
+    "p99": 101,
+    "max": 347,
+    "throughput": 49.3
+  },
+  "transacciones": {
+    "T1 consultar menu": {
+      "muestras": 3841,
+      "errores": 0,
+      "error_pct": 0.0,
+      "media": 59,
+      "p50": 56,
+      "p90": 72,
+      "p95": 76,
+      "p99": 96,
+      "max": 272,
+      "throughput": 7.1
+    },
+    "T2 consultar disponibilidad": {
+      "muestras": 3824,
+      "errores": 0,
+      "error_pct": 0.0,
+      "media": 60,
+      "p50": 57,
+      "p90": 73,
+      "p95": 79,
+      "p99": 104,
+      "max": 227,
+      "throughput": 7.1
+    },
+    "T3 registrar pedido": {
+      "muestras": 3812,
+      "errores": 0,
+      "error_pct": 0.0,
+      "media": 60,
+      "p50": 57,
+      "p90": 74,
+      "p95": 80,
+      "p99": 107,
+      "max": 347,
+      "throughput": 7.1
+    },
+    "T4 iniciar preparacion": {
+      "muestras": 3803,
+      "errores": 0,
+      "error_pct": 0.0,
+      "media": 60,
+      "p50": 57,
+      "p90": 73,
+      "p95": 77,
+      "p99": 106,
+      "max": 191,
+      "throughput": 7.1
+    },
+    "T5 marcar listo": {
+      "muestras": 3785,
+      "errores": 0,
+      "error_pct": 0.0,
+      "media": 60,
+      "p50": 57,
+      "p90": 74,
+      "p95": 79,
+      "p99": 100,
+      "max": 242,
+      "throughput": 7.0
+    },
+    "T6 confirmar entrega": {
+      "muestras": 3776,
+      "errores": 0,
+      "error_pct": 0.0,
+      "media": 60,
+      "p50": 57,
+      "p90": 73,
+      "p95": 78,
+      "p99": 99,
+      "max": 170,
+      "throughput": 7.0
+    },
+    "T7 cobrar y cerrar": {
+      "muestras": 3768,
+      "errores": 0,
+      "error_pct": 0.0,
+      "media": 60,
+      "p50": 57,
+      "p90": 74,
+      "p95": 78,
+      "p99": 97,
+      "max": 206,
+      "throughput": 7.0
+    }
+  },
+  "criticas": {
+    "muestras": 11477,
+    "errores": 0,
+    "error_pct": 0.0,
+    "media": 60,
+    "p50": 57,
+    "p90": 73,
+    "p95": 78,
+    "p99": 102,
+    "max": 347,
+    "throughput": 21.3
+  },
+  "fases": [
+    {
+      "fase": "Nivel 1: 10 usuarios",
+      "muestras": 3090,
+      "errores": 0,
+      "error_pct": 0.0,
+      "media": 67,
+      "p50": 54,
+      "p90": 95,
+      "p95": 113,
+      "p99": 161,
+      "max": 347,
+      "throughput": 17.2
+    },
+    {
+      "fase": "Nivel 2: 25 usuarios",
+      "muestras": 7887,
+      "errores": 0,
+      "error_pct": 0.0,
+      "media": 56,
+      "p50": 55,
+      "p90": 62,
+      "p95": 66,
+      "p99": 77,
+      "max": 96,
+      "throughput": 43.8
+    },
+    {
+      "fase": "Nivel 3: 50 usuarios",
+      "muestras": 15632,
+      "errores": 0,
+      "error_pct": 0.0,
+      "media": 60,
+      "p50": 58,
+      "p90": 74,
+      "p95": 77,
+      "p99": 88,
+      "max": 107,
+      "throughput": 86.8
+    }
+  ],
+  "errores_por_codigo": {},
+  "recursos": {
+    "cpu_media": 13.9,
+    "cpu_max": 25.8,
+    "mem_inicial": 321.0,
+    "mem_final": 460.9,
+    "mem_max": 460.9,
+    "muestras": 108,
+    "nucleos_logicos": 20
+  }
+}

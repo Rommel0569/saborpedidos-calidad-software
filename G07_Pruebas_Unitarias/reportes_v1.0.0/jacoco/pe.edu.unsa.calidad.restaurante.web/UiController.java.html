@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UiController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.web</a> &gt; <span class="el_source">UiController.java</span></div><h1>UiController.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.web;
+
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.security.Principal;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException;
+import pe.edu.unsa.calidad.restaurante.model.*;
+import pe.edu.unsa.calidad.restaurante.service.*;
+
+/** Interfaz web server-side (Thymeleaf). Toda regla se valida de nuevo en los servicios. */
+@Controller
+public class UiController {
+
+    private final PedidoService pedidos;
+    private final PagoService pagos;
+    private final CatalogoService catalogo;
+    private final ReporteService reportes;
+    private final UsuarioService usuarios;
+    private final AuditoriaService auditoria;
+
+    public UiController(PedidoService pedidos, PagoService pagos, CatalogoService catalogo,
+<span class="fc" id="L32">                        ReporteService reportes, UsuarioService usuarios, AuditoriaService auditoria) {</span>
+<span class="fc" id="L33">        this.pedidos = pedidos; this.pagos = pagos; this.catalogo = catalogo;</span>
+<span class="fc" id="L34">        this.reportes = reportes; this.usuarios = usuarios; this.auditoria = auditoria;</span>
+<span class="fc" id="L35">    }</span>
+
+<span class="fc" id="L37">    private Usuario actual(Principal p) { return usuarios.porUsername(p.getName()); }</span>
+
+    private String volver(RedirectAttributes ra, String destino, Runnable accion, String mensajeOk) {
+        try {
+<span class="fc" id="L41">            accion.run();</span>
+<span class="fc" id="L42">            ra.addFlashAttribute(&quot;ok&quot;, mensajeOk);</span>
+<span class="fc" id="L43">        } catch (ReglaNegocioException e) {</span>
+<span class="fc" id="L44">            ra.addFlashAttribute(&quot;error&quot;, e.getMessage());</span>
+<span class="fc" id="L45">        }</span>
+<span class="fc" id="L46">        return &quot;redirect:&quot; + destino;</span>
+    }
+
+    @GetMapping(&quot;/&quot;)
+    public String inicio(Authentication auth) {
+<span class="fc" id="L51">        String rol = auth.getAuthorities().iterator().next().getAuthority();</span>
+<span class="fc bfc" id="L52" title="All 4 branches covered.">        return switch (rol) {</span>
+<span class="fc" id="L53">            case &quot;ROLE_ADMIN&quot; -&gt; &quot;redirect:/admin&quot;;</span>
+<span class="fc" id="L54">            case &quot;ROLE_MESERO&quot; -&gt; &quot;redirect:/mesero&quot;;</span>
+<span class="fc" id="L55">            case &quot;ROLE_COCINA&quot; -&gt; &quot;redirect:/cocina&quot;;</span>
+<span class="fc" id="L56">            default -&gt; &quot;redirect:/caja&quot;;</span>
+        };
+    }
+
+    @GetMapping(&quot;/login&quot;)
+<span class="fc" id="L61">    public String login() { return &quot;login&quot;; }</span>
+
+    @RequestMapping(&quot;/acceso-denegado&quot;)
+    public String denegado(HttpServletResponse resp) {
+<span class="fc" id="L65">        resp.setStatus(403);</span>
+<span class="fc" id="L66">        return &quot;acceso-denegado&quot;;</span>
+    }
+
+    // ---------------- Mesero (P01 y entrega de P02) ----------------
+
+    @GetMapping(&quot;/mesero&quot;)
+    public String mesero(Model m) {
+<span class="fc" id="L73">        m.addAttribute(&quot;mesas&quot;, catalogo.mesas());</span>
+<span class="fc" id="L74">        m.addAttribute(&quot;pedidos&quot;, pedidos.porEstados(</span>
+<span class="fc" id="L75">                List.of(EstadoPedido.PENDIENTE, EstadoPedido.EN_PREPARACION, EstadoPedido.LISTO, EstadoPedido.ENTREGADO)));</span>
+<span class="fc" id="L76">        return &quot;mesero&quot;;</span>
+    }
+
+    @GetMapping(&quot;/mesero/nuevo&quot;)
+    public String nuevo(@RequestParam Long mesaId, Model m, RedirectAttributes ra) {
+<span class="fc" id="L81">        Mesa mesa = catalogo.mesas().stream().filter(x -&gt; x.getId().equals(mesaId)).findFirst().orElse(null);</span>
+<span class="pc bpc" id="L82" title="2 of 4 branches missed.">        if (mesa == null || mesa.getEstado() != EstadoMesa.LIBRE) {</span>
+<span class="nc" id="L83">            ra.addFlashAttribute(&quot;error&quot;, &quot;La mesa seleccionada no esta disponible&quot;);</span>
+<span class="nc" id="L84">            return &quot;redirect:/mesero&quot;;</span>
+        }
+<span class="fc" id="L86">        m.addAttribute(&quot;mesa&quot;, mesa);</span>
+<span class="fc" id="L87">        m.addAttribute(&quot;menu&quot;, catalogo.menuActivo());</span>
+<span class="fc" id="L88">        m.addAttribute(&quot;clave&quot;, UUID.randomUUID().toString());</span>
+<span class="fc" id="L89">        return &quot;pedido-nuevo&quot;;</span>
+    }
+
+    @PostMapping(&quot;/mesero/pedidos&quot;)
+    public String crear(@RequestParam Long mesaId, @RequestParam String clave,
+                        @RequestParam Map&lt;String, String&gt; params, Principal p, RedirectAttributes ra) {
+<span class="fc" id="L95">        List&lt;PedidoService.ItemSolicitud&gt; items = new java.util.ArrayList&lt;&gt;();</span>
+        try {
+<span class="fc bfc" id="L97" title="All 2 branches covered.">            for (Map.Entry&lt;String, String&gt; e : params.entrySet()) {</span>
+<span class="fc bfc" id="L98" title="All 4 branches covered.">                if (e.getKey().startsWith(&quot;cantidad_&quot;) &amp;&amp; !e.getValue().isBlank()) {</span>
+<span class="fc" id="L99">                    int cant = Integer.parseInt(e.getValue().trim());</span>
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">                    if (cant != 0) {</span>
+<span class="fc" id="L101">                        items.add(new PedidoService.ItemSolicitud(Long.parseLong(e.getKey().substring(9)), cant));</span>
+                    }
+                }
+<span class="fc" id="L104">            }</span>
+<span class="fc" id="L105">            Pedido ped = pedidos.crear(mesaId, items, clave, actual(p));</span>
+<span class="fc" id="L106">            ra.addFlashAttribute(&quot;ok&quot;, &quot;Pedido #&quot; + ped.getId() + &quot; registrado. Total S/ &quot; + ped.getTotal());</span>
+<span class="fc" id="L107">            return &quot;redirect:/mesero&quot;;</span>
+<span class="fc" id="L108">        } catch (NumberFormatException e) {</span>
+<span class="fc" id="L109">            ra.addFlashAttribute(&quot;error&quot;, &quot;Las cantidades deben ser numeros enteros&quot;);</span>
+<span class="fc" id="L110">        } catch (ReglaNegocioException e) {</span>
+<span class="fc" id="L111">            ra.addFlashAttribute(&quot;error&quot;, e.getMessage());</span>
+<span class="fc" id="L112">        }</span>
+<span class="fc" id="L113">        return &quot;redirect:/mesero/nuevo?mesaId=&quot; + mesaId;</span>
+    }
+
+    /** CC-01 (RF-25): anular un pedido que sigue PENDIENTE; la mesa queda libre. */
+    @PostMapping(&quot;/mesero/pedidos/{id}/anular&quot;)
+    public String anular(@PathVariable Long id, Principal p, RedirectAttributes ra) {
+<span class="fc" id="L119">        return volver(ra, &quot;/mesero&quot;,</span>
+<span class="fc" id="L120">                () -&gt; pedidos.cambiarEstado(id, EstadoPedido.ANULADO, actual(p)), &quot;Pedido #&quot; + id + &quot; anulado. Mesa liberada&quot;);</span>
+    }
+
+    @PostMapping(&quot;/mesero/pedidos/{id}/entregar&quot;)
+    public String entregar(@PathVariable Long id, Principal p, RedirectAttributes ra) {
+<span class="fc" id="L125">        return volver(ra, &quot;/mesero&quot;,</span>
+<span class="fc" id="L126">                () -&gt; pedidos.cambiarEstado(id, EstadoPedido.ENTREGADO, actual(p)), &quot;Pedido #&quot; + id + &quot; entregado&quot;);</span>
+    }
+
+    // ---------------- Cocina (P02) ----------------
+
+    @GetMapping(&quot;/cocina&quot;)
+    public String cocina(Model m) {
+<span class="fc" id="L133">        m.addAttribute(&quot;pedidos&quot;, pedidos.porEstados(List.of(EstadoPedido.PENDIENTE, EstadoPedido.EN_PREPARACION)));</span>
+<span class="fc" id="L134">        return &quot;cocina&quot;;</span>
+    }
+
+    @PostMapping(&quot;/cocina/pedidos/{id}/avanzar&quot;)
+    public String avanzar(@PathVariable Long id, @RequestParam EstadoPedido destino, Principal p, RedirectAttributes ra) {
+<span class="fc" id="L139">        return volver(ra, &quot;/cocina&quot;, () -&gt; pedidos.cambiarEstado(id, destino, actual(p)),</span>
+<span class="fc" id="L140">                &quot;Pedido #&quot; + id + &quot; actualizado a &quot; + destino.getEtiqueta());</span>
+    }
+
+    // ---------------- Caja (P03) ----------------
+
+    @GetMapping(&quot;/caja&quot;)
+    public String caja(Model m) {
+<span class="fc" id="L147">        m.addAttribute(&quot;pedidos&quot;, pedidos.porEstados(List.of(EstadoPedido.ENTREGADO)));</span>
+<span class="fc" id="L148">        return &quot;caja&quot;;</span>
+    }
+
+    @PostMapping(&quot;/caja/pedidos/{id}/cobrar&quot;)
+    public String cobrar(@PathVariable Long id, @RequestParam String monto, Principal p, RedirectAttributes ra) {
+        BigDecimal valor;
+        try {
+<span class="fc" id="L155">            valor = new BigDecimal(monto.trim().replace(',', '.'));</span>
+<span class="nc" id="L156">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L157">            ra.addFlashAttribute(&quot;error&quot;, &quot;El monto recibido no es un numero valido&quot;);</span>
+<span class="nc" id="L158">            return &quot;redirect:/caja&quot;;</span>
+<span class="fc" id="L159">        }</span>
+<span class="fc" id="L160">        return volver(ra, &quot;/caja&quot;, () -&gt; {</span>
+<span class="fc" id="L161">            Pago pago = pagos.cobrar(id, valor, actual(p));</span>
+<span class="fc" id="L162">            ra.addFlashAttribute(&quot;cambio&quot;, pago.getCambio());</span>
+<span class="fc" id="L163">        }, &quot;Pedido #&quot; + id + &quot; cobrado y cerrado. Mesa liberada&quot;);</span>
+    }
+
+    // ---------------- Administracion ----------------
+
+    @GetMapping(&quot;/admin&quot;)
+    public String admin(Model m) {
+<span class="fc" id="L170">        m.addAttribute(&quot;productos&quot;, catalogo.menuCompleto());</span>
+<span class="fc" id="L171">        m.addAttribute(&quot;mesas&quot;, catalogo.mesas());</span>
+<span class="fc" id="L172">        return &quot;admin&quot;;</span>
+    }
+
+    @PostMapping(&quot;/admin/productos&quot;)
+    public String crearProducto(@RequestParam String nombre, @RequestParam String precio,
+                                @RequestParam String categoria, Principal p, RedirectAttributes ra) {
+        BigDecimal valor;
+        try {
+<span class="fc" id="L180">            valor = new BigDecimal(precio.trim().replace(',', '.'));</span>
+<span class="nc" id="L181">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L182">            ra.addFlashAttribute(&quot;error&quot;, &quot;El precio no es un numero valido&quot;);</span>
+<span class="nc" id="L183">            return &quot;redirect:/admin&quot;;</span>
+<span class="fc" id="L184">        }</span>
+<span class="fc" id="L185">        return volver(ra, &quot;/admin&quot;, () -&gt; catalogo.crearProducto(nombre, valor, categoria, p.getName()),</span>
+                &quot;Producto creado&quot;);
+    }
+
+    @PostMapping(&quot;/admin/productos/{id}/activo&quot;)
+    public String activarProducto(@PathVariable Long id, @RequestParam boolean activo, Principal p, RedirectAttributes ra) {
+<span class="nc" id="L191">        return volver(ra, &quot;/admin&quot;, () -&gt; catalogo.cambiarActivo(id, activo, p.getName()), &quot;Producto actualizado&quot;);</span>
+    }
+
+    @PostMapping(&quot;/admin/mesas&quot;)
+    public String crearMesa(@RequestParam int numero, Principal p, RedirectAttributes ra) {
+<span class="nc" id="L196">        return volver(ra, &quot;/admin&quot;, () -&gt; catalogo.crearMesa(numero, p.getName()), &quot;Mesa &quot; + numero + &quot; creada&quot;);</span>
+    }
+
+    @GetMapping(&quot;/admin/usuarios&quot;)
+    public String usuariosVista(Model m) {
+<span class="fc" id="L201">        m.addAttribute(&quot;usuarios&quot;, usuarios.listar());</span>
+<span class="fc" id="L202">        m.addAttribute(&quot;roles&quot;, Rol.values());</span>
+<span class="fc" id="L203">        return &quot;usuarios&quot;;</span>
+    }
+
+    @PostMapping(&quot;/admin/usuarios&quot;)
+    public String crearUsuario(@RequestParam String username, @RequestParam String password,
+                               @RequestParam String nombre, @RequestParam Rol rol, Principal p, RedirectAttributes ra) {
+<span class="nc" id="L209">        return volver(ra, &quot;/admin/usuarios&quot;, () -&gt; usuarios.crear(username, password, nombre, rol, p.getName()),</span>
+                &quot;Usuario creado&quot;);
+    }
+
+    @PostMapping(&quot;/admin/usuarios/{id}/activo&quot;)
+    public String activarUsuario(@PathVariable Long id, @RequestParam boolean activo, Principal p, RedirectAttributes ra) {
+<span class="nc" id="L215">        return volver(ra, &quot;/admin/usuarios&quot;, () -&gt; usuarios.cambiarActivo(id, activo, p.getName()),</span>
+                &quot;Usuario actualizado&quot;);
+    }
+
+    @GetMapping(&quot;/admin/reportes&quot;)
+    public String reportes(@RequestParam(required = false) LocalDate desde,
+                           @RequestParam(required = false) LocalDate hasta, Model m) {
+<span class="fc bfc" id="L222" title="All 2 branches covered.">        LocalDate d = desde != null ? desde : LocalDate.now();</span>
+<span class="fc bfc" id="L223" title="All 2 branches covered.">        LocalDate h = hasta != null ? hasta : LocalDate.now();</span>
+<span class="fc" id="L224">        m.addAttribute(&quot;desde&quot;, d);</span>
+<span class="fc" id="L225">        m.addAttribute(&quot;hasta&quot;, h);</span>
+        try {
+<span class="fc" id="L227">            m.addAttribute(&quot;reporte&quot;, reportes.ventas(d, h));</span>
+<span class="nc" id="L228">        } catch (ReglaNegocioException e) {</span>
+<span class="nc" id="L229">            m.addAttribute(&quot;error&quot;, e.getMessage());</span>
+<span class="fc" id="L230">        }</span>
+<span class="fc" id="L231">        m.addAttribute(&quot;eventos&quot;, auditoria.ultimos());</span>
+<span class="fc" id="L232">        return &quot;reportes&quot;;</span>
+    }
+
+    /** RF-22: exportacion CSV del mismo filtro consultado. */
+    @GetMapping(&quot;/admin/reportes/csv&quot;)
+    public void csv(@RequestParam LocalDate desde, @RequestParam LocalDate hasta, HttpServletResponse resp)
+            throws IOException {
+<span class="nc" id="L239">        ReporteService.ReporteVentas r = reportes.ventas(desde, hasta);</span>
+<span class="nc" id="L240">        resp.setContentType(&quot;text/csv; charset=UTF-8&quot;);</span>
+<span class="nc" id="L241">        resp.setHeader(&quot;Content-Disposition&quot;, &quot;attachment; filename=ventas_&quot; + desde + &quot;_&quot; + hasta + &quot;.csv&quot;);</span>
+<span class="nc" id="L242">        StringBuilder sb = new StringBuilder(&quot;pago_id,pedido_id,fecha,total,cajero\n&quot;);</span>
+<span class="nc bnc" id="L243" title="All 2 branches missed.">        for (Pago g : r.pagos()) {</span>
+<span class="nc" id="L244">            sb.append(g.getId()).append(',').append(g.getPedido().getId()).append(',')</span>
+<span class="nc" id="L245">              .append(g.getFecha()).append(',').append(g.getTotal()).append(',')</span>
+<span class="nc" id="L246">              .append(g.getCajero().getUsername()).append('\n');</span>
+<span class="nc" id="L247">        }</span>
+<span class="nc" id="L248">        sb.append(&quot;TOTAL,&quot;).append(r.cantidadPedidos()).append(&quot;,,&quot;).append(r.totalVentas()).append(&quot;,\n&quot;);</span>
+<span class="nc" id="L249">        resp.getWriter().write(sb.toString());</span>
+<span class="nc" id="L250">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

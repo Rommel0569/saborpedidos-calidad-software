@@ -1,0 +1,12 @@
+@startsalt M01_login
+{+
+  <b>SaborPedidos
+  Sistema de gestion de pedidos
+  ==
+  Usuario     | "                    "
+  Contrasena  | "********            "
+  [  Ingresar  ]
+  ~~
+  <color:red>Credenciales invalidas (solo si falla)
+}
+@endsalt

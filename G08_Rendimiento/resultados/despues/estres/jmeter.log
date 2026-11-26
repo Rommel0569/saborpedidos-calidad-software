@@ -1,0 +1,343 @@
+2026-11-23 21:31:20,654 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-11-23 21:31:20,669 INFO o.a.j.JMeter: Loading user properties from: C:\Users\USER\Documents\CALIDADLAB+\tools\apache-jmeter-5.6.3\bin\user.properties
+2026-11-23 21:31:20,670 INFO o.a.j.JMeter: Loading system properties from: C:\Users\USER\Documents\CALIDADLAB+\tools\apache-jmeter-5.6.3\bin\system.properties
+2026-11-23 21:31:20,670 INFO o.a.j.JMeter: Setting JMeter property: jmeter=.save.saveservice.timestamp_format=yyyy-MM-dd HH:mm:ss
+2026-11-23 21:31:20,670 INFO o.a.j.JMeter: Setting JMeter property: jmeter=.reportgenerator.overall_granularity=5000
+2026-11-23 21:31:20,675 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-11-23 21:31:20,675 INFO o.a.j.JMeter: Version 5.6.3
+2026-11-23 21:31:20,675 INFO o.a.j.JMeter: java.version=17.0.12
+2026-11-23 21:31:20,675 INFO o.a.j.JMeter: java.vm.name=Java HotSpot(TM) 64-Bit Server VM
+2026-11-23 21:31:20,675 INFO o.a.j.JMeter: os.name=Windows 11
+2026-11-23 21:31:20,675 INFO o.a.j.JMeter: os.arch=amd64
+2026-11-23 21:31:20,675 INFO o.a.j.JMeter: os.version=10.0
+2026-11-23 21:31:20,675 INFO o.a.j.JMeter: file.encoding=Cp1252
+2026-11-23 21:31:20,675 INFO o.a.j.JMeter: java.awt.headless=true
+2026-11-23 21:31:20,675 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-11-23 21:31:20,675 INFO o.a.j.JMeter: Available Processors =20
+2026-11-23 21:31:20,681 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-11-23 21:31:20,681 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-11-23 21:31:20,681 INFO o.a.j.JMeter: JMeterHome=C:\Users\USER\Documents\CALIDADLAB+\tools\apache-jmeter-5.6.3
+2026-11-23 21:31:20,681 INFO o.a.j.JMeter: user.dir  =C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento
+2026-11-23 21:31:20,682 INFO o.a.j.JMeter: PWD       =C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento
+2026-11-23 21:31:20,686 INFO o.a.j.JMeter: IP: 192.168.56.1 Name: Rommel FullName: 192.168.56.1
+2026-11-23 21:31:20,695 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\despues\estres\reporte-html'
+2026-11-23 21:31:20,697 INFO o.a.j.s.FileServer: Default base='C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento'
+2026-11-23 21:31:20,698 INFO o.a.j.s.FileServer: Set new base='C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\plan'
+2026-11-23 21:31:20,817 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-11-23 21:31:20,832 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-11-23 21:31:20,834 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-11-23 21:31:20,836 INFO o.a.j.s.SaveService: Loading file: C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\plan\estres.jmx
+2026-11-23 21:31:20,875 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-23 21:31:20,875 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-23 21:31:20,875 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-23 21:31:20,875 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-23 21:31:20,875 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-11-23 21:31:20,875 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-11-23 21:31:20,903 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-11-23 21:31:20,909 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
+2026-11-23 21:31:20,909 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\despues\estres\resultados.jtl
+2026-11-23 21:31:20,909 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: C:\Users\USER\Documents\CALIDADLAB+\tools\apache-jmeter-5.6.3\bin\reportgenerator.properties
+2026-11-23 21:31:20,910 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
+2026-11-23 21:31:20,912 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
+2026-11-23 21:31:20,914 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
+2026-11-23 21:31:20,914 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
+2026-11-23 21:31:20,915 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
+2026-11-23 21:31:20,915 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
+2026-11-23 21:31:20,915 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
+2026-11-23 21:31:20,915 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
+2026-11-23 21:31:20,915 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
+2026-11-23 21:31:20,915 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
+2026-11-23 21:31:20,917 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 21:31:20,917 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 21:31:20,917 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 21:31:20,917 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 21:31:20,917 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 21:31:20,918 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 21:31:20,918 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 21:31:20,918 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 21:31:20,918 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 21:31:20,918 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 21:31:20,918 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
+2026-11-23 21:31:20,918 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
+2026-11-23 21:31:20,918 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
+2026-11-23 21:31:20,919 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
+2026-11-23 21:31:20,919 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
+2026-11-23 21:31:20,919 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
+2026-11-23 21:31:20,930 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-11-23 21:31:20,930 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-11-23 21:31:20,930 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-11-23 21:31:20,933 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-11-23 21:31:20,933 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-11-23 21:31:20,982 INFO o.a.j.JMeter: Running test (1795487480982)
+2026-11-23 21:31:20,991 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Estres nivel 1 - 10 usuarios
+2026-11-23 21:31:20,991 INFO o.a.j.e.StandardJMeterEngine: Starting 10 threads for group Estres nivel 1 - 10 usuarios.
+2026-11-23 21:31:20,991 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-11-23 21:31:20,991 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=10 ramp-up=5 delayedStart=false
+2026-11-23 21:31:20,996 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 1 - 10 usuarios 1-1
+2026-11-23 21:31:21,001 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-11-23 21:31:21,001 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 2 : Estres nivel 2 - 25 usuarios
+2026-11-23 21:31:21,001 INFO o.a.j.e.StandardJMeterEngine: Starting 25 threads for group Estres nivel 2 - 25 usuarios.
+2026-11-23 21:31:21,001 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-11-23 21:31:21,001 INFO o.a.j.t.ThreadGroup: Starting thread group... number=2 threads=25 ramp-up=5 delayedStart=false
+2026-11-23 21:31:21,011 INFO o.a.j.t.ThreadGroup: Started thread group number 2
+2026-11-23 21:31:21,011 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 3 : Estres nivel 3 - 50 usuarios
+2026-11-23 21:31:21,011 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group Estres nivel 3 - 50 usuarios.
+2026-11-23 21:31:21,011 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-11-23 21:31:21,011 INFO o.a.j.t.ThreadGroup: Starting thread group... number=3 threads=50 ramp-up=5 delayedStart=false
+2026-11-23 21:31:21,028 INFO o.a.j.t.ThreadGroup: Started thread group number 3
+2026-11-23 21:31:21,028 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-11-23 21:31:21,496 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 1 - 10 usuarios 1-2
+2026-11-23 21:31:21,509 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = Rommel
+2026-11-23 21:31:21,513 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-11-23 21:31:21,513 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-11-23 21:31:21,513 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-11-23 21:31:21,513 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-11-23 21:31:21,513 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-11-23 21:31:21,995 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 1 - 10 usuarios 1-3
+2026-11-23 21:31:22,492 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 1 - 10 usuarios 1-4
+2026-11-23 21:31:22,992 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 1 - 10 usuarios 1-5
+2026-11-23 21:31:23,492 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 1 - 10 usuarios 1-6
+2026-11-23 21:31:23,992 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 1 - 10 usuarios 1-7
+2026-11-23 21:31:24,507 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 1 - 10 usuarios 1-8
+2026-11-23 21:31:25,005 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 1 - 10 usuarios 1-9
+2026-11-23 21:31:25,495 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 1 - 10 usuarios 1-10
+2026-11-23 21:31:30,092 INFO o.a.j.r.Summariser: summary +    120 in 00:00:09 =   13.2/s Avg:    38 Min:     5 Max:   407 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 21:32:00,026 INFO o.a.j.r.Summariser: summary +    579 in 00:00:30 =   19.3/s Avg:     9 Min:     2 Max:    84 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 21:32:00,026 INFO o.a.j.r.Summariser: summary =    699 in 00:00:39 =   17.9/s Avg:    14 Min:     2 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:32:30,078 INFO o.a.j.r.Summariser: summary +    587 in 00:00:30 =   19.5/s Avg:     4 Min:     1 Max:    27 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 21:32:30,078 INFO o.a.j.r.Summariser: summary =   1286 in 00:01:09 =   18.6/s Avg:     9 Min:     1 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:33:00,163 INFO o.a.j.r.Summariser: summary +    588 in 00:00:30 =   19.5/s Avg:     2 Min:     1 Max:     9 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 21:33:00,164 INFO o.a.j.r.Summariser: summary =   1874 in 00:01:39 =   18.9/s Avg:     7 Min:     1 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:33:30,089 INFO o.a.j.r.Summariser: summary +    588 in 00:00:30 =   19.6/s Avg:     3 Min:     1 Max:    18 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 21:33:30,089 INFO o.a.j.r.Summariser: summary =   2462 in 00:02:09 =   19.1/s Avg:     6 Min:     1 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:34:00,067 INFO o.a.j.r.Summariser: summary +    584 in 00:00:30 =   19.5/s Avg:     3 Min:     1 Max:    30 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 21:34:00,068 INFO o.a.j.r.Summariser: summary =   3046 in 00:02:39 =   19.1/s Avg:     6 Min:     1 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:34:20,510 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 1 - 10 usuarios 1-4
+2026-11-23 21:34:20,526 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 1 - 10 usuarios 1-7
+2026-11-23 21:34:20,526 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 1 - 10 usuarios 1-6
+2026-11-23 21:34:20,527 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 1 - 10 usuarios 1-5
+2026-11-23 21:34:20,543 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 1 - 10 usuarios 1-1
+2026-11-23 21:34:20,543 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 1 - 10 usuarios 1-3
+2026-11-23 21:34:20,715 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 1 - 10 usuarios 1-2
+2026-11-23 21:34:20,810 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 1 - 10 usuarios 1-10
+2026-11-23 21:34:20,904 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 1 - 10 usuarios 1-9
+2026-11-23 21:34:20,983 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 1 - 10 usuarios 1-8
+2026-11-23 21:34:21,013 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-1
+2026-11-23 21:34:21,216 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-2
+2026-11-23 21:34:21,420 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-3
+2026-11-23 21:34:21,625 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-4
+2026-11-23 21:34:21,825 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-5
+2026-11-23 21:34:22,014 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-6
+2026-11-23 21:34:22,217 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-7
+2026-11-23 21:34:22,420 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-8
+2026-11-23 21:34:22,622 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-9
+2026-11-23 21:34:22,810 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-10
+2026-11-23 21:34:23,015 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-11
+2026-11-23 21:34:23,220 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-12
+2026-11-23 21:34:23,409 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-13
+2026-11-23 21:34:23,612 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-14
+2026-11-23 21:34:23,812 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-15
+2026-11-23 21:34:24,015 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-16
+2026-11-23 21:34:24,212 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-17
+2026-11-23 21:34:24,417 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-18
+2026-11-23 21:34:24,607 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-19
+2026-11-23 21:34:24,811 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-20
+2026-11-23 21:34:25,016 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-21
+2026-11-23 21:34:25,218 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-22
+2026-11-23 21:34:25,407 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-23
+2026-11-23 21:34:25,606 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-24
+2026-11-23 21:34:25,808 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 2 - 25 usuarios 2-25
+2026-11-23 21:34:30,020 INFO o.a.j.r.Summariser: summary +    719 in 00:00:30 =   24.0/s Avg:     2 Min:     1 Max:    15 Err:     0 (0.00%) Active: 25 Started: 35 Finished: 10
+2026-11-23 21:34:30,020 INFO o.a.j.r.Summariser: summary =   3765 in 00:03:09 =   19.9/s Avg:     5 Min:     1 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:35:00,070 INFO o.a.j.r.Summariser: summary +   1465 in 00:00:30 =   48.8/s Avg:     2 Min:     1 Max:    10 Err:     0 (0.00%) Active: 25 Started: 35 Finished: 10
+2026-11-23 21:35:00,070 INFO o.a.j.r.Summariser: summary =   5230 in 00:03:39 =   23.9/s Avg:     4 Min:     1 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:35:30,005 INFO o.a.j.r.Summariser: summary +   1467 in 00:00:30 =   49.0/s Avg:     2 Min:     1 Max:    27 Err:     0 (0.00%) Active: 25 Started: 35 Finished: 10
+2026-11-23 21:35:30,005 INFO o.a.j.r.Summariser: summary =   6697 in 00:04:09 =   26.9/s Avg:     4 Min:     1 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:36:00,000 INFO o.a.j.r.Summariser: summary +   1466 in 00:00:30 =   48.9/s Avg:     2 Min:     0 Max:     9 Err:     0 (0.00%) Active: 25 Started: 35 Finished: 10
+2026-11-23 21:36:00,000 INFO o.a.j.r.Summariser: summary =   8163 in 00:04:39 =   29.3/s Avg:     3 Min:     0 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:36:30,052 INFO o.a.j.r.Summariser: summary +   1464 in 00:00:30 =   48.7/s Avg:     3 Min:     0 Max:   132 Err:     0 (0.00%) Active: 25 Started: 35 Finished: 10
+2026-11-23 21:36:30,052 INFO o.a.j.r.Summariser: summary =   9627 in 00:05:09 =   31.1/s Avg:     3 Min:     0 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:37:00,089 INFO o.a.j.r.Summariser: summary +   1474 in 00:00:30 =   49.1/s Avg:     2 Min:     1 Max:    22 Err:     0 (0.00%) Active: 25 Started: 35 Finished: 10
+2026-11-23 21:37:00,089 INFO o.a.j.r.Summariser: summary =  11101 in 00:05:39 =   32.7/s Avg:     3 Min:     0 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:37:20,510 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-1
+2026-11-23 21:37:20,599 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-19
+2026-11-23 21:37:20,599 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-2
+2026-11-23 21:37:20,600 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-15
+2026-11-23 21:37:20,615 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-20
+2026-11-23 21:37:20,630 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-14
+2026-11-23 21:37:20,761 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-22
+2026-11-23 21:37:20,820 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-25
+2026-11-23 21:37:20,820 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-7
+2026-11-23 21:37:20,839 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-9
+2026-11-23 21:37:20,839 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-4
+2026-11-23 21:37:20,864 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-8
+2026-11-23 21:37:20,864 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-23
+2026-11-23 21:37:20,895 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-10
+2026-11-23 21:37:20,910 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-12
+2026-11-23 21:37:20,910 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-13
+2026-11-23 21:37:20,925 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-3
+2026-11-23 21:37:20,926 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-5
+2026-11-23 21:37:20,926 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-6
+2026-11-23 21:37:20,942 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-17
+2026-11-23 21:37:20,974 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-11
+2026-11-23 21:37:20,974 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-18
+2026-11-23 21:37:20,974 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-16
+2026-11-23 21:37:20,990 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-21
+2026-11-23 21:37:20,990 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 2 - 25 usuarios 2-24
+2026-11-23 21:37:21,011 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-1
+2026-11-23 21:37:21,112 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-2
+2026-11-23 21:37:21,212 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-3
+2026-11-23 21:37:21,312 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-4
+2026-11-23 21:37:21,412 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-5
+2026-11-23 21:37:21,512 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-6
+2026-11-23 21:37:21,612 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-7
+2026-11-23 21:37:21,712 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-8
+2026-11-23 21:37:21,811 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-9
+2026-11-23 21:37:21,912 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-10
+2026-11-23 21:37:22,012 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-11
+2026-11-23 21:37:22,112 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-12
+2026-11-23 21:37:22,211 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-13
+2026-11-23 21:37:22,311 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-14
+2026-11-23 21:37:22,412 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-15
+2026-11-23 21:37:22,513 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-16
+2026-11-23 21:37:22,612 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-17
+2026-11-23 21:37:22,713 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-18
+2026-11-23 21:37:22,812 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-19
+2026-11-23 21:37:22,912 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-20
+2026-11-23 21:37:23,013 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-21
+2026-11-23 21:37:23,112 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-22
+2026-11-23 21:37:23,212 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-23
+2026-11-23 21:37:23,312 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-24
+2026-11-23 21:37:23,411 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-25
+2026-11-23 21:37:23,512 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-26
+2026-11-23 21:37:23,612 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-27
+2026-11-23 21:37:23,712 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-28
+2026-11-23 21:37:23,811 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-29
+2026-11-23 21:37:23,911 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-30
+2026-11-23 21:37:24,013 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-31
+2026-11-23 21:37:24,112 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-32
+2026-11-23 21:37:24,211 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-33
+2026-11-23 21:37:24,312 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-34
+2026-11-23 21:37:24,412 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-35
+2026-11-23 21:37:24,512 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-36
+2026-11-23 21:37:24,612 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-37
+2026-11-23 21:37:24,712 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-38
+2026-11-23 21:37:24,812 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-39
+2026-11-23 21:37:24,911 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-40
+2026-11-23 21:37:25,011 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-41
+2026-11-23 21:37:25,123 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-42
+2026-11-23 21:37:25,215 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-43
+2026-11-23 21:37:25,317 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-44
+2026-11-23 21:37:25,415 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-45
+2026-11-23 21:37:25,516 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-46
+2026-11-23 21:37:25,618 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-47
+2026-11-23 21:37:25,717 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-48
+2026-11-23 21:37:25,822 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-49
+2026-11-23 21:37:25,916 INFO o.a.j.t.JMeterThread: Thread started: Estres nivel 3 - 50 usuarios 3-50
+2026-11-23 21:37:30,013 INFO o.a.j.r.Summariser: summary +   1640 in 00:00:30 =   54.8/s Avg:     2 Min:     0 Max:    14 Err:     0 (0.00%) Active: 50 Started: 85 Finished: 35
+2026-11-23 21:37:30,013 INFO o.a.j.r.Summariser: summary =  12741 in 00:06:09 =   34.5/s Avg:     3 Min:     0 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:38:00,015 INFO o.a.j.r.Summariser: summary +   2956 in 00:00:30 =   98.5/s Avg:     1 Min:     0 Max:    20 Err:     0 (0.00%) Active: 50 Started: 85 Finished: 35
+2026-11-23 21:38:00,015 INFO o.a.j.r.Summariser: summary =  15697 in 00:06:39 =   39.3/s Avg:     2 Min:     0 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:38:30,004 INFO o.a.j.r.Summariser: summary +   2938 in 00:00:30 =   98.0/s Avg:     1 Min:     0 Max:    10 Err:     0 (0.00%) Active: 50 Started: 85 Finished: 35
+2026-11-23 21:38:30,005 INFO o.a.j.r.Summariser: summary =  18635 in 00:07:09 =   43.4/s Avg:     2 Min:     0 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:39:00,007 INFO o.a.j.r.Summariser: summary +   2942 in 00:00:30 =   98.1/s Avg:     1 Min:     0 Max:    19 Err:     0 (0.00%) Active: 50 Started: 85 Finished: 35
+2026-11-23 21:39:00,007 INFO o.a.j.r.Summariser: summary =  21577 in 00:07:39 =   47.0/s Avg:     2 Min:     0 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:39:30,013 INFO o.a.j.r.Summariser: summary +   2953 in 00:00:30 =   98.4/s Avg:     1 Min:     0 Max:    20 Err:     0 (0.00%) Active: 50 Started: 85 Finished: 35
+2026-11-23 21:39:30,013 INFO o.a.j.r.Summariser: summary =  24530 in 00:08:09 =   50.2/s Avg:     2 Min:     0 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:40:00,028 INFO o.a.j.r.Summariser: summary +   2939 in 00:00:30 =   97.9/s Avg:     2 Min:     0 Max:    20 Err:     0 (0.00%) Active: 50 Started: 85 Finished: 35
+2026-11-23 21:40:00,028 INFO o.a.j.r.Summariser: summary =  27469 in 00:08:39 =   52.9/s Avg:     2 Min:     0 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:40:20,526 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-22
+2026-11-23 21:40:20,526 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-38
+2026-11-23 21:40:20,526 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-23
+2026-11-23 21:40:20,542 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-49
+2026-11-23 21:40:20,558 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-9
+2026-11-23 21:40:20,558 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-29
+2026-11-23 21:40:20,558 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-18
+2026-11-23 21:40:20,558 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-3
+2026-11-23 21:40:20,558 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-40
+2026-11-23 21:40:20,574 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-50
+2026-11-23 21:40:20,574 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-19
+2026-11-23 21:40:20,574 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-14
+2026-11-23 21:40:20,590 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-33
+2026-11-23 21:40:20,622 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-4
+2026-11-23 21:40:20,622 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-39
+2026-11-23 21:40:20,702 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-16
+2026-11-23 21:40:20,702 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-25
+2026-11-23 21:40:20,718 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-44
+2026-11-23 21:40:20,718 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-26
+2026-11-23 21:40:20,718 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-10
+2026-11-23 21:40:20,718 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-1
+2026-11-23 21:40:20,734 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-46
+2026-11-23 21:40:20,734 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-21
+2026-11-23 21:40:20,750 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-11
+2026-11-23 21:40:20,750 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-20
+2026-11-23 21:40:20,766 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-24
+2026-11-23 21:40:20,766 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-36
+2026-11-23 21:40:20,766 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-6
+2026-11-23 21:40:20,766 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-30
+2026-11-23 21:40:20,782 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-41
+2026-11-23 21:40:20,798 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-42
+2026-11-23 21:40:20,798 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-32
+2026-11-23 21:40:20,798 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-37
+2026-11-23 21:40:20,798 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-12
+2026-11-23 21:40:20,798 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-7
+2026-11-23 21:40:20,798 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-45
+2026-11-23 21:40:20,798 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-31
+2026-11-23 21:40:20,798 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-5
+2026-11-23 21:40:20,798 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-17
+2026-11-23 21:40:20,804 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-15
+2026-11-23 21:40:20,814 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-27
+2026-11-23 21:40:20,814 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-2
+2026-11-23 21:40:20,913 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-13
+2026-11-23 21:40:20,947 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-43
+2026-11-23 21:40:20,947 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-35
+2026-11-23 21:40:20,947 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-34
+2026-11-23 21:40:20,978 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-8
+2026-11-23 21:40:20,978 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-28
+2026-11-23 21:40:20,994 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-47
+2026-11-23 21:40:21,026 INFO o.a.j.t.JMeterThread: Thread finished: Estres nivel 3 - 50 usuarios 3-48
+2026-11-23 21:40:21,026 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-11-23 21:40:21,026 INFO o.a.j.r.Summariser: summary +   2057 in 00:00:21 =   98.0/s Avg:     1 Min:     0 Max:     9 Err:     0 (0.00%) Active: 0 Started: 85 Finished: 85
+2026-11-23 21:40:21,026 INFO o.a.j.r.Summariser: summary =  29526 in 00:09:00 =   54.7/s Avg:     2 Min:     0 Max:   407 Err:     0 (0.00%)
+2026-11-23 21:40:21,026 INFO o.a.j.JMeter: Generating Dashboard
+2026-11-23 21:40:21,026 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
+2026-11-23 21:40:21,058 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
+2026-11-23 21:40:22,090 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
+2026-11-23 21:40:22,090 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
+2026-11-23 21:40:22,090 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
+2026-11-23 21:40:22,090 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
+2026-11-23 21:40:22,107 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
+2026-11-23 21:40:22,107 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
+2026-11-23 21:40:22,107 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
+2026-11-23 21:40:22,107 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
+2026-11-23 21:40:22,464 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
+2026-11-23 21:40:22,464 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
+2026-11-23 21:40:22,464 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
+2026-11-23 21:40:22,464 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 206682 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 442890 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 88578 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 29526 samples
+2026-11-23 21:40:22,671 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 29526 samples produced in 1s 581 ms on channel 0
+2026-11-23 21:40:22,671 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
+2026-11-23 21:40:22,783 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
+2026-11-23 21:40:22,783 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
+2026-11-23 21:40:22,783 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
+2026-11-23 21:40:22,783 INFO o.a.j.r.d.JsonExporter: Checking output folder
+2026-11-23 21:40:22,783 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\despues\estres\reporte-html\statistics.json
+2026-11-23 21:40:22,830 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
+2026-11-23 21:40:22,832 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\despues\estres\reporte-html
+2026-11-23 21:40:23,060 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\despues\estres\reporte-html, creating folder structure
+2026-11-23 21:40:23,060 INFO o.a.j.r.d.TemplateVisitor: Copying folder from 'C:\Users\USER\Documents\CALIDADLAB+\tools\apache-jmeter-5.6.3\bin\report-template' to 'C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\despues\estres\reporte-html', got message: C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\despues\estres\reporte-html, found non empty folder with following content [C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\despues\estres\reporte-html\statistics.json], will be ignored
+2026-11-23 21:40:23,546 INFO o.a.j.JMeter: Dashboard generated

@@ -1,0 +1,25 @@
+@startuml flujo_requisitos
+title Flujo de vida de un requisito (G02)
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam state {
+  BackgroundColor #FFF4E0
+  BorderColor #B5342B
+}
+
+[*] --> Registrado : se identifica (elicitacion / ERS)
+Registrado --> Analizado : se revisa claridad, impacto y criterio de aceptacion
+Analizado --> Aprobado : equipo/docente aceptan e ingresa a la linea base
+Analizado --> Rechazado : fuera de alcance o inviable (con sustento)
+Aprobado --> Implementado : codigo + commit SVN (revision)
+Implementado --> Verificado : pruebas vinculadas aprobadas (JUnit / Selenium / JMeter)
+Verificado --> Cerrado : regresion final y entrega
+Verificado --> Implementado : la prueba falla (se registra defecto y se corrige)
+Rechazado --> Cerrado : se archiva con la decision
+Cerrado --> [*]
+
+note right of Registrado
+  Cada transicion registra
+  fecha, responsable y evidencia.
+end note
+@enduml

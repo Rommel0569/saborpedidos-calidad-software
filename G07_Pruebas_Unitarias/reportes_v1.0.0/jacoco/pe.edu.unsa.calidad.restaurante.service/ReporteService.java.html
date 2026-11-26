@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReporteService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.service</a> &gt; <span class="el_source">ReporteService.java</span></div><h1>ReporteService.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.service;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException;
+import pe.edu.unsa.calidad.restaurante.model.Pago;
+import pe.edu.unsa.calidad.restaurante.repository.PagoRepository;
+
+/** RF-18: reporte consolidado de ventas cerradas por intervalo de fechas. */
+@Service
+public class ReporteService {
+
+<span class="fc" id="L16">    public record ReporteVentas(LocalDate desde, LocalDate hasta, int cantidadPedidos, BigDecimal totalVentas,</span>
+                                List&lt;Pago&gt; pagos) { }
+
+    private final PagoRepository pagos;
+
+<span class="fc" id="L21">    public ReporteService(PagoRepository pagos) { this.pagos = pagos; }</span>
+
+    @Transactional(readOnly = true)
+    public ReporteVentas ventas(LocalDate desde, LocalDate hasta) {
+<span class="pc bpc" id="L25" title="1 of 4 branches missed.">        if (desde == null || hasta == null) {</span>
+<span class="fc" id="L26">            throw ReglaNegocioException.invalida(&quot;Debe indicar las fechas desde y hasta&quot;);</span>
+        }
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        if (desde.isAfter(hasta)) {</span>
+<span class="fc" id="L29">            throw ReglaNegocioException.invalida(&quot;La fecha inicial no puede ser posterior a la final&quot;);</span>
+        }
+<span class="fc" id="L31">        List&lt;Pago&gt; lista = pagos.findByFechaBetweenOrderByFechaAsc(desde.atStartOfDay(), hasta.plusDays(1).atStartOfDay());</span>
+<span class="fc" id="L32">        BigDecimal total = lista.stream().map(Pago::getTotal).reduce(BigDecimal.ZERO, BigDecimal::add);</span>
+<span class="fc" id="L33">        return new ReporteVentas(desde, hasta, lista.size(), total, lista);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reportes | SaborPedidos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="layout">
+    <div th:replace="~{fragments :: sidebar('reportes')}"></div>
+    <main class="main">
+        <h1>Reportes y auditoria</h1>
+        <div class="sub">Ventas cerradas por intervalo de fechas y eventos criticos recientes.</div>
+        <div th:replace="~{fragments :: mensajes}"></div>
+        <div class="msg error" id="msg-error" th:if="${error}" th:text="${error}"></div>
+
+        <div class="card">
+            <h2>Reporte de ventas</h2>
+            <form method="get" th:action="@{/admin/reportes}" class="row" id="form-reporte">
+                <div class="field"><label for="desde">Desde</label><input type="date" id="desde" name="desde" th:value="${desde}"></div>
+                <div class="field"><label for="hasta">Hasta</label><input type="date" id="hasta" name="hasta" th:value="${hasta}"></div>
+                <button class="btn" type="submit" id="btn-consultar">Consultar</button>
+                <a class="btn sec" id="btn-csv" th:href="@{/admin/reportes/csv(desde=${desde},hasta=${hasta})}">Exportar CSV</a>
+            </form>
+            <div class="stat" th:if="${reporte != null}" style="margin-top:18px">
+                <div><span class="sub">Pedidos cerrados</span><b id="rep-cantidad" th:text="${reporte.cantidadPedidos}">0</b></div>
+                <div><span class="sub">Total de ventas</span><b id="rep-total" th:text="'S/ ' + ${#numbers.formatDecimal(reporte.totalVentas, 1, 2)}">S/ 0.00</b></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Auditoria (ultimos 50 eventos)</h2>
+            <table id="tabla-auditoria">
+                <thead><tr><th>Fecha</th><th>Actor</th><th>Accion</th><th>Entidad</th><th>Resultado</th></tr></thead>
+                <tbody>
+                <tr th:each="e : ${eventos}">
+                    <td th:text="${#temporals.format(e.fecha, 'dd/MM/yyyy HH:mm:ss')}">fecha</td>
+                    <td th:text="${e.usuario}">u</td><td th:text="${e.accion}">accion</td>
+                    <td th:text="${e.entidad} + ' #' + ${e.entidadId}">Pedido #1</td><td th:text="${e.resultado}">OK</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

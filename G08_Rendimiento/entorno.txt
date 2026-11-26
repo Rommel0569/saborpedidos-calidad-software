@@ -1,0 +1,7 @@
+﻿CPU: 12th Gen Intel(R) Core(TM) i7-12700KF | nucleos fisicos: 12 | logicos: 20
+RAM total: 15.8 GB
+SO: Microsoft Windows 11 Pro 10.0.26200
+Java: java version "17.0.12" 2024-07-16 LTS
+JMeter 5.6.3 (generador de carga) y aplicacion en la MISMA maquina (localhost); sin red externa
+Base de datos: H2 2.x en archivo (modo embebido), 400 mesas, 4 usuarios, 9 productos al inicio de cada escenario
+Producto: restaurante-pedidos 1.0.0 (jar base, antes de la mejora). JVM -Xmx512m

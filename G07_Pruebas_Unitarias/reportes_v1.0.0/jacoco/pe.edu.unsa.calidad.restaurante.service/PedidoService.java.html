@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PedidoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.service</a> &gt; <span class="el_source">PedidoService.java</span></div><h1>PedidoService.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.service;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import pe.edu.unsa.calidad.restaurante.domain.CalculadoraImportes;
+import pe.edu.unsa.calidad.restaurante.domain.MaquinaEstados;
+import pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException;
+import pe.edu.unsa.calidad.restaurante.domain.ValidadorPedido;
+import pe.edu.unsa.calidad.restaurante.model.*;
+import pe.edu.unsa.calidad.restaurante.repository.*;
+
+/** Procesos P01 (registro) y P02 (preparacion y entrega). */
+@Service
+public class PedidoService {
+
+<span class="fc" id="L20">    public record ItemSolicitud(Long productoId, int cantidad) { }</span>
+
+    private final PedidoRepository pedidos;
+    private final MesaRepository mesas;
+    private final ProductoRepository productos;
+    private final HistorialEstadoRepository historial;
+    private final AuditoriaService auditoria;
+
+    public PedidoService(PedidoRepository pedidos, MesaRepository mesas, ProductoRepository productos,
+<span class="fc" id="L29">                         HistorialEstadoRepository historial, AuditoriaService auditoria) {</span>
+<span class="fc" id="L30">        this.pedidos = pedidos; this.mesas = mesas; this.productos = productos;</span>
+<span class="fc" id="L31">        this.historial = historial; this.auditoria = auditoria;</span>
+<span class="fc" id="L32">    }</span>
+
+    /** RF-08/09/10/21: registra cabecera y detalles de forma atomica. */
+    @Transactional
+    public Pedido crear(Long mesaId, List&lt;ItemSolicitud&gt; items, String claveOperacion, Usuario mesero) {
+<span class="fc bfc" id="L37" title="All 4 branches covered.">        if (claveOperacion != null &amp;&amp; !claveOperacion.isBlank()) {</span>
+<span class="fc" id="L38">            Optional&lt;Pedido&gt; previo = pedidos.findByClaveOperacion(claveOperacion);</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">            if (previo.isPresent()) {</span>
+<span class="fc" id="L40">                return previo.get();</span>
+            }
+<span class="fc" id="L42">        } else {</span>
+<span class="fc" id="L43">            claveOperacion = null;</span>
+        }
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        ValidadorPedido.validarHayItems(items == null ? 0 : items.size());</span>
+
+<span class="fc" id="L47">        Map&lt;Long, Integer&gt; consolidado = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        for (ItemSolicitud it : items) {</span>
+<span class="fc" id="L49">            consolidado.merge(it.productoId(), it.cantidad(), Integer::sum);</span>
+<span class="fc" id="L50">        }</span>
+
+<span class="fc" id="L52">        Mesa mesa = mesas.buscarParaActualizar(mesaId).orElse(null);</span>
+<span class="fc" id="L53">        ValidadorPedido.validarMesaDisponible(mesa);</span>
+
+<span class="fc" id="L55">        Pedido pedido = new Pedido(mesa, mesero, claveOperacion);</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        for (Map.Entry&lt;Long, Integer&gt; e : consolidado.entrySet()) {</span>
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">            Producto p = e.getKey() == null ? null : productos.findById(e.getKey()).orElse(null);</span>
+<span class="fc" id="L58">            ValidadorPedido.validarProducto(p);</span>
+<span class="fc" id="L59">            ValidadorPedido.validarCantidad(e.getValue());</span>
+<span class="fc" id="L60">            pedido.agregarDetalle(new DetallePedido(p, e.getValue(), p.getPrecio()));</span>
+<span class="fc" id="L61">        }</span>
+<span class="fc" id="L62">        pedido.setTotal(CalculadoraImportes.total(pedido.getDetalles()));</span>
+<span class="fc" id="L63">        mesa.setEstado(EstadoMesa.OCUPADA);</span>
+<span class="fc" id="L64">        mesas.save(mesa);</span>
+<span class="fc" id="L65">        Pedido guardado = pedidos.save(pedido);</span>
+<span class="fc" id="L66">        historial.save(new HistorialEstado(guardado.getId(), null, EstadoPedido.PENDIENTE, mesero.getUsername()));</span>
+<span class="fc" id="L67">        auditoria.registrar(mesero.getUsername(), &quot;PEDIDO_CREADO&quot;, &quot;Pedido&quot;, guardado.getId(),</span>
+<span class="fc" id="L68">                &quot;OK total=&quot; + guardado.getTotal());</span>
+<span class="fc" id="L69">        return guardado;</span>
+    }
+
+    /** RF-12/13/14/15/19: transicion de estado validada por la maquina de estados. */
+    @Transactional
+    public Pedido cambiarEstado(Long pedidoId, EstadoPedido destino, Usuario usuario) {
+<span class="fc" id="L75">        Pedido pedido = obtener(pedidoId);</span>
+<span class="fc" id="L76">        MaquinaEstados.validarTransicion(pedido.getEstado(), destino, usuario.getRol());</span>
+<span class="fc" id="L77">        EstadoPedido anterior = pedido.getEstado();</span>
+<span class="fc" id="L78">        pedido.setEstado(destino);</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">        if (destino == EstadoPedido.ANULADO) {            // CC-01: la mesa vuelve a estar disponible</span>
+<span class="fc" id="L80">            Mesa mesa = pedido.getMesa();</span>
+<span class="fc" id="L81">            mesa.setEstado(EstadoMesa.LIBRE);</span>
+<span class="fc" id="L82">            mesas.save(mesa);</span>
+        }
+<span class="fc" id="L84">        Pedido guardado = pedidos.save(pedido);</span>
+<span class="fc" id="L85">        historial.save(new HistorialEstado(pedidoId, anterior, destino, usuario.getUsername()));</span>
+<span class="fc" id="L86">        auditoria.registrar(usuario.getUsername(), &quot;PEDIDO_ESTADO&quot;, &quot;Pedido&quot;, pedidoId, anterior + &quot;-&gt;&quot; + destino);</span>
+<span class="fc" id="L87">        return guardado;</span>
+    }
+
+    @Transactional(readOnly = true)
+    public Pedido obtener(Long id) {
+<span class="fc" id="L92">        return pedidos.findById(id)</span>
+<span class="fc" id="L93">                .orElseThrow(() -&gt; ReglaNegocioException.noEncontrada(&quot;El pedido &quot; + id + &quot; no existe&quot;));</span>
+    }
+
+    /** RF-11: busqueda por estado y mesa. */
+    @Transactional(readOnly = true)
+<span class="fc" id="L98">    public List&lt;Pedido&gt; buscar(EstadoPedido estado, Long mesaId) { return pedidos.buscar(estado, mesaId); }</span>
+
+    @Transactional(readOnly = true)
+    public List&lt;Pedido&gt; porEstados(List&lt;EstadoPedido&gt; estados) {
+<span class="fc" id="L102">        return pedidos.findByEstadoInOrderByFechaCreacionAsc(estados);</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;HistorialEstado&gt; historial(Long pedidoId) {
+<span class="fc" id="L107">        return historial.findByPedidoIdOrderByIdAsc(pedidoId);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

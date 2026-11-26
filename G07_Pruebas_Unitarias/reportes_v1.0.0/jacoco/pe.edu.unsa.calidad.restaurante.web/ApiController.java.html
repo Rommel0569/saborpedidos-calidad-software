@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ApiController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.web</a> &gt; <span class="el_source">ApiController.java</span></div><h1>ApiController.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.web;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import java.math.BigDecimal;
+import java.security.Principal;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException;
+import pe.edu.unsa.calidad.restaurante.model.*;
+import pe.edu.unsa.calidad.restaurante.service.*;
+
+/** API REST (JSON). Rutas evaluables con JMeter (G08). Autenticacion: sesion o HTTP Basic. */
+@RestController
+@RequestMapping(&quot;/api&quot;)
+public class ApiController {
+
+<span class="fc" id="L23">    public record ItemDto(@NotNull Long productoId, int cantidad) { }</span>
+
+<span class="fc" id="L25">    public record PedidoRequest(@NotNull Long mesaId, @NotEmpty List&lt;@Valid ItemDto&gt; items, String claveOperacion) { }</span>
+
+<span class="nc" id="L27">    public record EstadoRequest(@NotNull EstadoPedido estado) { }</span>
+
+<span class="nc" id="L29">    public record PagoRequest(@NotNull BigDecimal monto) { }</span>
+
+<span class="nc" id="L31">    public record ProductoRequest(String nombre, BigDecimal precio, String categoria) { }</span>
+
+<span class="fc" id="L33">    public record LineaDto(Long productoId, String producto, int cantidad, BigDecimal precioUnitario, BigDecimal subtotal) { }</span>
+
+<span class="fc" id="L35">    public record PedidoDto(Long id, Long mesaId, int mesaNumero, EstadoPedido estado, BigDecimal total,</span>
+                            String mesero, List&lt;LineaDto&gt; items) { }
+
+    private final PedidoService pedidos;
+    private final PagoService pagos;
+    private final CatalogoService catalogo;
+    private final ReporteService reportes;
+    private final UsuarioService usuarios;
+
+    public ApiController(PedidoService pedidos, PagoService pagos, CatalogoService catalogo,
+<span class="fc" id="L45">                         ReporteService reportes, UsuarioService usuarios) {</span>
+<span class="fc" id="L46">        this.pedidos = pedidos; this.pagos = pagos; this.catalogo = catalogo;</span>
+<span class="fc" id="L47">        this.reportes = reportes; this.usuarios = usuarios;</span>
+<span class="fc" id="L48">    }</span>
+
+    static PedidoDto aDto(Pedido p) {
+<span class="fc" id="L51">        List&lt;LineaDto&gt; lineas = p.getDetalles().stream()</span>
+<span class="fc" id="L52">                .map(d -&gt; new LineaDto(d.getProducto().getId(), d.getProducto().getNombre(), d.getCantidad(),</span>
+<span class="fc" id="L53">                        d.getPrecioUnitario(), d.getSubtotal()))</span>
+<span class="fc" id="L54">                .toList();</span>
+<span class="fc" id="L55">        return new PedidoDto(p.getId(), p.getMesa().getId(), p.getMesa().getNumero(), p.getEstado(),</span>
+<span class="fc" id="L56">                p.getTotal(), p.getMesero().getUsername(), lineas);</span>
+    }
+
+    @GetMapping(&quot;/auth/me&quot;)
+    public Map&lt;String, Object&gt; yo(Principal principal) {
+<span class="fc" id="L61">        Usuario u = usuarios.porUsername(principal.getName());</span>
+<span class="fc" id="L62">        return Map.of(&quot;username&quot;, u.getUsername(), &quot;rol&quot;, u.getRol().name());</span>
+    }
+
+    @GetMapping(&quot;/productos&quot;)
+    public List&lt;Map&lt;String, Object&gt;&gt; productos() {
+<span class="fc" id="L67">        return catalogo.menuActivo().stream()</span>
+<span class="fc" id="L68">                .map(p -&gt; Map.&lt;String, Object&gt;of(&quot;id&quot;, p.getId(), &quot;nombre&quot;, p.getNombre(),</span>
+<span class="fc" id="L69">                        &quot;precio&quot;, p.getPrecio(), &quot;categoria&quot;, p.getCategoria()))</span>
+<span class="fc" id="L70">                .toList();</span>
+    }
+
+    @PostMapping(&quot;/productos&quot;)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; crearProducto(@RequestBody ProductoRequest r, Principal principal) {
+<span class="nc" id="L75">        Producto p = catalogo.crearProducto(r.nombre(), r.precio(), r.categoria(), principal.getName());</span>
+<span class="nc" id="L76">        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(&quot;id&quot;, p.getId(), &quot;nombre&quot;, p.getNombre()));</span>
+    }
+
+    @GetMapping(&quot;/mesas&quot;)
+    public List&lt;Map&lt;String, Object&gt;&gt; mesas() {
+<span class="nc" id="L81">        return catalogo.mesas().stream()</span>
+<span class="nc" id="L82">                .map(m -&gt; Map.&lt;String, Object&gt;of(&quot;id&quot;, m.getId(), &quot;numero&quot;, m.getNumero(), &quot;estado&quot;, m.getEstado()))</span>
+<span class="nc" id="L83">                .toList();</span>
+    }
+
+    @PostMapping(&quot;/pedidos&quot;)
+    public ResponseEntity&lt;PedidoDto&gt; crearPedido(@Valid @RequestBody PedidoRequest r, Principal principal) {
+<span class="fc" id="L88">        Usuario mesero = usuarios.porUsername(principal.getName());</span>
+<span class="fc" id="L89">        List&lt;PedidoService.ItemSolicitud&gt; items = r.items().stream()</span>
+<span class="fc" id="L90">                .map(i -&gt; new PedidoService.ItemSolicitud(i.productoId(), i.cantidad())).toList();</span>
+<span class="fc" id="L91">        Pedido p = pedidos.crear(r.mesaId(), items, r.claveOperacion(), mesero);</span>
+<span class="fc" id="L92">        return ResponseEntity.status(HttpStatus.CREATED).body(aDto(p));</span>
+    }
+
+    @GetMapping(&quot;/pedidos&quot;)
+    public List&lt;PedidoDto&gt; buscarPedidos(@RequestParam(required = false) EstadoPedido estado,
+                                         @RequestParam(required = false) Long mesaId) {
+<span class="fc" id="L98">        return pedidos.buscar(estado, mesaId).stream().map(ApiController::aDto).toList();</span>
+    }
+
+    @GetMapping(&quot;/pedidos/{id}&quot;)
+<span class="nc" id="L102">    public PedidoDto detalle(@PathVariable Long id) { return aDto(pedidos.obtener(id)); }</span>
+
+    @PatchMapping(&quot;/pedidos/{id}/estado&quot;)
+    public PedidoDto cambiarEstado(@PathVariable Long id, @Valid @RequestBody EstadoRequest r, Principal principal) {
+<span class="nc" id="L106">        return aDto(pedidos.cambiarEstado(id, r.estado(), usuarios.porUsername(principal.getName())));</span>
+    }
+
+    @PostMapping(&quot;/pedidos/{id}/pagos&quot;)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; cobrar(@PathVariable Long id, @Valid @RequestBody PagoRequest r,
+                                                      Principal principal) {
+<span class="nc" id="L112">        Pago pago = pagos.cobrar(id, r.monto(), usuarios.porUsername(principal.getName()));</span>
+<span class="nc" id="L113">        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(</span>
+<span class="nc" id="L114">                &quot;pagoId&quot;, pago.getId(), &quot;total&quot;, pago.getTotal(), &quot;cambio&quot;, pago.getCambio()));</span>
+    }
+
+    @GetMapping(&quot;/reportes/ventas&quot;)
+    public Map&lt;String, Object&gt; ventas(@RequestParam LocalDate desde, @RequestParam LocalDate hasta) {
+<span class="fc" id="L119">        ReporteService.ReporteVentas r = reportes.ventas(desde, hasta);</span>
+<span class="fc" id="L120">        return Map.of(&quot;desde&quot;, r.desde(), &quot;hasta&quot;, r.hasta(),</span>
+<span class="fc" id="L121">                &quot;cantidadPedidos&quot;, r.cantidadPedidos(), &quot;totalVentas&quot;, r.totalVentas());</span>
+    }
+
+    @GetMapping(&quot;/pedidos/{id}/historial&quot;)
+    public List&lt;Map&lt;String, Object&gt;&gt; historial(@PathVariable Long id) {
+<span class="nc" id="L126">        return pedidos.historial(id).stream()</span>
+<span class="nc" id="L127">                .map(h -&gt; Map.&lt;String, Object&gt;of(&quot;desde&quot;, String.valueOf(h.getDesde()), &quot;hasta&quot;, h.getHasta(),</span>
+<span class="nc" id="L128">                        &quot;usuario&quot;, h.getUsuario(), &quot;fecha&quot;, h.getFecha().toString()))</span>
+<span class="nc" id="L129">                .toList();</span>
+    }
+
+    /** Manejo controlado de errores (RNF-16): nunca expone trazas internas. */
+    @RestControllerAdvice(assignableTypes = ApiController.class)
+<span class="fc" id="L134">    static class Errores {</span>
+
+        private ResponseEntity&lt;Map&lt;String, Object&gt;&gt; cuerpo(int estado, String mensaje) {
+<span class="fc" id="L137">            return ResponseEntity.status(estado).body(Map.of(&quot;estado&quot;, estado, &quot;mensaje&quot;, mensaje));</span>
+        }
+
+        @ExceptionHandler(ReglaNegocioException.class)
+        ResponseEntity&lt;Map&lt;String, Object&gt;&gt; negocio(ReglaNegocioException e) {
+<span class="fc" id="L142">            return cuerpo(e.getEstadoHttp(), e.getMessage());</span>
+        }
+
+        @ExceptionHandler({org.springframework.web.bind.MethodArgumentNotValidException.class,
+                org.springframework.http.converter.HttpMessageNotReadableException.class,
+                org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class,
+                org.springframework.web.bind.MissingServletRequestParameterException.class})
+        ResponseEntity&lt;Map&lt;String, Object&gt;&gt; entradaInvalida(Exception e) {
+<span class="fc" id="L150">            return cuerpo(400, &quot;Solicitud invalida: revise los datos enviados&quot;);</span>
+        }
+
+        @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
+        ResponseEntity&lt;Map&lt;String, Object&gt;&gt; integridad(Exception e) {
+<span class="nc" id="L155">            return cuerpo(409, &quot;La operacion viola una restriccion de integridad&quot;);</span>
+        }
+
+        @ExceptionHandler(org.springframework.orm.ObjectOptimisticLockingFailureException.class)
+        ResponseEntity&lt;Map&lt;String, Object&gt;&gt; concurrencia(Exception e) {
+<span class="nc" id="L160">            return cuerpo(409, &quot;El registro fue modificado por otro usuario, reintente&quot;);</span>
+        }
+
+        @ExceptionHandler(Exception.class)
+        ResponseEntity&lt;Map&lt;String, Object&gt;&gt; generico(Exception e) {
+<span class="nc" id="L165">            return cuerpo(500, &quot;Error interno del servidor&quot;);</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

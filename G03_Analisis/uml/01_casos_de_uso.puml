@@ -1,0 +1,47 @@
+@startuml 01_casos_de_uso
+!pragma layout smetana
+title Diagrama de casos de uso - Sistema Web de Gestion de Pedidos para Restaurantes
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam packageStyle rectangle
+
+actor Mesero as M
+actor Cocina as C
+actor Cajero as CA
+actor Administrador as A
+
+rectangle "SaborPedidos" {
+  usecase "Iniciar / cerrar sesion\n(RF-01, RF-20)" as UC0
+  usecase "CU-01 Registrar pedido\n(RF-08, RF-09, RF-10)" as UC1
+  usecase "Consultar mesas y menu\n(RF-06, RF-07)" as UC1a
+  usecase "CU-02 Preparar pedido\n(RF-12, RF-13)" as UC2
+  usecase "Confirmar entrega\n(RF-14)" as UC2b
+  usecase "CU-03 Cobrar y cerrar pedido\n(RF-16, RF-17)" as UC3
+  usecase "Consultar pedidos\n(RF-11)" as UC4
+  usecase "Gestionar menu y mesas\n(RF-04, RF-05)" as UC5
+  usecase "Gestionar usuarios\n(RF-03)" as UC6
+  usecase "Consultar reporte de ventas / CSV\n(RF-18, RF-22)" as UC7
+  usecase "Consultar auditoria\n(RF-24)" as UC8
+  usecase "Validar transicion de estado\n(RF-15)" as UCv
+}
+
+M --> UC0
+C --> UC0
+CA --> UC0
+A --> UC0
+M --> UC1
+M --> UC2b
+M --> UC4
+C --> UC2
+C --> UC4
+CA --> UC3
+CA --> UC4
+A --> UC5
+A --> UC6
+A --> UC7
+A --> UC8
+UC1 ..> UC1a : <<include>>
+UC2 ..> UCv : <<include>>
+UC2b ..> UCv : <<include>>
+@enduml

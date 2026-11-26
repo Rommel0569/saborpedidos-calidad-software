@@ -1,0 +1,13 @@
+@startsalt M05_caja
+{+
+  { <b>SaborPedidos | [Caja] | . | cajero1 (CAJERO) | [Cerrar sesion] }
+  ==
+  <b>Pedidos entregados pendientes de cobro
+  {#
+    # | Mesa | Detalle | Total | Monto recibido
+    5 | 2 | 2x Lomo saltado, 1x Gaseosa | 62.80 | { "100.00" | [Cobrar y cerrar] }
+  }
+  ~~
+  Cambio a entregar: S/ 37.20  (tras cobrar)
+}
+@endsalt

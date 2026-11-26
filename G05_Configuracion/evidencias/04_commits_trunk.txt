@@ -1,0 +1,42 @@
+$ s evaluador add --force --parents --quiet src/test/java/pe/edu/unsa/calidad/restaurante/ConcurrenciaIT.java src/test/java/pe/edu/unsa/calidad/restaurante/RespaldoPersistenciaIT.java src/test/java/pe/edu/unsa/calidad/restaurante/web/SeguridadApiIT.java src/test/java/pe/edu/unsa/calidad/restaurante/web/selenium/CapturasPantallasIT.java
+(codigo de salida: 0)
+
+$ s evaluador commit -m r13: pruebas de integracion de G06/G09: seguridad por rol en API (SG), concurrencia (CO), persistencia y respaldo/restauracion (RP), capturas de pantallas y soporte de Edge (RNF-08) src/test/java/pe/edu/unsa/calidad/restaurante/ConcurrenciaIT.java src/test/java/pe/edu/unsa/calidad/restaurante/RespaldoPersistenciaIT.java src/test/java/pe/edu/unsa/calidad/restaurante/web/SeguridadApiIT.java src/test/java/pe/edu/unsa/calidad/restaurante/web/selenium/CapturasPantallasIT.java src/test/java/pe/edu/unsa/calidad/restaurante/web/selenium/NavegadorBase.java
+Adding         src\test\java\pe\edu\unsa\calidad\restaurante\ConcurrenciaIT.java
+Adding         src\test\java\pe\edu\unsa\calidad\restaurante\RespaldoPersistenciaIT.java
+Adding         src\test\java\pe\edu\unsa\calidad\restaurante\web\SeguridadApiIT.java
+Adding         src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\CapturasPantallasIT.java
+Sending        src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+Transmitting file data .....done
+Committing transaction...
+Committed revision 13.
+(codigo de salida: 0)
+
+$ s desarrollador add --force --parents --quiet src/main/java/pe/edu/unsa/calidad/restaurante/config/ProveedorAutenticacionConCache.java src/test/java/pe/edu/unsa/calidad/restaurante/config
+(codigo de salida: 0)
+
+$ s desarrollador commit -m r14: mejora de rendimiento G08 (cache de verificacion BCrypt con TTL, pruebas PU-53..PU-58) y DEF-07 (la API devuelve siempre 401 sin autenticar) src/main/java/pe/edu/unsa/calidad/restaurante/config src/test/java/pe/edu/unsa/calidad/restaurante/config
+Adding         src\main\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCache.java
+Sending        src\main\java\pe\edu\unsa\calidad\restaurante\config\SecurityConfig.java
+Adding         src\test\java\pe\edu\unsa\calidad\restaurante\config
+Adding         src\test\java\pe\edu\unsa\calidad\restaurante\config\ProveedorAutenticacionConCacheTest.java
+Transmitting file data ...done
+Committing transaction...
+Committed revision 14.
+(codigo de salida: 0)
+
+$ s desarrollador commit -m r15: mejora del mensaje de transicion invalida (indica el siguiente estado valido) y su prueba src/main/java/pe/edu/unsa/calidad/restaurante/domain/MaquinaEstados.java src/test/java/pe/edu/unsa/calidad/restaurante/domain/MaquinaEstadosTest.java
+Sending        src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+Sending        src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+Transmitting file data ..done
+Committing transaction...
+Committed revision 15.
+(codigo de salida: 0)
+
+$ s evaluador commit -m r16: DEF-08 - el clic de las pruebas Selenium reintenta (max. 3) el error intermitente de nodo obsoleto de Chrome src/test/java/pe/edu/unsa/calidad/restaurante/web/selenium/NavegadorBase.java
+Sending        src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+Transmitting file data .done
+Committing transaction...
+Committed revision 16.
+(codigo de salida: 0)
+

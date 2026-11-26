@@ -1,0 +1,1611 @@
+$ s configurador add --force --parents --quiet G00_Herramientas G01_Requerimientos G02_Proceso_Requerimientos G03_Analisis G04_Dimensionamiento G05_Configuracion G06_Riesgos G07_Pruebas_Unitarias G08_Rendimiento G09_Calidad_Selenium Manuales Trazabilidad_y_Defectos
+(codigo de salida: 0)
+
+$ s configurador commit -m r22: documentacion y evidencias G00-G09 (informes, libros, diagramas, reportes de pruebas, resultados JMeter), manuales, matriz de trazabilidad y registro de defectos; README con Edge y comandos finales .
+Adding         G00_Herramientas
+Adding  (bin)  G00_Herramientas\G00_Fichas_de_Herramientas.docx
+Adding         G00_Herramientas\generar_g00.py
+Adding         G01_Requerimientos
+Adding  (bin)  G01_Requerimientos\G01_Cronograma_y_Horas.xlsx
+Adding  (bin)  G01_Requerimientos\G01_ERS_SaborPedidos.docx
+Adding  (bin)  G01_Requerimientos\G01_Instrumentos_Elicitacion.docx
+Adding         G01_Requerimientos\cronograma_gantt.puml
+Adding         G01_Requerimientos\generar_cronograma.py
+Adding         G01_Requerimientos\generar_g01.py
+Adding         G01_Requerimientos\png
+Adding  (bin)  G01_Requerimientos\png\cronograma.png
+Adding         G02_Proceso_Requerimientos
+Adding  (bin)  G02_Proceso_Requerimientos\G02_Registro_Requisitos.xlsx
+Adding  (bin)  G02_Proceso_Requerimientos\G02_Solicitudes_de_Cambio.docx
+Adding         G02_Proceso_Requerimientos\flujo_requisitos.puml
+Adding         G02_Proceso_Requerimientos\generar_g02.py
+Adding  (bin)  G03_Analisis\G03_SDD_SaborPedidos.docx
+Adding         G03_Analisis\generar_g03.py
+Adding         G03_Analisis\mockups
+Adding         G03_Analisis\mockups\M01_login.puml
+Adding         G03_Analisis\mockups\M02_mesero_tablero.puml
+Adding         G03_Analisis\mockups\M03_nuevo_pedido.puml
+Adding         G03_Analisis\mockups\M04_cocina.puml
+Adding         G03_Analisis\mockups\M05_caja.puml
+Adding         G03_Analisis\mockups\M06_reportes.puml
+Sending        G03_Analisis\png\02_clases.png
+Sending        G03_Analisis\png\03_estados_pedido.png
+Adding         G03_Analisis\png_mockups
+Adding  (bin)  G03_Analisis\png_mockups\M01_login.png
+Adding  (bin)  G03_Analisis\png_mockups\M02_mesero_tablero.png
+Adding  (bin)  G03_Analisis\png_mockups\M03_nuevo_pedido.png
+Adding  (bin)  G03_Analisis\png_mockups\M04_cocina.png
+Adding  (bin)  G03_Analisis\png_mockups\M05_caja.png
+Adding  (bin)  G03_Analisis\png_mockups\M06_reportes.png
+Sending        G03_Analisis\uml\02_clases.puml
+Sending        G03_Analisis\uml\03_estados_pedido.puml
+Adding         G03_Analisis\uml\png
+Adding  (bin)  G03_Analisis\uml\png\01_casos_de_uso.png
+Adding  (bin)  G03_Analisis\uml\png\02_clases.png
+Adding  (bin)  G03_Analisis\uml\png\03_estados_pedido.png
+Adding  (bin)  G03_Analisis\uml\png\04_secuencia_registrar_pedido.png
+Adding  (bin)  G03_Analisis\uml\png\05_actividad_flujo_completo.png
+Adding  (bin)  G03_Analisis\uml\png\06_secuencia_preparacion_entrega.png
+Adding  (bin)  G03_Analisis\uml\png\07_secuencia_cobro.png
+Adding  (bin)  G03_Analisis\uml\png\08_arquitectura.png
+Adding  (bin)  G03_Analisis\uml\png\09_modelo_datos.png
+Adding         G05_Configuracion
+Adding         G05_Configuracion\evidencias
+Adding         G05_Configuracion\evidencias\01_creacion_repositorio.txt
+Adding         G05_Configuracion\evidencias\02_importacion_por_capas.txt
+Adding         G05_Configuracion\evidencias\03_rama_cc01.txt
+Adding         G05_Configuracion\evidencias\04_commits_trunk.txt
+Adding         G05_Configuracion\evidencias\05_conflicto_integracion.txt
+Adding         G05_Configuracion\evidencias\conflicto
+Adding         G05_Configuracion\evidencias\conflicto\MaquinaEstados_con_marcas_de_conflicto.java
+Adding         G05_Configuracion\evidencias\conflicto\MaquinaEstados_rama_r17.java
+Adding         G05_Configuracion\evidencias\conflicto\MaquinaEstados_resuelto.java
+Adding         G05_Configuracion\evidencias\conflicto\MaquinaEstados_trunk_r16.java
+Adding         G05_Configuracion\generar_g05.py
+Adding         G05_Configuracion\scripts
+Adding         G05_Configuracion\scripts\00_comun.sh
+Adding         G05_Configuracion\scripts\01_crear_repositorio.sh
+Adding         G05_Configuracion\scripts\02_importar_por_capas.sh
+Adding         G05_Configuracion\scripts\06_etiqueta_recuperacion_respaldo.sh
+Adding         G06_Riesgos
+Adding  (bin)  G06_Riesgos\G06_Informe_Riesgos.docx
+Adding  (bin)  G06_Riesgos\G06_Riesgos_MAGERIT.xlsx
+Adding         G06_Riesgos\generar_g06.py
+Adding         G07_Pruebas_Unitarias
+Adding  (bin)  G07_Pruebas_Unitarias\G07_Informe_Pruebas_Unitarias.docx
+Adding         G07_Pruebas_Unitarias\evidencias_defecto
+Adding         G07_Pruebas_Unitarias\evidencias_defecto\00_estado_inicial.txt
+Adding         G07_Pruebas_Unitarias\evidencias_defecto\01_diff_defecto.txt
+Adding         G07_Pruebas_Unitarias\evidencias_defecto\02_ejecucion_con_defecto.txt
+Adding         G07_Pruebas_Unitarias\evidencias_defecto\03_restauracion.txt
+Adding         G07_Pruebas_Unitarias\evidencias_defecto\04_ejecucion_restaurada.txt
+Adding         G07_Pruebas_Unitarias\generar_g07.py
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\index.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\branchfc.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\branchnc.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\branchpc.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\bundle.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\class.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\down.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\greenbar.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\group.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\method.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\package.gif
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\prettify.css
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\prettify.js
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\redbar.gif
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\report.css
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\report.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\session.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\sort.gif
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\sort.js
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\source.gif
+Adding  (bin)  G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-resources\up.gif
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco-sessions.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco.csv
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\jacoco.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante\RestauranteApplication.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante\RestauranteApplication.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante\index.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante\index.source.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.config
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.config\DatosDemo.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.config\DatosDemo.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.config\ProveedorAutenticacionConCache.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.config\ProveedorAutenticacionConCache.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.config\SecurityConfig.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.config\SecurityConfig.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.config\index.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.config\index.source.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\CalculadoraImportes.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\CalculadoraImportes.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\MaquinaEstados.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\MaquinaEstados.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\ReglaNegocioException.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\ReglaNegocioException.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\ValidadorPago.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\ValidadorPago.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\ValidadorPedido.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\ValidadorPedido.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\index.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.domain\index.source.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\DetallePedido.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\DetallePedido.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\EstadoMesa.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\EstadoMesa.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\EstadoPedido.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\EstadoPedido.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\EventoAuditoria.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\EventoAuditoria.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\HistorialEstado.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\HistorialEstado.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Mesa.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Mesa.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Pago.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Pago.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Pedido.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Pedido.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Producto.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Producto.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Rol.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Rol.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Usuario.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\Usuario.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\index.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.model\index.source.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\AuditoriaService.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\AuditoriaService.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\CatalogoService.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\CatalogoService.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\PagoService.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\PagoService.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\PedidoService$ItemSolicitud.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\PedidoService.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\PedidoService.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\ReporteService$ReporteVentas.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\ReporteService.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\ReporteService.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\UsuarioService.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\UsuarioService.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\index.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.service\index.source.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\ApiController$Errores.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\ApiController$EstadoRequest.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\ApiController$ItemDto.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\ApiController$LineaDto.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\ApiController$PagoRequest.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\ApiController$PedidoDto.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\ApiController$PedidoRequest.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\ApiController$ProductoRequest.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\ApiController.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\ApiController.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\UiController.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\UiController.java.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\index.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\jacoco\pe.edu.unsa.calidad.restaurante.web\index.source.html
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.ConcurrenciaIT.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.RespaldoPersistenciaIT.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.config.ProveedorAutenticacionConCacheTest.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.domain.CalculadoraImportesTest.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.domain.MaquinaEstadosTest.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.domain.ValidadoresTest.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.service.CatalogoUsuarioServiceTest.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.service.PagoReporteServiceTest.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.service.PedidoServiceTest.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.web.SeguridadApiIT.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.web.selenium.AceptacionWebIT.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\TEST-pe.edu.unsa.calidad.restaurante.web.selenium.CapturasPantallasIT.xml
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.ConcurrenciaIT.txt
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.RespaldoPersistenciaIT.txt
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.config.ProveedorAutenticacionConCacheTest.txt
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.domain.CalculadoraImportesTest.txt
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.domain.MaquinaEstadosTest.txt
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.domain.ValidadoresTest.txt
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.service.CatalogoUsuarioServiceTest.txt
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.service.PagoReporteServiceTest.txt
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.service.PedidoServiceTest.txt
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.web.SeguridadApiIT.txt
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.web.selenium.AceptacionWebIT.txt
+Adding         G07_Pruebas_Unitarias\reportes_v1.0.0\surefire-reports\pe.edu.unsa.calidad.restaurante.web.selenium.CapturasPantallasIT.txt
+Adding         G07_Pruebas_Unitarias\scripts
+Adding         G07_Pruebas_Unitarias\scripts\defecto_controlado.sh
+Adding  (bin)  G08_Rendimiento\G08_Informe_Rendimiento.docx
+Adding         G08_Rendimiento\consola_antes.txt
+Adding         G08_Rendimiento\consola_antes_carga.txt
+Adding         G08_Rendimiento\consola_despues.txt
+Adding         G08_Rendimiento\diagnostico
+Adding         G08_Rendimiento\diagnostico\BcryptCosto.java
+Adding         G08_Rendimiento\diagnostico\resultado_bcrypt.txt
+Adding         G08_Rendimiento\entorno.txt
+Adding         G08_Rendimiento\generar_g08.py
+Adding         G08_Rendimiento\resultados
+Adding         G08_Rendimiento\resultados\antes
+Adding         G08_Rendimiento\resultados\antes\carga
+Adding         G08_Rendimiento\resultados\antes\carga\app.err.log
+Adding         G08_Rendimiento\resultados\antes\carga\app.log
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\consola-jmeter.txt
+Adding         G08_Rendimiento\resultados\antes\carga\graficos
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\graficos\cpu_memoria.png
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\graficos\respuesta_throughput.png
+Adding         G08_Rendimiento\resultados\antes\carga\jmeter.log
+Adding         G08_Rendimiento\resultados\antes\carga\monitoreo.csv
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\css\dashboard.css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\css\jquery-ui.min.css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\css\jquery-ui.structure.min.css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\css\jquery-ui.theme.min.css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\css\legends.css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\css\theme.blue.css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js\curvedLines.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js\customGraph.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js\dashboard-commons.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js\dashboard.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js\graph.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js\hashtable.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js\jquery-ui.min.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js\jquery.cookie.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js\jquery.numberformatter-1.2.3.min.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\js\jquery.tablesorter.min.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\pages
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\pages\CustomsGraphs.html
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\pages\OverTime.html
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\pages\ResponseTimes.html
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\content\pages\Throughput.html
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\reporte-html\content\pages\icon-apache.png
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\index.html
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\README.md
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\.bower.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\README.md
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css\bootstrap.min.css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.eot
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.svg
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.ttf
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff2
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js\bootstrap.min.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\.bower.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\.travis.yml
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\API.md
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\CONTRIBUTING.md
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\FAQ.md
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\Makefile
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\NEWS.md
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\PLUGINS.md
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\README.md
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\component.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.min.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\flot.jquery.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.colorhelpers.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.canvas.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.categories.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.crosshair.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.errorbars.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.fillbetween.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.image.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.navigate.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.pie.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.resize.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.selection.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.symbol.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.threshold.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.time.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\package.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\.bower.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\README.md
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\jquery.flot.axislabels.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\.bower.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\bower.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\excanvas.min.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.min.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.source.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.bower.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.npmignore
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\bower.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.min.css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\FontAwesome.otf
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.eot
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.svg
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.ttf
+Adding  (bin)  G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.woff
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\bordered-pulled.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\core.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\extras.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\fixed-width.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\font-awesome.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\icons.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\larger.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\list.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\mixins.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\path.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\rotated-flipped.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\spinning.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\stacked.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\variables.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_bordered-pulled.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_core.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_extras.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_fixed-width.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_icons.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_larger.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_list.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_mixins.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_path.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_rotated-flipped.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_spinning.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_stacked.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_variables.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\font-awesome.scss
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\.bower.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\bower.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.map
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\.bower.json
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\README.md
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\dist
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\dist\css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\dist\css\sb-admin-2.css
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\dist\js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\dist\js\sb-admin-2.js
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\less\mixins.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\less\sb-admin-2.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\sbadmin2-1.0.7\less\variables.less
+Adding         G08_Rendimiento\resultados\antes\carga\reporte-html\statistics.json
+Adding         G08_Rendimiento\resultados\antes\carga\resumen.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad
+Adding         G08_Rendimiento\resultados\antes\estabilidad\app.err.log
+Adding         G08_Rendimiento\resultados\antes\estabilidad\app.log
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\consola-jmeter.txt
+Adding         G08_Rendimiento\resultados\antes\estabilidad\graficos
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\graficos\cpu_memoria.png
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\graficos\respuesta_throughput.png
+Adding         G08_Rendimiento\resultados\antes\estabilidad\jmeter.log
+Adding         G08_Rendimiento\resultados\antes\estabilidad\monitoreo.csv
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\css\dashboard.css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\css\jquery-ui.min.css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\css\jquery-ui.structure.min.css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\css\jquery-ui.theme.min.css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\css\legends.css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\css\theme.blue.css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js\curvedLines.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js\customGraph.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js\dashboard-commons.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js\dashboard.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js\graph.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js\hashtable.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js\jquery-ui.min.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js\jquery.cookie.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js\jquery.numberformatter-1.2.3.min.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\js\jquery.tablesorter.min.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\pages
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\pages\CustomsGraphs.html
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\pages\OverTime.html
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\pages\ResponseTimes.html
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\pages\Throughput.html
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\reporte-html\content\pages\icon-apache.png
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\index.html
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\README.md
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\README.md
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css\bootstrap.min.css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.eot
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.svg
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.ttf
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff2
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js\bootstrap.min.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\.travis.yml
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\API.md
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\CONTRIBUTING.md
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\FAQ.md
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\Makefile
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\NEWS.md
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\PLUGINS.md
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\README.md
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\component.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.min.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\flot.jquery.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.colorhelpers.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.canvas.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.categories.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.crosshair.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.errorbars.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.fillbetween.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.image.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.navigate.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.pie.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.resize.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.selection.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.symbol.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.threshold.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.time.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\package.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\README.md
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\jquery.flot.axislabels.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\bower.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\excanvas.min.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.min.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.source.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.npmignore
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\bower.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.min.css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\FontAwesome.otf
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.eot
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.svg
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.ttf
+Adding  (bin)  G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.woff
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\bordered-pulled.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\core.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\extras.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\fixed-width.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\font-awesome.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\icons.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\larger.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\list.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\mixins.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\path.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\rotated-flipped.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\spinning.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\stacked.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\variables.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_bordered-pulled.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_core.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_extras.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_fixed-width.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_icons.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_larger.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_list.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_mixins.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_path.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_rotated-flipped.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_spinning.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_stacked.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_variables.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\font-awesome.scss
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\bower.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.map
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\README.md
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\dist
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\dist\css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\dist\css\sb-admin-2.css
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\dist\js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\dist\js\sb-admin-2.js
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\less\mixins.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\less\sb-admin-2.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\sbadmin2-1.0.7\less\variables.less
+Adding         G08_Rendimiento\resultados\antes\estabilidad\reporte-html\statistics.json
+Adding         G08_Rendimiento\resultados\antes\estabilidad\resumen.json
+Adding         G08_Rendimiento\resultados\antes\estres
+Adding         G08_Rendimiento\resultados\antes\estres\app.err.log
+Adding         G08_Rendimiento\resultados\antes\estres\app.log
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\consola-jmeter.txt
+Adding         G08_Rendimiento\resultados\antes\estres\graficos
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\graficos\cpu_memoria.png
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\graficos\respuesta_throughput.png
+Adding         G08_Rendimiento\resultados\antes\estres\jmeter.log
+Adding         G08_Rendimiento\resultados\antes\estres\monitoreo.csv
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\css\dashboard.css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\css\jquery-ui.min.css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\css\jquery-ui.structure.min.css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\css\jquery-ui.theme.min.css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\css\legends.css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\css\theme.blue.css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js\curvedLines.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js\customGraph.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js\dashboard-commons.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js\dashboard.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js\graph.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js\hashtable.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js\jquery-ui.min.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js\jquery.cookie.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js\jquery.numberformatter-1.2.3.min.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\js\jquery.tablesorter.min.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\pages
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\pages\CustomsGraphs.html
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\pages\OverTime.html
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\pages\ResponseTimes.html
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\content\pages\Throughput.html
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\reporte-html\content\pages\icon-apache.png
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\index.html
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\README.md
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\README.md
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css\bootstrap.min.css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.eot
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.svg
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.ttf
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff2
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js\bootstrap.min.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\.travis.yml
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\API.md
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\CONTRIBUTING.md
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\FAQ.md
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\Makefile
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\NEWS.md
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\PLUGINS.md
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\README.md
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\component.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.min.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\flot.jquery.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.colorhelpers.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.canvas.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.categories.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.crosshair.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.errorbars.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.fillbetween.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.image.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.navigate.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.pie.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.resize.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.selection.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.symbol.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.threshold.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.time.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\package.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\README.md
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\jquery.flot.axislabels.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\bower.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\excanvas.min.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.min.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.source.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.npmignore
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\bower.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.min.css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\FontAwesome.otf
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.eot
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.svg
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.ttf
+Adding  (bin)  G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.woff
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\bordered-pulled.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\core.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\extras.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\fixed-width.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\font-awesome.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\icons.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\larger.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\list.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\mixins.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\path.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\rotated-flipped.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\spinning.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\stacked.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\variables.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_bordered-pulled.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_core.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_extras.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_fixed-width.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_icons.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_larger.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_list.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_mixins.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_path.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_rotated-flipped.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_spinning.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_stacked.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_variables.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\font-awesome.scss
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\bower.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.map
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\.bower.json
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\README.md
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\dist
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\dist\css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\dist\css\sb-admin-2.css
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\dist\js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\dist\js\sb-admin-2.js
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\less\mixins.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\less\sb-admin-2.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\sbadmin2-1.0.7\less\variables.less
+Adding         G08_Rendimiento\resultados\antes\estres\reporte-html\statistics.json
+Adding         G08_Rendimiento\resultados\antes\estres\resumen.json
+Adding         G08_Rendimiento\resultados\antes\pico
+Adding         G08_Rendimiento\resultados\antes\pico\app.err.log
+Adding         G08_Rendimiento\resultados\antes\pico\app.log
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\consola-jmeter.txt
+Adding         G08_Rendimiento\resultados\antes\pico\graficos
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\graficos\cpu_memoria.png
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\graficos\respuesta_throughput.png
+Adding         G08_Rendimiento\resultados\antes\pico\jmeter.log
+Adding         G08_Rendimiento\resultados\antes\pico\monitoreo.csv
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\css\dashboard.css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\css\jquery-ui.min.css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\css\jquery-ui.structure.min.css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\css\jquery-ui.theme.min.css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\css\legends.css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\css\theme.blue.css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js\curvedLines.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js\customGraph.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js\dashboard-commons.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js\dashboard.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js\graph.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js\hashtable.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js\jquery-ui.min.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js\jquery.cookie.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js\jquery.numberformatter-1.2.3.min.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\js\jquery.tablesorter.min.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\pages
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\pages\CustomsGraphs.html
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\pages\OverTime.html
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\pages\ResponseTimes.html
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\content\pages\Throughput.html
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\reporte-html\content\pages\icon-apache.png
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\index.html
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\README.md
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\.bower.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\README.md
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css\bootstrap.min.css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.eot
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.svg
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.ttf
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff2
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js\bootstrap.min.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\.bower.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\.travis.yml
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\API.md
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\CONTRIBUTING.md
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\FAQ.md
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\Makefile
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\NEWS.md
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\PLUGINS.md
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\README.md
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\component.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.min.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\flot.jquery.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.colorhelpers.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.canvas.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.categories.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.crosshair.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.errorbars.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.fillbetween.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.image.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.navigate.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.pie.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.resize.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.selection.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.symbol.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.threshold.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.time.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\package.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\.bower.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\README.md
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\jquery.flot.axislabels.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\.bower.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\bower.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\excanvas.min.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.min.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.source.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.bower.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.npmignore
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\bower.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.min.css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\FontAwesome.otf
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.eot
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.svg
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.ttf
+Adding  (bin)  G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.woff
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\bordered-pulled.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\core.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\extras.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\fixed-width.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\font-awesome.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\icons.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\larger.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\list.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\mixins.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\path.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\rotated-flipped.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\spinning.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\stacked.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\variables.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_bordered-pulled.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_core.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_extras.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_fixed-width.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_icons.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_larger.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_list.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_mixins.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_path.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_rotated-flipped.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_spinning.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_stacked.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_variables.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\font-awesome.scss
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\.bower.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\bower.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.map
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\.bower.json
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\README.md
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\dist
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\dist\css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\dist\css\sb-admin-2.css
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\dist\js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\dist\js\sb-admin-2.js
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\less\mixins.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\less\sb-admin-2.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\sbadmin2-1.0.7\less\variables.less
+Adding         G08_Rendimiento\resultados\antes\pico\reporte-html\statistics.json
+Adding         G08_Rendimiento\resultados\antes\pico\resumen.json
+Adding         G08_Rendimiento\resultados\despues
+Adding         G08_Rendimiento\resultados\despues\carga
+Adding         G08_Rendimiento\resultados\despues\carga\app.err.log
+Adding         G08_Rendimiento\resultados\despues\carga\app.log
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\consola-jmeter.txt
+Adding         G08_Rendimiento\resultados\despues\carga\graficos
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\graficos\cpu_memoria.png
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\graficos\respuesta_throughput.png
+Adding         G08_Rendimiento\resultados\despues\carga\jmeter.log
+Adding         G08_Rendimiento\resultados\despues\carga\monitoreo.csv
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\css\dashboard.css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\css\jquery-ui.min.css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\css\jquery-ui.structure.min.css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\css\jquery-ui.theme.min.css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\css\legends.css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\css\theme.blue.css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js\curvedLines.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js\customGraph.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js\dashboard-commons.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js\dashboard.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js\graph.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js\hashtable.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js\jquery-ui.min.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js\jquery.cookie.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js\jquery.numberformatter-1.2.3.min.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\js\jquery.tablesorter.min.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\pages
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\pages\CustomsGraphs.html
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\pages\OverTime.html
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\pages\ResponseTimes.html
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\content\pages\Throughput.html
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\reporte-html\content\pages\icon-apache.png
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\index.html
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\README.md
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\.bower.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\README.md
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css\bootstrap.min.css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.eot
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.svg
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.ttf
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff2
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js\bootstrap.min.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\.bower.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\.travis.yml
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\API.md
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\CONTRIBUTING.md
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\FAQ.md
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\Makefile
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\NEWS.md
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\PLUGINS.md
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\README.md
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\component.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.min.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\flot.jquery.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.colorhelpers.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.canvas.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.categories.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.crosshair.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.errorbars.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.fillbetween.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.image.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.navigate.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.pie.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.resize.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.selection.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.symbol.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.threshold.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.time.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot\package.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\.bower.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\README.md
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\jquery.flot.axislabels.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\.bower.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\bower.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\excanvas.min.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.min.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.source.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.bower.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.npmignore
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\bower.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.min.css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\FontAwesome.otf
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.eot
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.svg
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.ttf
+Adding  (bin)  G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.woff
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\bordered-pulled.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\core.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\extras.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\fixed-width.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\font-awesome.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\icons.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\larger.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\list.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\mixins.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\path.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\rotated-flipped.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\spinning.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\stacked.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\variables.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_bordered-pulled.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_core.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_extras.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_fixed-width.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_icons.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_larger.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_list.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_mixins.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_path.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_rotated-flipped.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_spinning.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_stacked.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_variables.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\font-awesome.scss
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\.bower.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\bower.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.map
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\.bower.json
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\README.md
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\dist
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\dist\css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\dist\css\sb-admin-2.css
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\dist\js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\dist\js\sb-admin-2.js
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\less\mixins.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\less\sb-admin-2.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\sbadmin2-1.0.7\less\variables.less
+Adding         G08_Rendimiento\resultados\despues\carga\reporte-html\statistics.json
+Adding         G08_Rendimiento\resultados\despues\carga\resumen.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad
+Adding         G08_Rendimiento\resultados\despues\estabilidad\app.err.log
+Adding         G08_Rendimiento\resultados\despues\estabilidad\app.log
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\consola-jmeter.txt
+Adding         G08_Rendimiento\resultados\despues\estabilidad\graficos
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\graficos\cpu_memoria.png
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\graficos\respuesta_throughput.png
+Adding         G08_Rendimiento\resultados\despues\estabilidad\jmeter.log
+Adding         G08_Rendimiento\resultados\despues\estabilidad\monitoreo.csv
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\css\dashboard.css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\css\jquery-ui.min.css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\css\jquery-ui.structure.min.css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\css\jquery-ui.theme.min.css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\css\legends.css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\css\theme.blue.css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js\curvedLines.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js\customGraph.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js\dashboard-commons.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js\dashboard.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js\graph.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js\hashtable.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js\jquery-ui.min.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js\jquery.cookie.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js\jquery.numberformatter-1.2.3.min.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\js\jquery.tablesorter.min.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\pages
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\pages\CustomsGraphs.html
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\pages\OverTime.html
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\pages\ResponseTimes.html
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\pages\Throughput.html
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\reporte-html\content\pages\icon-apache.png
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\index.html
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\README.md
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\README.md
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css\bootstrap.min.css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.eot
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.svg
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.ttf
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff2
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js\bootstrap.min.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\.travis.yml
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\API.md
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\CONTRIBUTING.md
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\FAQ.md
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\Makefile
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\NEWS.md
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\PLUGINS.md
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\README.md
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\component.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.min.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\flot.jquery.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.colorhelpers.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.canvas.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.categories.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.crosshair.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.errorbars.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.fillbetween.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.image.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.navigate.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.pie.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.resize.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.selection.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.symbol.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.threshold.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.time.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot\package.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\README.md
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\jquery.flot.axislabels.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\bower.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\excanvas.min.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.min.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.source.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.npmignore
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\bower.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.min.css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\FontAwesome.otf
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.eot
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.svg
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.ttf
+Adding  (bin)  G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.woff
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\bordered-pulled.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\core.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\extras.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\fixed-width.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\font-awesome.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\icons.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\larger.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\list.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\mixins.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\path.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\rotated-flipped.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\spinning.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\stacked.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\variables.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_bordered-pulled.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_core.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_extras.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_fixed-width.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_icons.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_larger.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_list.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_mixins.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_path.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_rotated-flipped.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_spinning.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_stacked.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_variables.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\font-awesome.scss
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\bower.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.map
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\README.md
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\dist
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\dist\css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\dist\css\sb-admin-2.css
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\dist\js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\dist\js\sb-admin-2.js
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\less\mixins.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\less\sb-admin-2.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\sbadmin2-1.0.7\less\variables.less
+Adding         G08_Rendimiento\resultados\despues\estabilidad\reporte-html\statistics.json
+Adding         G08_Rendimiento\resultados\despues\estabilidad\resumen.json
+Adding         G08_Rendimiento\resultados\despues\estres
+Adding         G08_Rendimiento\resultados\despues\estres\app.err.log
+Adding         G08_Rendimiento\resultados\despues\estres\app.log
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\consola-jmeter.txt
+Adding         G08_Rendimiento\resultados\despues\estres\graficos
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\graficos\cpu_memoria.png
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\graficos\respuesta_throughput.png
+Adding         G08_Rendimiento\resultados\despues\estres\jmeter.log
+Adding         G08_Rendimiento\resultados\despues\estres\monitoreo.csv
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\css\dashboard.css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\css\jquery-ui.min.css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\css\jquery-ui.structure.min.css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\css\jquery-ui.theme.min.css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\css\legends.css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\css\theme.blue.css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js\curvedLines.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js\customGraph.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js\dashboard-commons.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js\dashboard.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js\graph.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js\hashtable.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js\jquery-ui.min.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js\jquery.cookie.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js\jquery.numberformatter-1.2.3.min.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\js\jquery.tablesorter.min.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\pages
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\pages\CustomsGraphs.html
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\pages\OverTime.html
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\pages\ResponseTimes.html
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\content\pages\Throughput.html
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\reporte-html\content\pages\icon-apache.png
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\index.html
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\README.md
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\README.md
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css\bootstrap.min.css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.eot
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.svg
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.ttf
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff2
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js\bootstrap.min.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\.travis.yml
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\API.md
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\CONTRIBUTING.md
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\FAQ.md
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\Makefile
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\NEWS.md
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\PLUGINS.md
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\README.md
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\component.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.min.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\flot.jquery.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.colorhelpers.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.canvas.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.categories.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.crosshair.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.errorbars.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.fillbetween.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.image.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.navigate.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.pie.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.resize.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.selection.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.symbol.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.threshold.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.time.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot\package.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\README.md
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\jquery.flot.axislabels.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\bower.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\excanvas.min.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.min.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.source.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.npmignore
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\bower.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.min.css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\FontAwesome.otf
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.eot
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.svg
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.ttf
+Adding  (bin)  G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.woff
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\bordered-pulled.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\core.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\extras.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\fixed-width.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\font-awesome.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\icons.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\larger.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\list.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\mixins.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\path.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\rotated-flipped.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\spinning.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\stacked.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\variables.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_bordered-pulled.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_core.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_extras.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_fixed-width.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_icons.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_larger.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_list.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_mixins.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_path.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_rotated-flipped.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_spinning.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_stacked.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_variables.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\font-awesome.scss
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\bower.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.map
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\.bower.json
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\README.md
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\dist
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\dist\css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\dist\css\sb-admin-2.css
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\dist\js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\dist\js\sb-admin-2.js
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\less\mixins.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\less\sb-admin-2.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\sbadmin2-1.0.7\less\variables.less
+Adding         G08_Rendimiento\resultados\despues\estres\reporte-html\statistics.json
+Adding         G08_Rendimiento\resultados\despues\estres\resumen.json
+Adding         G08_Rendimiento\resultados\despues\pico
+Adding         G08_Rendimiento\resultados\despues\pico\app.err.log
+Adding         G08_Rendimiento\resultados\despues\pico\app.log
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\consola-jmeter.txt
+Adding         G08_Rendimiento\resultados\despues\pico\graficos
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\graficos\cpu_memoria.png
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\graficos\respuesta_throughput.png
+Adding         G08_Rendimiento\resultados\despues\pico\jmeter.log
+Adding         G08_Rendimiento\resultados\despues\pico\monitoreo.csv
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\css\dashboard.css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\css\jquery-ui.min.css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\css\jquery-ui.structure.min.css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\css\jquery-ui.theme.min.css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\css\legends.css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\css\theme.blue.css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js\curvedLines.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js\customGraph.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js\dashboard-commons.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js\dashboard.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js\graph.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js\hashtable.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js\jquery-ui.min.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js\jquery.cookie.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js\jquery.numberformatter-1.2.3.min.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\js\jquery.tablesorter.min.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\pages
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\pages\CustomsGraphs.html
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\pages\OverTime.html
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\pages\ResponseTimes.html
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\content\pages\Throughput.html
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\reporte-html\content\pages\icon-apache.png
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\index.html
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\README.md
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\.bower.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\README.md
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\css\bootstrap.min.css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.eot
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.svg
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.ttf
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff2
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\bootstrap\dist\js\bootstrap.min.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\.bower.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\.travis.yml
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\API.md
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\CONTRIBUTING.md
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\FAQ.md
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\Makefile
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\NEWS.md
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\PLUGINS.md
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\README.md
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\component.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\excanvas.min.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\flot.jquery.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.colorhelpers.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.canvas.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.categories.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.crosshair.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.errorbars.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.fillbetween.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.image.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.navigate.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.pie.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.resize.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.selection.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.stack.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.symbol.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.threshold.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\jquery.flot.time.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot\package.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\.bower.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\README.md
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot-axislabels\jquery.flot.axislabels.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\.bower.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\bower.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\excanvas.min.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.min.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\flot.tooltip\js\jquery.flot.tooltip.source.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.bower.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\.npmignore
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\bower.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\css\font-awesome.min.css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\FontAwesome.otf
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.eot
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.svg
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.ttf
+Adding  (bin)  G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\fonts\fontawesome-webfont.woff
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\bordered-pulled.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\core.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\extras.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\fixed-width.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\font-awesome.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\icons.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\larger.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\list.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\mixins.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\path.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\rotated-flipped.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\spinning.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\stacked.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\less\variables.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_bordered-pulled.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_core.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_extras.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_fixed-width.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_icons.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_larger.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_list.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_mixins.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_path.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_rotated-flipped.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_spinning.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_stacked.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\_variables.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\font-awesome\scss\font-awesome.scss
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\.bower.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\bower.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\jquery\dist\jquery.min.map
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\.bower.json
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\README.md
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\bower_components\metisMenu\dist\metisMenu.min.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\dist
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\dist\css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\dist\css\sb-admin-2.css
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\dist\js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\dist\js\sb-admin-2.js
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\less\mixins.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\less\sb-admin-2.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\sbadmin2-1.0.7\less\variables.less
+Adding         G08_Rendimiento\resultados\despues\pico\reporte-html\statistics.json
+Adding         G08_Rendimiento\resultados\despues\pico\resumen.json
+Adding         G08_Rendimiento\scripts\analizar.py
+Adding         G09_Calidad_Selenium
+Adding  (bin)  G09_Calidad_Selenium\G09_Informe_Selenium.docx
+Adding         G09_Calidad_Selenium\capturas_manual
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\01_login.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\02_mesero_tablero.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\03_nuevo_pedido.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\04_pedido_registrado.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\05_cocina_pendiente.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\06_cocina_en_preparacion.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\07_mesero_listo_para_entregar.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\08_caja_cobro.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\09_caja_cobrado.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\10_admin_menu_mesas.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\11_admin_usuarios.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\12_admin_reportes_auditoria.png
+Adding  (bin)  G09_Calidad_Selenium\capturas_manual\13_acceso_denegado.png
+Adding         G09_Calidad_Selenium\generar_g09.py
+Adding         G09_Calidad_Selenium\reportes_edge
+Adding         G09_Calidad_Selenium\reportes_edge\TEST-pe.edu.unsa.calidad.restaurante.web.selenium.AceptacionWebIT.xml
+Adding         Manuales
+Adding  (bin)  Manuales\Manual_Tecnico.docx
+Adding  (bin)  Manuales\Manual_de_Usuario.docx
+Adding         Manuales\generar_manuales.py
+Adding         Trazabilidad_y_Defectos
+Adding  (bin)  Trazabilidad_y_Defectos\Matriz_de_Trazabilidad.xlsx
+Adding  (bin)  Trazabilidad_y_Defectos\Registro_de_Defectos.xlsx
+Adding         Trazabilidad_y_Defectos\generar_trazabilidad.py
+Sending        producto\README.md
+Transmitting file data .......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................done
+Committing transaction...
+Committed revision 22.
+(codigo de salida: 0)
+
+$ s configurador add --force --parents --quiet Informe_Final G05_Configuracion
+(codigo de salida: 0)
+
+$ s configurador commit -m r25: informe final, dictamen de liberacion (APTO CON OBSERVACIONES), manifiesto de evidencias e informe G05 (posteriores a la etiqueta v1.0.0 porque la describen) .
+Adding  (bin)  G05_Configuracion\G05_Informe_Configuracion.docx
+Adding         G05_Configuracion\evidencias\06_etiqueta_recuperacion_respaldo.txt
+Adding         G05_Configuracion\evidencias\07_commit_documentacion.txt
+Adding         Informe_Final
+Adding  (bin)  Informe_Final\Dictamen_de_Liberacion.docx
+Adding  (bin)  Informe_Final\Informe_Final_SaborPedidos.docx
+Adding  (bin)  Informe_Final\MANIFIESTO_EVIDENCIAS.xlsx
+Adding         Informe_Final\generar_informe_final.py
+Transmitting file data .......done
+Committing transaction...
+Committed revision 25.
+(codigo de salida: 0)
+

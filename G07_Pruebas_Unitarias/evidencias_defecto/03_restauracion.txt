@@ -1,0 +1,2 @@
+Reverted 'src\main\java\pe\edu\unsa\calidad\restaurante\domain\ValidadorPago.java'
+(sin salida = archivo igual a la revision)

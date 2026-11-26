@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"><title>Acceso denegado</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="login-wrap">
+    <div class="login-card">
+        <h1 id="titulo-denegado">Acceso denegado</h1>
+        <p class="sub">Su rol no tiene permiso para realizar esta operacion (HTTP 403).</p>
+        <a class="btn block" style="text-align:center" th:href="@{/}" id="btn-inicio">Volver al inicio</a>
+    </div>
+</div>
+</body>
+</html>

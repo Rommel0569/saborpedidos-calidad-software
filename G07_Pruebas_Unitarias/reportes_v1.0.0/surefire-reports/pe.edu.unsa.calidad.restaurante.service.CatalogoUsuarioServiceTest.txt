@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: pe.edu.unsa.calidad.restaurante.service.CatalogoUsuarioServiceTest
+-------------------------------------------------------------------------------
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.008 s -- in pe.edu.unsa.calidad.restaurante.service.CatalogoUsuarioServiceTest

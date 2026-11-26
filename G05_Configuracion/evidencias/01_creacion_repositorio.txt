@@ -1,0 +1,59 @@
+### Crear repositorio con svnadmin
+$ svnadmin create /c/Users/USER/Documents/CALIDADLAB+/G05_Configuracion/repositorio/restaurante
+(codigo de salida: 0)
+
+### Configuracion escrita en /c/Users/USER/Documents/CALIDADLAB+/G05_Configuracion/repositorio/restaurante/conf (svnserve.conf, passwd, authz)
+### Iniciar svnserve (daemon, puerto 3690)
+svnserve iniciado (svn://localhost:3690)
+### r1: estructura estandar (la crea el responsable de configuracion)
+$ s configurador mkdir -m r1: estructura estandar del repositorio (trunk, branches, tags) svn://localhost/restaurante/trunk svn://localhost/restaurante/branches svn://localhost/restaurante/tags
+Committing transaction...
+Committed revision 1.
+(codigo de salida: 0)
+
+### Verificacion de permisos por rol
+-- el evaluador intenta crear una etiqueta (debe ser DENEGADO)
+$ s evaluador mkdir -m intento no autorizado svn://localhost/restaurante/tags/prueba-denegada
+Committing transaction...
+svn: E220004: Access denied
+(codigo de salida: 1)
+
+-- el desarrollador intenta crear una etiqueta (debe ser DENEGADO)
+$ s desarrollador mkdir -m intento no autorizado svn://localhost/restaurante/tags/prueba-denegada
+Committing transaction...
+svn: E220004: Access denied
+(codigo de salida: 1)
+
+-- el evaluador intenta escribir en trunk (debe ser DENEGADO)
+$ s evaluador mkdir -m intento no autorizado svn://localhost/restaurante/trunk/prueba-denegada
+Committing transaction...
+svn: E220004: Access denied
+(codigo de salida: 1)
+
+-- credenciales incorrectas (debe fallar la autenticacion)
+$ svn --username desarrollador --password incorrecta --no-auth-cache --non-interactive ls svn://localhost/restaurante
+svn: E170013: Unable to connect to a repository at URL 'svn://localhost/restaurante'
+svn: E170001: Authentication error from server: Password incorrect
+(codigo de salida: 1)
+
+### Checkout del trunk (copia de trabajo en /c/Users/USER/Documents/CALIDADLAB+/wc)
+$ s desarrollador checkout svn://localhost/restaurante/trunk /c/Users/USER/Documents/CALIDADLAB+/wc
+Checked out revision 1.
+(codigo de salida: 0)
+
+$ s desarrollador info /c/Users/USER/Documents/CALIDADLAB+/wc
+Path: C:\Users\USER\Documents\CALIDADLAB+\wc
+Working Copy Root Path: C:\Users\USER\Documents\CALIDADLAB+\wc
+URL: svn://localhost/restaurante/trunk
+Relative URL: ^/trunk
+Repository Root: svn://localhost/restaurante
+Repository UUID: b168f594-2043-394b-aac6-6a9a8b6d3dbe
+Revision: 1
+Node Kind: directory
+Schedule: normal
+Last Changed Author: configurador
+Last Changed Rev: 1
+Last Changed Date: 2026-11-23 20:35:21 -0500 (lun., 23 nov. 2026)
+
+(codigo de salida: 0)
+

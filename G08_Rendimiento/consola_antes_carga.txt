@@ -1,0 +1,5 @@
+﻿=== antes / carga : 2026-11-23T20:59:53
+[08:59:54 p. m.] Iniciando aplicacion (antes/carga)
+[09:00:00 p. m.] Ejecutando JMeter
+[09:05:03 p. m.] Fin del escenario
+=== TODOS LOS ESCENARIOS TERMINADOS: 2026-11-23T21:05:14

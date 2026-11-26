@@ -1,0 +1,15 @@
+@startsalt M02_mesero_tablero
+{+
+  { <b>SaborPedidos | [Mesas y pedidos] | . | mesero1 (MESERO) | [Cerrar sesion] }
+  ==
+  <b>Disponibilidad de mesas
+  { [Mesa 1: Libre - Nuevo pedido] | [Mesa 2: Ocupada] | [Mesa 3: Libre - Nuevo pedido] | [Mesa 4: Libre - Nuevo pedido] }
+  ==
+  <b>Pedidos en curso
+  {#
+    # | Mesa | Detalle | Total | Estado | Accion
+    5 | 2 | 2x Lomo saltado, 1x Gaseosa | S/ 62.80 | Listo | [Confirmar entrega]
+    6 | 4 | 1x Ceviche clasico | S/ 32.50 | Pendiente | .
+  }
+}
+@endsalt

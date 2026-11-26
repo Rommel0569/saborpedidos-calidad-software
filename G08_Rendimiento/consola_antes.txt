@@ -1,0 +1,29 @@
+﻿=== antes / carga : 2026-11-23T20:28:25
+powershell : Remove-Item : No se puede quitar el elemento 
+En línea: 1 Carácter: 502
++ ... lyContinue; powershell -NoProfile -File scripts\ejecutar-todos.ps1 -E ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Remove-Item : N...ar el elemento :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\antes\carga: El proceso no puede obtener acceso al 
+archivo 'C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\antes\carga' porque está siendo utilizado en 
+otro proceso.
+En C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\scripts\ejecutar-escenario.ps1: 18 Carácter: 26
++ if (Test-Path $salida) { Remove-Item $salida -Recurse -Force }
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\USER\D...dos\antes\carga:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+=== antes / estres : 2026-11-23T20:28:36
+[08:28:36 p. m.] Iniciando aplicacion (antes/estres)
+[08:28:50 p. m.] Ejecutando JMeter
+[08:37:54 p. m.] Fin del escenario
+=== antes / pico : 2026-11-23T20:38:04
+[08:38:05 p. m.] Iniciando aplicacion (antes/pico)
+[08:38:11 p. m.] Ejecutando JMeter
+[08:44:15 p. m.] Fin del escenario
+=== antes / estabilidad : 2026-11-23T20:44:25
+[08:44:26 p. m.] Iniciando aplicacion (antes/estabilidad)
+[08:44:32 p. m.] Ejecutando JMeter
+[08:59:35 p. m.] Fin del escenario
+=== TODOS LOS ESCENARIOS TERMINADOS: 2026-11-23T20:59:46

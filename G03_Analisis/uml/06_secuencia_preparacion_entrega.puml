@@ -1,0 +1,38 @@
+@startuml 06_secuencia_preparacion_entrega
+title Secuencia - CU-02 Preparar y entregar pedido (P02)
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+autonumber
+
+actor Cocina
+actor Mesero
+participant "Controlador" as CTRL
+participant PedidoService as SRV
+participant MaquinaEstados as ME
+database BD
+
+Cocina -> CTRL : iniciar preparacion (pedido N)
+CTRL -> SRV : cambiarEstado(N, EN_PREPARACION, cocina1)
+SRV -> BD : leer pedido
+SRV -> ME : validarTransicion(PENDIENTE, EN_PREPARACION, COCINA)
+ME --> SRV : OK
+SRV -> BD : actualizar estado + historial + auditoria
+CTRL --> Cocina : "En preparacion"
+
+Cocina -> CTRL : marcar listo
+CTRL -> SRV : cambiarEstado(N, LISTO, cocina1)
+SRV -> ME : validarTransicion(EN_PREPARACION, LISTO, COCINA)
+SRV -> BD : actualizar estado + historial
+CTRL --> Cocina : "Listo"
+
+Mesero -> CTRL : confirmar entrega
+CTRL -> SRV : cambiarEstado(N, ENTREGADO, mesero1)
+SRV -> ME : validarTransicion(LISTO, ENTREGADO, MESERO)
+alt transicion invalida o rol incorrecto
+  ME --> SRV : ReglaNegocioException (409 / 403)
+  SRV --> CTRL : error controlado, estado anterior intacto
+else valida
+  SRV -> BD : actualizar estado + historial
+  CTRL --> Mesero : "Entregado" (habilitado para cobro)
+end
+@enduml

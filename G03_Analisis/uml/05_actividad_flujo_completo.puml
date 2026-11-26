@@ -1,0 +1,68 @@
+@startuml 05_actividad_flujo_completo
+title Flujo completo del pedido: P01 Registro -> P02 Preparacion y entrega -> P03 Cobro y cierre
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam ActivityBackgroundColor #FFF4E0
+skinparam ActivityBorderColor #B5342B
+
+|Mesero|
+start
+:Iniciar sesion (RF-01);
+:Consultar mesas libres (RF-06);
+:Seleccionar mesa libre;
+:Consultar menu activo (RF-07);
+:Indicar cantidades por producto;
+:Confirmar pedido;
+
+|Sistema|
+if (Sesion y rol MESERO validos?) then (si)
+else (no)
+  :Rechazar acceso 401/403 (RF-02);
+  stop
+endif
+if (Items, productos activos,\ncantidades 1..50 y mesa libre?) then (validos)
+  :Bloquear mesa (pesimista);
+  :Calcular total con BigDecimal (RF-10);
+  :Guardar pedido + detalles + historial\n(transaccion atomica, RF-08);
+  :Mesa = OCUPADA\nPedido = PENDIENTE;
+else (invalidos)
+  :Informar motivo sin guardar nada (RF-09);
+  |Mesero|
+  :Corregir y reintentar;
+  stop
+endif
+
+|Cocina|
+:Consultar bandeja de pendientes;
+:Iniciar preparacion (RF-12);
+|Sistema|
+:Validar transicion\nPENDIENTE -> EN_PREPARACION (RF-15);
+|Cocina|
+:Marcar pedido listo (RF-13);
+|Sistema|
+:Validar transicion\nEN_PREPARACION -> LISTO;
+
+|Mesero|
+:Ver pedido LISTO;
+:Confirmar entrega (RF-14);
+|Sistema|
+:Validar transicion\nLISTO -> ENTREGADO;
+
+|Caja|
+:Consultar pedidos ENTREGADOS;
+:Ingresar monto recibido;
+|Sistema|
+if (Pedido ENTREGADO y\nmonto >= total?) then (si)
+  :Registrar pago + cerrar pedido\n+ liberar mesa (una transaccion, RF-16/17);
+  :Auditar evento;
+else (no)
+  :Rechazar cobro (400/409)\nsin cambios;
+  |Caja|
+  :Corregir monto;
+  stop
+endif
+
+|Administrador|
+:Consultar reporte de ventas\npor fechas (RF-18);
+stop
+@enduml

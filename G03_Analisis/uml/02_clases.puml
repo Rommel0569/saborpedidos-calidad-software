@@ -1,0 +1,167 @@
+@startuml 02_clases
+!pragma layout smetana
+title Diagrama de clases - dominio, reglas y servicios
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam classAttributeIconSize 0
+
+package "model (entidades JPA)" {
+  enum Rol {
+    ADMIN
+    MESERO
+    COCINA
+    CAJERO
+  }
+  enum EstadoPedido {
+    PENDIENTE
+    EN_PREPARACION
+    LISTO
+    ENTREGADO
+    CERRADO
+    ANULADO
+  }
+  enum EstadoMesa {
+    LIBRE
+    OCUPADA
+  }
+  class Usuario {
+    id
+    username
+    passwordHash
+    nombre
+    rol
+    activo
+  }
+  class Mesa {
+    id
+    numero
+    estado
+  }
+  class Producto {
+    id
+    nombre
+    precio
+    categoria
+    activo
+  }
+  class Pedido {
+    id
+    estado
+    total
+    fechaCreacion
+    claveOperacion
+    version
+  }
+  class DetallePedido {
+    id
+    cantidad
+    precioUnitario
+    subtotal()
+  }
+  class Pago {
+    id
+    montoRecibido
+    total
+    cambio
+    fecha
+  }
+  class HistorialEstado {
+    id
+    pedidoId
+    desde
+    hasta
+    usuario
+    fecha
+  }
+  class EventoAuditoria {
+    id
+    usuario
+    accion
+    entidad
+    entidadId
+    resultado
+    fecha
+  }
+}
+
+package "domain (reglas de negocio puras)" {
+  class CalculadoraImportes <<utilidad>> {
+    +subtotal()
+    +total()
+    +cambio()
+  }
+  class MaquinaEstados <<utilidad>> {
+    +siguiente()
+    +rolResponsable()
+    +validarTransicion()
+  }
+  class ValidadorPedido <<utilidad>> {
+    +CANTIDAD_MAXIMA
+    +validarCantidad()
+    +validarProducto()
+    +validarMesaDisponible()
+  }
+  class ValidadorPago <<utilidad>> {
+    +validar()
+  }
+  class ReglaNegocioException {
+    estadoHttp
+  }
+}
+
+package "service (casos de uso)" {
+  class PedidoService {
+    +crear()
+    +cambiarEstado()
+    +buscar()
+  }
+  class PagoService {
+    +cobrar()
+  }
+  class CatalogoService {
+    +crearProducto()
+    +crearMesa()
+  }
+  class UsuarioService {
+    +crear()
+    +cambiarActivo()
+  }
+  class ReporteService {
+    +ventas()
+  }
+  class AuditoriaService {
+    +registrar()
+  }
+}
+
+package "web" {
+  class UiController
+  class ApiController
+}
+
+Usuario --> Rol
+Usuario "1" <-- "0..*" Pedido : mesero
+Mesa "1" <-- "0..*" Pedido
+Pedido "1" *-- "1..*" DetallePedido
+DetallePedido "0..*" --> "1" Producto
+Pedido --> EstadoPedido
+Mesa --> EstadoMesa
+Pedido "1" <-- "0..1" Pago
+Usuario "1" <-- "0..*" Pago : cajero
+
+PedidoService ..> CalculadoraImportes
+PedidoService ..> MaquinaEstados
+PedidoService ..> ValidadorPedido
+PagoService ..> ValidadorPago
+PagoService ..> CalculadoraImportes
+PedidoService ..> AuditoriaService
+PagoService ..> AuditoriaService
+PedidoService ..> HistorialEstado
+UiController ..> PedidoService
+UiController ..> PagoService
+UiController ..> CatalogoService
+UiController ..> ReporteService
+ApiController ..> PedidoService
+ApiController ..> PagoService
+ApiController ..> ReporteService
+@enduml

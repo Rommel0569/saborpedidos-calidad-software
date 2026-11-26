@@ -1,0 +1,209 @@
+2026-11-23 20:44:33,464 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: Loading user properties from: C:\Users\USER\Documents\CALIDADLAB+\tools\apache-jmeter-5.6.3\bin\user.properties
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: Loading system properties from: C:\Users\USER\Documents\CALIDADLAB+\tools\apache-jmeter-5.6.3\bin\system.properties
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: Setting JMeter property: jmeter=.save.saveservice.timestamp_format=yyyy-MM-dd HH:mm:ss
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: Setting JMeter property: jmeter=.reportgenerator.overall_granularity=5000
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: Version 5.6.3
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: java.version=17.0.12
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: java.vm.name=Java HotSpot(TM) 64-Bit Server VM
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: os.name=Windows 11
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: os.arch=amd64
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: os.version=10.0
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: file.encoding=Cp1252
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: java.awt.headless=true
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-11-23 20:44:33,475 INFO o.a.j.JMeter: Available Processors =20
+2026-11-23 20:44:33,486 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-11-23 20:44:33,486 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-11-23 20:44:33,486 INFO o.a.j.JMeter: JMeterHome=C:\Users\USER\Documents\CALIDADLAB+\tools\apache-jmeter-5.6.3
+2026-11-23 20:44:33,486 INFO o.a.j.JMeter: user.dir  =C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento
+2026-11-23 20:44:33,486 INFO o.a.j.JMeter: PWD       =C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento
+2026-11-23 20:44:33,486 INFO o.a.j.JMeter: IP: 192.168.56.1 Name: Rommel FullName: 192.168.56.1
+2026-11-23 20:44:33,494 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\antes\estabilidad\reporte-html'
+2026-11-23 20:44:33,494 INFO o.a.j.s.FileServer: Default base='C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento'
+2026-11-23 20:44:33,494 INFO o.a.j.s.FileServer: Set new base='C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\plan'
+2026-11-23 20:44:33,607 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-11-23 20:44:33,628 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-11-23 20:44:33,628 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-11-23 20:44:33,628 INFO o.a.j.s.SaveService: Loading file: C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\plan\estabilidad.jmx
+2026-11-23 20:44:33,666 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-23 20:44:33,666 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-23 20:44:33,666 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-23 20:44:33,666 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-23 20:44:33,666 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-11-23 20:44:33,666 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-11-23 20:44:33,686 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-11-23 20:44:33,692 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
+2026-11-23 20:44:33,692 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\antes\estabilidad\resultados.jtl
+2026-11-23 20:44:33,693 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: C:\Users\USER\Documents\CALIDADLAB+\tools\apache-jmeter-5.6.3\bin\reportgenerator.properties
+2026-11-23 20:44:33,693 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
+2026-11-23 20:44:33,696 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
+2026-11-23 20:44:33,698 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
+2026-11-23 20:44:33,698 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
+2026-11-23 20:44:33,698 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
+2026-11-23 20:44:33,698 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
+2026-11-23 20:44:33,698 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
+2026-11-23 20:44:33,698 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
+2026-11-23 20:44:33,698 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
+2026-11-23 20:44:33,698 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
+2026-11-23 20:44:33,701 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 20:44:33,701 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 20:44:33,701 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 20:44:33,701 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 20:44:33,701 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 20:44:33,701 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 20:44:33,701 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 20:44:33,701 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 20:44:33,701 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 20:44:33,701 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-23 20:44:33,702 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
+2026-11-23 20:44:33,702 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
+2026-11-23 20:44:33,702 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
+2026-11-23 20:44:33,702 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
+2026-11-23 20:44:33,702 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
+2026-11-23 20:44:33,702 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
+2026-11-23 20:44:33,710 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-11-23 20:44:33,711 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-11-23 20:44:33,711 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-11-23 20:44:33,714 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-11-23 20:44:33,714 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-11-23 20:44:33,758 INFO o.a.j.JMeter: Running test (1795484673758)
+2026-11-23 20:44:33,767 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Estabilidad 10 usuarios 15 min
+2026-11-23 20:44:33,767 INFO o.a.j.e.StandardJMeterEngine: Starting 10 threads for group Estabilidad 10 usuarios 15 min.
+2026-11-23 20:44:33,767 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-11-23 20:44:33,767 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=10 ramp-up=30 delayedStart=false
+2026-11-23 20:44:33,773 INFO o.a.j.t.JMeterThread: Thread started: Estabilidad 10 usuarios 15 min 1-1
+2026-11-23 20:44:33,777 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-11-23 20:44:33,777 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-11-23 20:44:34,296 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = Rommel
+2026-11-23 20:44:34,296 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-11-23 20:44:34,296 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-11-23 20:44:34,296 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-11-23 20:44:34,296 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-11-23 20:44:34,296 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-11-23 20:44:34,522 INFO o.a.j.r.Summariser: summary +      1 in 00:00:01 =    1.3/s Avg:   185 Min:   185 Max:   185 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+2026-11-23 20:44:36,773 INFO o.a.j.t.JMeterThread: Thread started: Estabilidad 10 usuarios 15 min 1-2
+2026-11-23 20:44:39,769 INFO o.a.j.t.JMeterThread: Thread started: Estabilidad 10 usuarios 15 min 1-3
+2026-11-23 20:44:42,769 INFO o.a.j.t.JMeterThread: Thread started: Estabilidad 10 usuarios 15 min 1-4
+2026-11-23 20:44:45,768 INFO o.a.j.t.JMeterThread: Thread started: Estabilidad 10 usuarios 15 min 1-5
+2026-11-23 20:44:48,770 INFO o.a.j.t.JMeterThread: Thread started: Estabilidad 10 usuarios 15 min 1-6
+2026-11-23 20:44:51,769 INFO o.a.j.t.JMeterThread: Thread started: Estabilidad 10 usuarios 15 min 1-7
+2026-11-23 20:44:54,768 INFO o.a.j.t.JMeterThread: Thread started: Estabilidad 10 usuarios 15 min 1-8
+2026-11-23 20:44:57,769 INFO o.a.j.t.JMeterThread: Thread started: Estabilidad 10 usuarios 15 min 1-9
+2026-11-23 20:45:00,025 INFO o.a.j.r.Summariser: summary +    223 in 00:00:26 =    8.7/s Avg:    57 Min:    52 Max:   168 Err:     0 (0.00%) Active: 9 Started: 9 Finished: 0
+2026-11-23 20:45:00,025 INFO o.a.j.r.Summariser: summary =    224 in 00:00:26 =    8.5/s Avg:    57 Min:    52 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:45:00,767 INFO o.a.j.t.JMeterThread: Thread started: Estabilidad 10 usuarios 15 min 1-10
+2026-11-23 20:45:30,058 INFO o.a.j.r.Summariser: summary +    532 in 00:00:30 =   17.7/s Avg:    53 Min:    50 Max:    64 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:45:30,058 INFO o.a.j.r.Summariser: summary =    756 in 00:00:56 =   13.4/s Avg:    55 Min:    50 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:46:00,089 INFO o.a.j.r.Summariser: summary +    534 in 00:00:30 =   17.8/s Avg:    53 Min:    50 Max:    60 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:46:00,089 INFO o.a.j.r.Summariser: summary =   1290 in 00:01:26 =   14.9/s Avg:    54 Min:    50 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:46:30,235 INFO o.a.j.r.Summariser: summary +    537 in 00:00:30 =   17.8/s Avg:    52 Min:    50 Max:    68 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:46:30,235 INFO o.a.j.r.Summariser: summary =   1827 in 00:01:56 =   15.7/s Avg:    53 Min:    50 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:47:00,056 INFO o.a.j.r.Summariser: summary +    530 in 00:00:30 =   17.8/s Avg:    53 Min:    50 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:47:00,057 INFO o.a.j.r.Summariser: summary =   2357 in 00:02:26 =   16.1/s Avg:    53 Min:    50 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:47:30,325 INFO o.a.j.r.Summariser: summary +    540 in 00:00:30 =   17.8/s Avg:    53 Min:    50 Max:    70 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:47:30,325 INFO o.a.j.r.Summariser: summary =   2897 in 00:02:57 =   16.4/s Avg:    53 Min:    50 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:48:00,168 INFO o.a.j.r.Summariser: summary +    530 in 00:00:30 =   17.8/s Avg:    54 Min:    49 Max:    70 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:48:00,169 INFO o.a.j.r.Summariser: summary =   3427 in 00:03:26 =   16.6/s Avg:    53 Min:    49 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:48:30,001 INFO o.a.j.r.Summariser: summary +    539 in 00:00:30 =   18.1/s Avg:    54 Min:    50 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:48:30,001 INFO o.a.j.r.Summariser: summary =   3966 in 00:03:56 =   16.8/s Avg:    53 Min:    49 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:49:00,202 INFO o.a.j.r.Summariser: summary +    531 in 00:00:30 =   17.6/s Avg:    53 Min:    50 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:49:00,202 INFO o.a.j.r.Summariser: summary =   4497 in 00:04:26 =   16.9/s Avg:    53 Min:    49 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:49:30,020 INFO o.a.j.r.Summariser: summary +    534 in 00:00:30 =   17.9/s Avg:    52 Min:    49 Max:    67 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:49:30,021 INFO o.a.j.r.Summariser: summary =   5031 in 00:04:56 =   17.0/s Avg:    53 Min:    49 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:50:00,116 INFO o.a.j.r.Summariser: summary +    536 in 00:00:30 =   17.8/s Avg:    53 Min:    50 Max:    70 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:50:00,116 INFO o.a.j.r.Summariser: summary =   5567 in 00:05:26 =   17.1/s Avg:    53 Min:    49 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:50:30,066 INFO o.a.j.r.Summariser: summary +    534 in 00:00:30 =   17.8/s Avg:    54 Min:    51 Max:    74 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:50:30,066 INFO o.a.j.r.Summariser: summary =   6101 in 00:05:56 =   17.1/s Avg:    53 Min:    49 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:51:00,102 INFO o.a.j.r.Summariser: summary +    536 in 00:00:30 =   17.8/s Avg:    53 Min:    49 Max:    65 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:51:00,102 INFO o.a.j.r.Summariser: summary =   6637 in 00:06:26 =   17.2/s Avg:    53 Min:    49 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:51:30,275 INFO o.a.j.r.Summariser: summary +    540 in 00:00:30 =   17.9/s Avg:    53 Min:    49 Max:    67 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:51:30,275 INFO o.a.j.r.Summariser: summary =   7177 in 00:06:57 =   17.2/s Avg:    53 Min:    49 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:52:00,020 INFO o.a.j.r.Summariser: summary +    534 in 00:00:30 =   18.0/s Avg:    52 Min:    49 Max:    65 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:52:00,020 INFO o.a.j.r.Summariser: summary =   7711 in 00:07:26 =   17.3/s Avg:    53 Min:    49 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:52:30,183 INFO o.a.j.r.Summariser: summary +    536 in 00:00:30 =   17.8/s Avg:    52 Min:    48 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:52:30,183 INFO o.a.j.r.Summariser: summary =   8247 in 00:07:56 =   17.3/s Avg:    53 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:53:00,485 INFO o.a.j.r.Summariser: summary +    540 in 00:00:30 =   17.8/s Avg:    54 Min:    50 Max:    76 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:53:00,485 INFO o.a.j.r.Summariser: summary =   8787 in 00:08:27 =   17.3/s Avg:    53 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:53:30,273 INFO o.a.j.r.Summariser: summary +    530 in 00:00:30 =   17.8/s Avg:    54 Min:    50 Max:    68 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:53:30,273 INFO o.a.j.r.Summariser: summary =   9317 in 00:08:57 =   17.4/s Avg:    53 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:54:00,068 INFO o.a.j.r.Summariser: summary +    530 in 00:00:30 =   17.8/s Avg:    54 Min:    50 Max:    80 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:54:00,068 INFO o.a.j.r.Summariser: summary =   9847 in 00:09:26 =   17.4/s Avg:    53 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:54:30,496 INFO o.a.j.r.Summariser: summary +    540 in 00:00:30 =   17.7/s Avg:    55 Min:    51 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:54:30,496 INFO o.a.j.r.Summariser: summary =  10387 in 00:09:57 =   17.4/s Avg:    53 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:55:00,324 INFO o.a.j.r.Summariser: summary +    530 in 00:00:30 =   17.8/s Avg:    55 Min:    50 Max:    72 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:55:00,324 INFO o.a.j.r.Summariser: summary =  10917 in 00:10:27 =   17.4/s Avg:    53 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:55:30,144 INFO o.a.j.r.Summariser: summary +    530 in 00:00:30 =   17.8/s Avg:    55 Min:    51 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:55:30,144 INFO o.a.j.r.Summariser: summary =  11447 in 00:10:56 =   17.4/s Avg:    53 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:56:00,507 INFO o.a.j.r.Summariser: summary +    540 in 00:00:30 =   17.8/s Avg:    55 Min:    50 Max:    75 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:56:00,507 INFO o.a.j.r.Summariser: summary =  11987 in 00:11:27 =   17.5/s Avg:    54 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:56:30,329 INFO o.a.j.r.Summariser: summary +    530 in 00:00:30 =   17.8/s Avg:    56 Min:    51 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:56:30,329 INFO o.a.j.r.Summariser: summary =  12517 in 00:11:57 =   17.5/s Avg:    54 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:57:00,130 INFO o.a.j.r.Summariser: summary +    530 in 00:00:30 =   17.8/s Avg:    54 Min:    50 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:57:00,130 INFO o.a.j.r.Summariser: summary =  13047 in 00:12:26 =   17.5/s Avg:    54 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:57:30,495 INFO o.a.j.r.Summariser: summary +    540 in 00:00:30 =   17.8/s Avg:    54 Min:    50 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:57:30,495 INFO o.a.j.r.Summariser: summary =  13587 in 00:12:57 =   17.5/s Avg:    54 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:58:00,281 INFO o.a.j.r.Summariser: summary +    530 in 00:00:30 =   17.8/s Avg:    55 Min:    50 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:58:00,281 INFO o.a.j.r.Summariser: summary =  14117 in 00:13:27 =   17.5/s Avg:    54 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:58:30,071 INFO o.a.j.r.Summariser: summary +    530 in 00:00:30 =   17.8/s Avg:    55 Min:    50 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:58:30,071 INFO o.a.j.r.Summariser: summary =  14647 in 00:13:56 =   17.5/s Avg:    54 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:59:00,379 INFO o.a.j.r.Summariser: summary +    540 in 00:00:30 =   17.8/s Avg:    55 Min:    50 Max:    70 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:59:00,379 INFO o.a.j.r.Summariser: summary =  15187 in 00:14:27 =   17.5/s Avg:    54 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:59:30,193 INFO o.a.j.r.Summariser: summary +    530 in 00:00:30 =   17.8/s Avg:    55 Min:    50 Max:    71 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-11-23 20:59:30,195 INFO o.a.j.r.Summariser: summary =  15717 in 00:14:56 =   17.5/s Avg:    54 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:59:33,585 INFO o.a.j.t.JMeterThread: Thread finished: Estabilidad 10 usuarios 15 min 1-2
+2026-11-23 20:59:33,585 INFO o.a.j.t.JMeterThread: Thread finished: Estabilidad 10 usuarios 15 min 1-4
+2026-11-23 20:59:33,585 INFO o.a.j.t.JMeterThread: Thread finished: Estabilidad 10 usuarios 15 min 1-1
+2026-11-23 20:59:33,585 INFO o.a.j.t.JMeterThread: Thread finished: Estabilidad 10 usuarios 15 min 1-6
+2026-11-23 20:59:33,586 INFO o.a.j.t.JMeterThread: Thread finished: Estabilidad 10 usuarios 15 min 1-8
+2026-11-23 20:59:33,586 INFO o.a.j.t.JMeterThread: Thread finished: Estabilidad 10 usuarios 15 min 1-9
+2026-11-23 20:59:33,589 INFO o.a.j.t.JMeterThread: Thread finished: Estabilidad 10 usuarios 15 min 1-10
+2026-11-23 20:59:33,591 INFO o.a.j.t.JMeterThread: Thread finished: Estabilidad 10 usuarios 15 min 1-7
+2026-11-23 20:59:33,592 INFO o.a.j.t.JMeterThread: Thread finished: Estabilidad 10 usuarios 15 min 1-3
+2026-11-23 20:59:33,599 INFO o.a.j.t.JMeterThread: Thread finished: Estabilidad 10 usuarios 15 min 1-5
+2026-11-23 20:59:33,599 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-11-23 20:59:33,600 INFO o.a.j.r.Summariser: summary +     69 in 00:00:03 =   20.3/s Avg:    55 Min:    51 Max:    63 Err:     0 (0.00%) Active: 0 Started: 10 Finished: 10
+2026-11-23 20:59:33,600 INFO o.a.j.r.Summariser: summary =  15786 in 00:15:00 =   17.5/s Avg:    54 Min:    48 Max:   185 Err:     0 (0.00%)
+2026-11-23 20:59:33,600 INFO o.a.j.JMeter: Generating Dashboard
+2026-11-23 20:59:33,600 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
+2026-11-23 20:59:33,607 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
+2026-11-23 20:59:33,870 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
+2026-11-23 20:59:33,870 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
+2026-11-23 20:59:33,875 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
+2026-11-23 20:59:33,875 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
+2026-11-23 20:59:33,879 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
+2026-11-23 20:59:33,879 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
+2026-11-23 20:59:33,879 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
+2026-11-23 20:59:33,879 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
+2026-11-23 20:59:33,965 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
+2026-11-23 20:59:33,965 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
+2026-11-23 20:59:33,965 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
+2026-11-23 20:59:33,965 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 110502 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 236790 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 47358 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 15786 samples
+2026-11-23 20:59:34,045 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 15786 samples produced in 430ms on channel 0
+2026-11-23 20:59:34,045 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
+2026-11-23 20:59:34,109 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
+2026-11-23 20:59:34,109 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
+2026-11-23 20:59:34,109 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
+2026-11-23 20:59:34,109 INFO o.a.j.r.d.JsonExporter: Checking output folder
+2026-11-23 20:59:34,109 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\antes\estabilidad\reporte-html\statistics.json
+2026-11-23 20:59:34,134 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
+2026-11-23 20:59:34,136 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\antes\estabilidad\reporte-html
+2026-11-23 20:59:34,231 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\antes\estabilidad\reporte-html, creating folder structure
+2026-11-23 20:59:34,232 INFO o.a.j.r.d.TemplateVisitor: Copying folder from 'C:\Users\USER\Documents\CALIDADLAB+\tools\apache-jmeter-5.6.3\bin\report-template' to 'C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\antes\estabilidad\reporte-html', got message: C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\antes\estabilidad\reporte-html, found non empty folder with following content [C:\Users\USER\Documents\CALIDADLAB+\G08_Rendimiento\resultados\antes\estabilidad\reporte-html\statistics.json], will be ignored
+2026-11-23 20:59:34,390 INFO o.a.j.JMeter: Dashboard generated

@@ -1,0 +1,17 @@
+﻿=== despues / carga : 2026-11-23T21:25:34
+[09:25:35 p. m.] Iniciando aplicacion (despues/carga)
+[09:25:48 p. m.] Ejecutando JMeter
+[09:30:53 p. m.] Fin del escenario
+=== despues / estres : 2026-11-23T21:31:03
+[09:31:04 p. m.] Iniciando aplicacion (despues/estres)
+[09:31:19 p. m.] Ejecutando JMeter
+[09:40:25 p. m.] Fin del escenario
+=== despues / pico : 2026-11-23T21:40:35
+[09:40:36 p. m.] Iniciando aplicacion (despues/pico)
+[09:40:52 p. m.] Ejecutando JMeter
+[09:46:55 p. m.] Fin del escenario
+=== despues / estabilidad : 2026-11-23T21:47:05
+[09:47:06 p. m.] Iniciando aplicacion (despues/estabilidad)
+[09:47:13 p. m.] Ejecutando JMeter
+[10:02:17 p. m.] Fin del escenario
+=== TODOS LOS ESCENARIOS TERMINADOS: 2026-11-23T22:02:27

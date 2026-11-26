@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SecurityConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.config</a> &gt; <span class="el_source">SecurityConfig.java</span></div><h1>SecurityConfig.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.config;
+
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import pe.edu.unsa.calidad.restaurante.repository.UsuarioRepository;
+
+/**
+ * RF-01, RF-02, RF-20, RNF-02: autenticacion por formulario (UI) y HTTP Basic (API para JMeter),
+ * autorizacion por rol aplicada en el servidor.
+ */
+@Configuration
+<span class="fc" id="L26">public class SecurityConfig {</span>
+
+    @Bean
+<span class="fc" id="L29">    public PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }</span>
+
+    @Bean
+    public UserDetailsService userDetailsService(UsuarioRepository usuarios) {
+<span class="fc" id="L33">        return username -&gt; usuarios.findByUsername(username)</span>
+<span class="fc" id="L34">                .map(u -&gt; User.withUsername(u.getUsername())</span>
+<span class="fc" id="L35">                        .password(u.getPasswordHash())</span>
+<span class="fc" id="L36">                        .roles(u.getRol().name())</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">                        .disabled(!u.isActivo())</span>
+<span class="fc" id="L38">                        .build())</span>
+<span class="pc" id="L39">                .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;Credenciales invalidas&quot;));</span>
+    }
+
+    /**
+     * Mejora G08: cache de verificacion BCrypt (ver ProveedorAutenticacionConCache). Se puede desactivar con
+     * restaurante.seguridad.cache-autenticacion=false para medir &quot;antes/despues&quot; con el mismo codigo.
+     */
+    @Bean
+    @ConditionalOnProperty(name = &quot;restaurante.seguridad.cache-autenticacion&quot;, havingValue = &quot;true&quot;, matchIfMissing = true)
+    public AuthenticationProvider proveedorAutenticacion(UserDetailsService uds, PasswordEncoder encoder) {
+<span class="fc" id="L49">        ProveedorAutenticacionConCache proveedor = new ProveedorAutenticacionConCache(300_000, 1_000);</span>
+<span class="fc" id="L50">        proveedor.setUserDetailsService(uds);</span>
+<span class="fc" id="L51">        proveedor.setPasswordEncoder(encoder);</span>
+<span class="fc" id="L52">        return proveedor;</span>
+    }
+
+    @Bean
+    public SecurityFilterChain filtros(HttpSecurity http) throws Exception {
+<span class="fc" id="L57">        http</span>
+<span class="fc" id="L58">            .csrf(csrf -&gt; csrf.ignoringRequestMatchers(&quot;/api/**&quot;))</span>
+<span class="fc" id="L59">            .authorizeHttpRequests(a -&gt; a</span>
+<span class="fc" id="L60">                .requestMatchers(&quot;/login&quot;, &quot;/acceso-denegado&quot;, &quot;/css/**&quot;, &quot;/error&quot;, &quot;/actuator/health&quot;).permitAll()</span>
+<span class="fc" id="L61">                .requestMatchers(&quot;/admin/**&quot;, &quot;/api/reportes/**&quot;, &quot;/api/usuarios/**&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="fc" id="L62">                .requestMatchers(HttpMethod.POST, &quot;/api/productos&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="fc" id="L63">                .requestMatchers(&quot;/mesero/**&quot;).hasRole(&quot;MESERO&quot;)</span>
+<span class="fc" id="L64">                .requestMatchers(&quot;/cocina/**&quot;).hasRole(&quot;COCINA&quot;)</span>
+<span class="fc" id="L65">                .requestMatchers(&quot;/caja/**&quot;).hasRole(&quot;CAJERO&quot;)</span>
+<span class="fc" id="L66">                .requestMatchers(HttpMethod.POST, &quot;/api/pedidos&quot;).hasRole(&quot;MESERO&quot;)</span>
+<span class="fc" id="L67">                .requestMatchers(HttpMethod.POST, &quot;/api/pedidos/*/pagos&quot;).hasRole(&quot;CAJERO&quot;)</span>
+<span class="fc" id="L68">                .anyRequest().authenticated())</span>
+<span class="fc" id="L69">            .formLogin(f -&gt; f.loginPage(&quot;/login&quot;).defaultSuccessUrl(&quot;/&quot;, true).permitAll())</span>
+<span class="fc" id="L70">            .httpBasic(Customizer.withDefaults())</span>
+<span class="fc" id="L71">            .logout(l -&gt; l.logoutUrl(&quot;/logout&quot;).logoutSuccessUrl(&quot;/login?logout&quot;).invalidateHttpSession(true))</span>
+            // DEF-07: la API devuelve SIEMPRE 401 sin autenticar (nunca un redirect a la pagina de login)
+<span class="fc" id="L73">            .exceptionHandling(e -&gt; e</span>
+<span class="fc" id="L74">                .defaultAuthenticationEntryPointFor(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED), new AntPathRequestMatcher(&quot;/api/**&quot;))</span>
+<span class="fc" id="L75">                .accessDeniedPage(&quot;/acceso-denegado&quot;));</span>
+<span class="fc" id="L76">        return http.build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

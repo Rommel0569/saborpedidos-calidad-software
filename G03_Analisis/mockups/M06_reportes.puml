@@ -1,0 +1,16 @@
+@startsalt M06_reportes
+{+
+  { <b>SaborPedidos | [Menu y mesas] | [Usuarios] | [Reportes] | . | admin | [Cerrar sesion] }
+  ==
+  <b>Reporte de ventas
+  { Desde | "2026-11-23" | Hasta | "2026-11-23" | [Consultar] | [Exportar CSV] }
+  { Pedidos cerrados: <b>12 | Total: <b>S/ 540.30 }
+  ==
+  <b>Auditoria (ultimos 50 eventos)
+  {#
+    Fecha | Actor | Accion | Entidad | Resultado
+    23/11 20:30 | cajero1 | PAGO_REGISTRADO | Pedido #5 | OK monto=100
+    23/11 20:28 | cocina1 | PEDIDO_ESTADO | Pedido #5 | EN_PREPARACION->LISTO
+  }
+}
+@endsalt

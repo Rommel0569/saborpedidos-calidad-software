@@ -1,0 +1,43 @@
+@startgantt cronograma
+title Cronograma del proyecto SaborPedidos (planificado) - Grupo E
+Project starts 2026-11-02
+printscale daily zoom 2
+saturday are closed
+sunday are closed
+language es
+
+[T01 Propuesta y alcance (Entregable 1) (Todos, 20 h)] starts 2026-11-02 and ends 2026-11-11
+[T01 Propuesta y alcance (Entregable 1) (Todos, 20 h)] is colored in #9DC3E6
+[T02 G01 Requisitos: ERS, elicitacion y revision (R. Chambi, 16 h)] starts 2026-11-12 and ends 2026-11-17
+[T02 G01 Requisitos: ERS, elicitacion y revision (R. Chambi, 16 h)] is colored in #F4B183
+[T03 G02 Gestion de requisitos y cambios (CC-01, CC-02) (R. Chambi, 13 h)] starts 2026-11-16 and ends 2026-11-23
+[T03 G02 Gestion de requisitos y cambios (CC-01, CC-02) (R. Chambi, 13 h)] is colored in #F4B183
+[T04 G03 Analisis: SDD, UML y mockups (M. Soncco, 15 h)] starts 2026-11-13 and ends 2026-11-20
+[T04 G03 Analisis: SDD, UML y mockups (M. Soncco, 15 h)] is colored in #A9D18E
+[T05 G04 Dimensionamiento (NESMA, COSMIC, COCOMO) (M. Soncco, 13 h)] starts 2026-11-18 and ends 2026-11-22
+[T05 G04 Dimensionamiento (NESMA, COSMIC, COCOMO) (M. Soncco, 13 h)] is colored in #A9D18E
+[T06 Producto: incrementos 1-2 (auth, menu, mesas, pedidos, calculo) (D. Chura, 17 h)] starts 2026-11-13 and ends 2026-11-19
+[T06 Producto: incrementos 1-2 (auth, menu, mesas, pedidos, calculo) (D. Chura, 17 h)] is colored in #FFD966
+[T07 Producto: incrementos 3-4 (cocina, estados, cobro, reportes) (D. Chura, 16 h)] starts 2026-11-18 and ends 2026-11-21
+[T07 Producto: incrementos 3-4 (cocina, estados, cobro, reportes) (D. Chura, 16 h)] is colored in #FFD966
+[T08 G05 Configuracion: SVN, rama, conflicto, etiqueta, recuperacion (R. Chambi, 14 h)] starts 2026-11-17 and ends 2026-11-30
+[T08 G05 Configuracion: SVN, rama, conflicto, etiqueta, recuperacion (R. Chambi, 14 h)] is colored in #C9B2E8
+[T09 G06 Riesgos MAGERIT y controles implantados (G. Martell, 14 h)] starts 2026-11-19 and ends 2026-11-26
+[T09 G06 Riesgos MAGERIT y controles implantados (G. Martell, 14 h)] is colored in #C9B2E8
+[T10 G07 Pruebas unitarias, cobertura y defecto controlado (R. Chambi, 15 h)] starts 2026-11-18 and ends 2026-11-25
+[T10 G07 Pruebas unitarias, cobertura y defecto controlado (R. Chambi, 15 h)] is colored in #8FD3D3
+[T11 G08 Rendimiento JMeter: plan, ejecucion, mejora y analisis (G. Martell, 14 h)] starts 2026-11-22 and ends 2026-11-29
+[T11 G08 Rendimiento JMeter: plan, ejecucion, mejora y analisis (G. Martell, 14 h)] is colored in #8FD3D3
+[T12 G09 Selenium: suite, regresion y dictamen (R. Chambi, 14 h)] starts 2026-11-20 and ends 2026-11-28
+[T12 G09 Selenium: suite, regresion y dictamen (R. Chambi, 14 h)] is colored in #8FD3D3
+[T13 Integracion, correccion de defectos y regresion final (Todos, 16 h)] starts 2026-11-26 and ends 2026-12-01
+[T13 Integracion, correccion de defectos y regresion final (Todos, 16 h)] is colored in #F8A5A5
+[T14 Informe final, manuales y dictamen de liberacion (D. Chura, 19 h)] starts 2026-11-26 and ends 2026-12-01
+[T14 Informe final, manuales y dictamen de liberacion (D. Chura, 19 h)] is colored in #F8A5A5
+[T15 Etiqueta v1.0.0, respaldo portable y paquete de entrega (R. Chambi, 7 h)] starts 2026-12-01 and ends 2026-12-02
+[T15 Etiqueta v1.0.0, respaldo portable y paquete de entrega (R. Chambi, 7 h)] is colored in #F8A5A5
+
+[Entregable 1 (sustentacion)] happens on 2026-11-11
+[Segundo entregable] happens on 2026-11-25
+[Entrega final y sustentacion] happens on 2026-12-02
+@endgantt

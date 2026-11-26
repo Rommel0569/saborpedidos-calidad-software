@@ -1,0 +1,17 @@
+@startsalt M03_nuevo_pedido
+{+
+  <b>Nuevo pedido - Mesa 1
+  Indique las cantidades y confirme. El total se calcula en el servidor.
+  ==
+  {#
+    Producto | Categoria | Precio | Cantidad
+    Ceviche clasico | Entradas | S/ 32.50 | "  0 "
+    Lomo saltado | Fondos | S/ 28.90 | "  2 "
+    Chicha morada (jarra) | Bebidas | S/ 12.00 | "  0 "
+    Gaseosa personal | Bebidas | S/ 5.00 | "  1 "
+  }
+  { [Confirmar pedido] | [Cancelar] }
+  ~~
+  <color:red>Mensaje de error (cantidad invalida, producto inactivo, mesa ocupada)
+}
+@endsalt

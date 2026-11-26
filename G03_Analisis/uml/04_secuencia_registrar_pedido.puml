@@ -1,0 +1,43 @@
+@startuml 04_secuencia_registrar_pedido
+title Secuencia - CU-01 Registrar pedido (P01)
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+autonumber
+
+actor Mesero
+participant "Navegador" as UI
+participant "Seguridad\n(Spring Security)" as SEC
+participant "UiController /\nApiController" as CTRL
+participant PedidoService as SRV
+participant ValidadorPedido as VAL
+participant CalculadoraImportes as CALC
+database "BD (H2 / PostgreSQL)" as DB
+
+Mesero -> UI : selecciona mesa libre, cantidades
+UI -> SEC : POST /mesero/pedidos (sesion + CSRF)
+SEC -> SEC : autenticado y rol MESERO?
+alt sin permiso
+  SEC --> UI : 401 / 403 (sin modificar datos)
+else autorizado
+  SEC -> CTRL : solicitud
+  CTRL -> SRV : crear(mesaId, items, clave, mesero)
+  SRV -> DB : buscar pedido por claveOperacion
+  alt clave ya usada (RF-21)
+    SRV --> CTRL : pedido existente (sin duplicar)
+  else nueva operacion
+    SRV -> DB : SELECT mesa ... FOR UPDATE
+    SRV -> VAL : validarMesaDisponible / validarProducto / validarCantidad
+    alt regla violada
+      VAL --> SRV : ReglaNegocioException
+      SRV --> CTRL : excepcion (rollback, nada persistido)
+      CTRL --> UI : mensaje de error (400 / 404 / 409)
+    else todo valido
+      SRV -> CALC : total(detalles)
+      CALC --> SRV : total exacto (BigDecimal)
+      SRV -> DB : guardar pedido + detalles + historial + auditoria\nmesa = OCUPADA (una transaccion)
+      SRV --> CTRL : pedido PENDIENTE
+      CTRL --> UI : "Pedido #N registrado. Total S/ x"
+    end
+  end
+end
+@enduml

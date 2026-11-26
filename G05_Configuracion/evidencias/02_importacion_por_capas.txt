@@ -1,0 +1,256 @@
+$ s configurador add --quiet /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+(codigo de salida: 0)
+
+$ s configurador propset svn:ignore target
+data
+*.iml /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+property 'svn:ignore' set on 'producto'
+(codigo de salida: 0)
+
+$ s configurador add --force --parents --quiet /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+(codigo de salida: 0)
+
+$ s configurador commit -m r2: proyecto Maven (pom.xml con Spring Boot 3.3.5, JaCoCo, Selenium) y README de instalacion y ejecucion /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+Adding         producto
+Adding         producto\README.md
+Adding         producto\pom.xml
+Transmitting file data ..done
+Committing transaction...
+Committed revision 2.
+(codigo de salida: 0)
+
+$ s desarrollador add --force --parents --quiet /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+(codigo de salida: 0)
+
+$ s desarrollador commit -m r3: clase principal y entidades JPA (Usuario, Mesa, Producto, Pedido, DetallePedido, Pago, HistorialEstado, EventoAuditoria) /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+Adding         producto\src
+Adding         producto\src\main
+Adding         producto\src\main\java
+Adding         producto\src\main\java\pe
+Adding         producto\src\main\java\pe\edu
+Adding         producto\src\main\java\pe\edu\unsa
+Adding         producto\src\main\java\pe\edu\unsa\calidad
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\RestauranteApplication.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\DetallePedido.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\EstadoMesa.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\EstadoPedido.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\EventoAuditoria.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\HistorialEstado.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Mesa.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Pago.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Pedido.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Producto.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Rol.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\model\Usuario.java
+Transmitting file data ............done
+Committing transaction...
+Committed revision 3.
+(codigo de salida: 0)
+
+$ s desarrollador add --force --parents --quiet /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+(codigo de salida: 0)
+
+$ s desarrollador commit -m r4: reglas de negocio puras (CalculadoraImportes, MaquinaEstados, Validadores) y repositorios JPA con bloqueo pesimista de mesa /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\CalculadoraImportes.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstados.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\ReglaNegocioException.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\ValidadorPago.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\domain\ValidadorPedido.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\EventoAuditoriaRepository.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\HistorialEstadoRepository.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\MesaRepository.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\PagoRepository.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\PedidoRepository.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\ProductoRepository.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\repository\UsuarioRepository.java
+Transmitting file data ............done
+Committing transaction...
+Committed revision 4.
+(codigo de salida: 0)
+
+$ s desarrollador add --force --parents --quiet /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+(codigo de salida: 0)
+
+$ s desarrollador commit -m r5: servicios transaccionales P01/P02/P03 (pedidos, pagos, catalogo, usuarios, reportes, auditoria) /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\service
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\AuditoriaService.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\CatalogoService.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\PagoService.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\PedidoService.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\ReporteService.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\service\UsuarioService.java
+Transmitting file data ......done
+Committing transaction...
+Committed revision 5.
+(codigo de salida: 0)
+
+$ s desarrollador add --force --parents --quiet /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+(codigo de salida: 0)
+
+$ s desarrollador commit -m r6: seguridad por roles (Spring Security), API REST, controlador de pantallas, plantillas Thymeleaf y configuracion /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\config
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\DatosDemo.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\config\SecurityConfig.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\web
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\web\ApiController.java
+Adding         producto\src\main\java\pe\edu\unsa\calidad\restaurante\web\UiController.java
+Adding         producto\src\main\resources
+Adding         producto\src\main\resources\application-carga.properties
+Adding         producto\src\main\resources\application-postgres.properties
+Adding         producto\src\main\resources\application.properties
+Adding         producto\src\main\resources\static
+Adding         producto\src\main\resources\static\css
+Adding         producto\src\main\resources\static\css\app.css
+Adding         producto\src\main\resources\templates
+Adding         producto\src\main\resources\templates\acceso-denegado.html
+Adding         producto\src\main\resources\templates\admin.html
+Adding         producto\src\main\resources\templates\caja.html
+Adding         producto\src\main\resources\templates\cocina.html
+Adding         producto\src\main\resources\templates\fragments.html
+Adding         producto\src\main\resources\templates\login.html
+Adding         producto\src\main\resources\templates\mesero.html
+Adding         producto\src\main\resources\templates\pedido-nuevo.html
+Adding         producto\src\main\resources\templates\reportes.html
+Adding         producto\src\main\resources\templates\usuarios.html
+Transmitting file data ..................done
+Committing transaction...
+Committed revision 6.
+(codigo de salida: 0)
+
+$ s evaluador add --force --parents --quiet /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+(codigo de salida: 0)
+
+$ s evaluador commit -m r7: pruebas unitarias G07 (52 casos PU-01..PU-52) sobre dominio y servicios con dobles Mockito /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+Adding         producto\src\test
+Adding         producto\src\test\java
+Adding         producto\src\test\java\pe
+Adding         producto\src\test\java\pe\edu
+Adding         producto\src\test\java\pe\edu\unsa
+Adding         producto\src\test\java\pe\edu\unsa\calidad
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\CalculadoraImportesTest.java
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\MaquinaEstadosTest.java
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\domain\ValidadoresTest.java
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\service
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\service\CatalogoUsuarioServiceTest.java
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\service\PagoReporteServiceTest.java
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\service\PedidoServiceTest.java
+Transmitting file data ......done
+Committing transaction...
+Committed revision 7.
+(codigo de salida: 0)
+
+$ s evaluador add --force --parents --quiet /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+(codigo de salida: 0)
+
+$ s evaluador commit -m r8: suite de aceptacion Selenium G09 (SE-01..SE-11) con capturas de fallo y perfil de prueba H2 en memoria /c/Users/USER/Documents/CALIDADLAB+/wc/producto
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\web
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\AceptacionWebIT.java
+Adding         producto\src\test\java\pe\edu\unsa\calidad\restaurante\web\selenium\NavegadorBase.java
+Adding         producto\src\test\resources
+Adding         producto\src\test\resources\application-test.properties
+Transmitting file data ...done
+Committing transaction...
+Committed revision 8.
+(codigo de salida: 0)
+
+$ s analista add --force --parents --quiet /c/Users/USER/Documents/CALIDADLAB+/wc/G03_Analisis
+(codigo de salida: 0)
+
+$ s analista commit -m r9: G03 diagramas UML (casos de uso, clases, estados, secuencias, actividad del flujo completo, arquitectura, datos) en PlantUML y PNG /c/Users/USER/Documents/CALIDADLAB+/wc/G03_Analisis
+Adding         G03_Analisis
+Adding         G03_Analisis\png
+Adding  (bin)  G03_Analisis\png\01_casos_de_uso.png
+Adding  (bin)  G03_Analisis\png\02_clases.png
+Adding  (bin)  G03_Analisis\png\03_estados_pedido.png
+Adding  (bin)  G03_Analisis\png\04_secuencia_registrar_pedido.png
+Adding  (bin)  G03_Analisis\png\05_actividad_flujo_completo.png
+Adding  (bin)  G03_Analisis\png\06_secuencia_preparacion_entrega.png
+Adding  (bin)  G03_Analisis\png\07_secuencia_cobro.png
+Adding  (bin)  G03_Analisis\png\08_arquitectura.png
+Adding  (bin)  G03_Analisis\png\09_modelo_datos.png
+Adding         G03_Analisis\uml
+Adding         G03_Analisis\uml\01_casos_de_uso.puml
+Adding         G03_Analisis\uml\02_clases.puml
+Adding         G03_Analisis\uml\03_estados_pedido.puml
+Adding         G03_Analisis\uml\04_secuencia_registrar_pedido.puml
+Adding         G03_Analisis\uml\05_actividad_flujo_completo.puml
+Adding         G03_Analisis\uml\06_secuencia_preparacion_entrega.puml
+Adding         G03_Analisis\uml\07_secuencia_cobro.puml
+Adding         G03_Analisis\uml\08_arquitectura.puml
+Adding         G03_Analisis\uml\09_modelo_datos.puml
+Transmitting file data ..................done
+Committing transaction...
+Committed revision 9.
+(codigo de salida: 0)
+
+$ s analista add --force --parents --quiet /c/Users/USER/Documents/CALIDADLAB+/wc/G04_Dimensionamiento
+(codigo de salida: 0)
+
+$ s analista commit -m r10: G04 libro de estimacion con formulas (NESMA, COSMIC, COCOMO, costos 1 y 3 personas, sensibilidad) /c/Users/USER/Documents/CALIDADLAB+/wc/G04_Dimensionamiento
+Adding         G04_Dimensionamiento
+Adding  (bin)  G04_Dimensionamiento\G04_Estimacion_Restaurante.xlsx
+Adding         G04_Dimensionamiento\generar_libro.py
+Transmitting file data ..done
+Committing transaction...
+Committed revision 10.
+(codigo de salida: 0)
+
+$ s desarrollador add --force --parents --quiet /c/Users/USER/Documents/CALIDADLAB+/wc/G08_Rendimiento
+(codigo de salida: 0)
+
+$ s desarrollador commit -m r11: G08 plan JMeter (carga, estres, pico, estabilidad) y scripts de ejecucion y monitoreo /c/Users/USER/Documents/CALIDADLAB+/wc/G08_Rendimiento
+Adding         G08_Rendimiento
+Adding         G08_Rendimiento\plan
+Adding         G08_Rendimiento\plan\carga.jmx
+Adding         G08_Rendimiento\plan\estabilidad.jmx
+Adding         G08_Rendimiento\plan\estres.jmx
+Adding         G08_Rendimiento\plan\humo.jmx
+Adding         G08_Rendimiento\plan\pico.jmx
+Adding         G08_Rendimiento\scripts
+Adding         G08_Rendimiento\scripts\ejecutar-escenario.ps1
+Adding         G08_Rendimiento\scripts\ejecutar-todos.ps1
+Adding         G08_Rendimiento\scripts\generar_jmx.py
+Adding         G08_Rendimiento\scripts\monitor.ps1
+Transmitting file data .........done
+Committing transaction...
+Committed revision 11.
+(codigo de salida: 0)
+
+$ s desarrollador update /c/Users/USER/Documents/CALIDADLAB+/wc
+Updating '.':
+At revision 11.
+(codigo de salida: 0)
+
+$ s desarrollador log -q svn://localhost/restaurante/trunk
+------------------------------------------------------------------------
+r11 | desarrollador | 2026-11-23 20:35:29 -0500 (lun., 23 nov. 2026)
+------------------------------------------------------------------------
+r10 | analista | 2026-11-23 20:35:28 -0500 (lun., 23 nov. 2026)
+------------------------------------------------------------------------
+r9 | analista | 2026-11-23 20:35:27 -0500 (lun., 23 nov. 2026)
+------------------------------------------------------------------------
+r8 | evaluador | 2026-11-23 20:35:26 -0500 (lun., 23 nov. 2026)
+------------------------------------------------------------------------
+r7 | evaluador | 2026-11-23 20:35:26 -0500 (lun., 23 nov. 2026)
+------------------------------------------------------------------------
+r6 | desarrollador | 2026-11-23 20:35:25 -0500 (lun., 23 nov. 2026)
+------------------------------------------------------------------------
+r5 | desarrollador | 2026-11-23 20:35:24 -0500 (lun., 23 nov. 2026)
+------------------------------------------------------------------------
+r4 | desarrollador | 2026-11-23 20:35:24 -0500 (lun., 23 nov. 2026)
+------------------------------------------------------------------------
+r3 | desarrollador | 2026-11-23 20:35:23 -0500 (lun., 23 nov. 2026)
+------------------------------------------------------------------------
+r2 | configurador | 2026-11-23 20:35:22 -0500 (lun., 23 nov. 2026)
+------------------------------------------------------------------------
+r1 | configurador | 2026-11-23 20:35:21 -0500 (lun., 23 nov. 2026)
+------------------------------------------------------------------------
+(codigo de salida: 0)
+

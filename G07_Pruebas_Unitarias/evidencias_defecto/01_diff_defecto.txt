@@ -1,0 +1,13 @@
+Index: src/main/java/pe/edu/unsa/calidad/restaurante/domain/ValidadorPago.java
+===================================================================
+--- src/main/java/pe/edu/unsa/calidad/restaurante/domain/ValidadorPago.java	(revision 20)
++++ src/main/java/pe/edu/unsa/calidad/restaurante/domain/ValidadorPago.java	(working copy)
+@@ -22,7 +22,7 @@
+         if (montoRecibido == null || montoRecibido.signum() <= 0) {
+             throw ReglaNegocioException.invalida("El monto recibido debe ser mayor que cero");
+         }
+-        if (montoRecibido.compareTo(pedido.getTotal()) < 0) {
++        if (montoRecibido.compareTo(pedido.getTotal()) <= 0) {
+             throw ReglaNegocioException.invalida("Monto insuficiente: el total es " + pedido.getTotal());
+         }
+     }

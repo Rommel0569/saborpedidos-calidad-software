@@ -1,0 +1,33 @@
+@startuml 07_secuencia_cobro
+title Secuencia - CU-03 Cobrar y cerrar pedido (P03)
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+autonumber
+
+actor Cajero
+participant "Controlador" as CTRL
+participant PagoService as SRV
+participant ValidadorPago as VP
+participant CalculadoraImportes as CALC
+database BD
+
+Cajero -> CTRL : cobrar pedido N con monto recibido
+CTRL -> SRV : cobrar(N, monto, cajero1)
+SRV -> SRV : rol == CAJERO ?
+SRV -> BD : leer pedido
+SRV -> VP : validar(pedido, monto)
+alt no ENTREGADO / ya CERRADO / monto insuficiente
+  VP --> SRV : ReglaNegocioException (400 / 409)
+  SRV --> CTRL : error, ningun cambio persistido
+  CTRL --> Cajero : mensaje de error
+else valido
+  SRV -> CALC : cambio(monto, total)
+  group una sola transaccion (RF-17, RNF-06)
+    SRV -> BD : INSERT pago (unico por pedido)
+    SRV -> BD : pedido = CERRADO
+    SRV -> BD : mesa = LIBRE
+    SRV -> BD : historial + auditoria
+  end
+  CTRL --> Cajero : "Cobrado y cerrado. Cambio S/ x"
+end
+@enduml

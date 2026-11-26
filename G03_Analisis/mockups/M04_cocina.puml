@@ -1,0 +1,12 @@
+@startsalt M04_cocina
+{+
+  { <b>SaborPedidos | [Bandeja de cocina] | . | cocina1 (COCINA) | [Cerrar sesion] }
+  ==
+  <b>Bandeja de cocina (cronologico)
+  {#
+    # | Mesa | Detalle | Estado | Accion
+    5 | 2 | 2x Lomo saltado, 1x Gaseosa | Pendiente | [Iniciar preparacion]
+    6 | 4 | 1x Ceviche clasico | En preparacion | [Marcar listo]
+  }
+}
+@endsalt

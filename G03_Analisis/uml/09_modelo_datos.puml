@@ -1,0 +1,88 @@
+@startuml 09_modelo_datos
+!pragma layout smetana
+title Modelo de datos (tablas)
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+hide circle
+skinparam linetype ortho
+
+entity usuarios {
+  * id : bigint <<PK>>
+  --
+  username : varchar(40) <<UQ>>
+  password_hash : varchar(255)
+  nombre : varchar(80)
+  rol : varchar(20)
+  activo : boolean
+}
+entity mesas {
+  * id : bigint <<PK>>
+  --
+  numero : int <<UQ>>
+  estado : varchar(10)
+}
+entity productos {
+  * id : bigint <<PK>>
+  --
+  nombre : varchar(80)
+  precio : decimal(10,2)
+  categoria : varchar(40)
+  activo : boolean
+}
+entity pedidos {
+  * id : bigint <<PK>>
+  --
+  mesa_id : bigint <<FK>>
+  mesero_id : bigint <<FK>>
+  estado : varchar(20)
+  total : decimal(12,2)
+  fecha_creacion : timestamp
+  clave_operacion : varchar(64) <<UQ>>
+  version : bigint
+}
+entity detalles_pedido {
+  * id : bigint <<PK>>
+  --
+  pedido_id : bigint <<FK>>
+  producto_id : bigint <<FK>>
+  cantidad : int
+  precio_unitario : decimal(10,2)
+}
+entity pagos {
+  * id : bigint <<PK>>
+  --
+  pedido_id : bigint <<FK, UQ>>
+  cajero_id : bigint <<FK>>
+  monto_recibido : decimal(12,2)
+  total : decimal(12,2)
+  cambio : decimal(12,2)
+  fecha : timestamp
+}
+entity historial_estados {
+  * id : bigint <<PK>>
+  --
+  pedido_id : bigint
+  desde : varchar(20)
+  hasta : varchar(20)
+  usuario : varchar(40)
+  fecha : timestamp
+}
+entity eventos_auditoria {
+  * id : bigint <<PK>>
+  --
+  usuario : varchar(40)
+  accion : varchar(60)
+  entidad : varchar(60)
+  entidad_id : bigint
+  resultado : varchar(200)
+  fecha : timestamp
+}
+
+mesas ||--o{ pedidos
+usuarios ||--o{ pedidos
+pedidos ||--|{ detalles_pedido
+productos ||--o{ detalles_pedido
+pedidos ||--o| pagos
+usuarios ||--o{ pagos
+pedidos ||--o{ historial_estados
+@enduml
