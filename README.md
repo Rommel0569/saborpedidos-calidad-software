@@ -52,7 +52,7 @@ mvn test -Dtest="*IT"    # 38 pruebas de integración y aceptación (requiere Go
 | `Diapositivas/` | Presentación del segundo entregable |
 | `Informe_Final/` | Informe final, dictamen de liberación, manifiesto y PDF completo |
 | `G00_Herramientas/` | Fichas de herramientas |
-| `G01_Requerimientos/` | ERS, elicitación, cronograma |
+| `G01_Requerimientos/` | ERS, elicitación, cronograma y catálogo de requisitos (educción, ilación y especificación) |
 | `G02_Proceso_Requerimientos/` | Registro de requisitos y solicitudes de cambio |
 | `G03_Analisis/` | SDD, UML y mockups |
 | `G04_Dimensionamiento/` | NESMA, COSMIC y COCOMO |

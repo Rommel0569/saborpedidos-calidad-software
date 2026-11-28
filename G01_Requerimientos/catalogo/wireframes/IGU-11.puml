@@ -1,0 +1,11 @@
+@startsalt
+skinparam dpi 140
+{+
+<b>Modificar rol de usuario
+--
+Usuario | <b>mesero1
+Nuevo rol | ^CAJERO       ^
+--
+[Guardar cambios] | [Cancelar]
+}
+@endsalt
