@@ -43,7 +43,7 @@ public final class MaquinaEstados {
             throw ReglaNegocioException.invalida("Estado o rol no informado");
         }
         if (actual == EstadoPedido.CERRADO || actual == EstadoPedido.ANULADO) {
-            throw ReglaNegocioException.conflicto("El pedido esta cerrado o anulado y no admite cambios");
+            throw ReglaNegocioException.conflicto("El pedido está cerrado o anulado y no admite cambios");
         }
         if (destino == EstadoPedido.CERRADO) {
             throw ReglaNegocioException.conflicto("El cierre solo se produce al registrar el cobro");
@@ -56,8 +56,8 @@ public final class MaquinaEstados {
             }
         } else if (siguiente(actual) != destino) {
             throw ReglaNegocioException.conflicto(
-                    "Transicion no permitida: " + actual + " -> " + destino
-                            + " (el siguiente estado valido es " + siguiente(actual) + ")");
+                    "Transición no permitida: " + actual + " -> " + destino
+                            + " (el siguiente estado válido es " + siguiente(actual) + ")");
         }
         if (rolResponsable(destino) != rol) {
             throw ReglaNegocioException.prohibida(

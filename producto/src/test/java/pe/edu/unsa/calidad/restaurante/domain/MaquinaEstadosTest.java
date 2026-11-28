@@ -25,7 +25,7 @@ class MaquinaEstadosTest {
         ReglaNegocioException e = assertThrows(ReglaNegocioException.class,
                 () -> MaquinaEstados.validarTransicion(PENDIENTE, ENTREGADO, Rol.MESERO));
         assertEquals(409, e.getEstadoHttp());
-        assertTrue(e.getMessage().contains("siguiente estado valido es EN_PREPARACION"), e.getMessage());
+        assertTrue(e.getMessage().contains("siguiente estado válido es EN_PREPARACION"), e.getMessage());
     }
 
     @Test

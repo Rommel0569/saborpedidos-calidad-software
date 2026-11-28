@@ -20,14 +20,14 @@ class AceptacionWebIT extends NavegadorBase {
         login("mesero1", "mesero123");
         assertTrue(driver.getCurrentUrl().endsWith("/mesero"));
         assertEquals("mesero1", textoDe("usuario-actual"));
-        assertTrue(textoDe("rol-actual").contains("MESERO"));
+        assertEquals("Mesero", textoDe("rol-actual"));
     }
 
     @Test
     @DisplayName("SE-02 [RF-01] credenciales invalidas: mensaje generico y sin sesion")
     void credencialesInvalidas() {
         login("mesero1", "incorrecta");
-        assertEquals("Credenciales invalidas", textoDe("msg-error"));
+        assertEquals("Credenciales inválidas", textoDe("msg-error"));
         driver.get(url("/mesero"));
         espera.until(ExpectedConditions.urlContains("/login"));
     }
@@ -36,9 +36,9 @@ class AceptacionWebIT extends NavegadorBase {
     @DisplayName("SE-03 [RF-02/RNF-02] restriccion por rol: el mesero no puede abrir Caja ni Administracion")
     void restriccionPorRol() {
         login("mesero1", "mesero123");
-        driver.get(url("/caja"));
+        ir("/caja");
         assertEquals("Acceso denegado", textoDe("titulo-denegado"));
-        driver.get(url("/admin"));
+        ir("/admin");
         assertEquals("Acceso denegado", textoDe("titulo-denegado"));
     }
 
@@ -62,7 +62,7 @@ class AceptacionWebIT extends NavegadorBase {
         clic("btn-nuevo-2");
         escribir("cantidad-3", "abc");
         clic("btn-confirmar");
-        assertTrue(textoDe("msg-error").contains("numeros enteros"));
+        assertTrue(textoDe("msg-error").contains("números enteros"));
 
         escribir("cantidad-3", "-4");
         clic("btn-confirmar");
@@ -70,12 +70,13 @@ class AceptacionWebIT extends NavegadorBase {
 
         escribir("cantidad-3", "999");
         clic("btn-confirmar");
-        assertTrue(textoDe("msg-error").contains("maxima"));
+        assertTrue(textoDe("msg-error").contains("máxima"));
 
+        escribir("cantidad-3", "");
         clic("btn-confirmar");   // sin cantidades
         assertTrue(textoDe("msg-error").contains("al menos un producto"));
 
-        driver.get(url("/mesero"));
+        ir("/mesero");
         assertEquals("Libre", textoDe("estado-mesa-2"), "No debe quedar el pedido parcial guardado");
     }
 
@@ -99,7 +100,7 @@ class AceptacionWebIT extends NavegadorBase {
         login("cocina1", "cocina123");
         assertEquals("Pendiente", textoDe("estado-" + id));
         clic("btn-iniciar-" + id);
-        assertEquals("En preparacion", textoDe("estado-" + id));
+        assertEquals("En preparación", textoDe("estado-" + id));
         clic("btn-listo-" + id);
         porId("msg-ok");
         assertEquals(0, driver.findElements(By.id("pedido-" + id)).size(), "Sale de la bandeja de cocina");
@@ -139,7 +140,7 @@ class AceptacionWebIT extends NavegadorBase {
     void cierreDeSesion() {
         login("cajero1", "cajero123");
         logout();
-        assertEquals("Sesion cerrada correctamente", textoDe("msg-ok"));
+        assertEquals("Sesión cerrada correctamente", textoDe("msg-ok"));
         driver.get(url("/caja"));
         espera.until(ExpectedConditions.urlContains("/login"));
     }
@@ -157,11 +158,11 @@ class AceptacionWebIT extends NavegadorBase {
         logout();
 
         login("admin", "admin123");
-        driver.get(url("/admin/reportes?desde=" + LocalDate.now() + "&hasta=" + LocalDate.now()));
+        ir("/admin/reportes?desde=" + LocalDate.now() + "&hasta=" + LocalDate.now());
         int cantidad = Integer.parseInt(textoDe("rep-cantidad"));
         assertTrue(cantidad >= 1);
         assertTrue(textoDe("rep-total").startsWith("S/ "));
-        assertTrue(porId("btn-csv").getAttribute("href").contains("/admin/reportes/csv"));
+        assertTrue(porId("btn-csv").getAttribute("href").contains("/api/reportes/ventas/csv"));
         assertTrue(driver.findElement(By.id("tabla-auditoria")).getText().contains("PAGO_REGISTRADO"));
     }
 
@@ -185,7 +186,7 @@ class AceptacionWebIT extends NavegadorBase {
     @DisplayName("SE-11 [RF-04/03 admin] el administrador crea un producto que aparece en el menu y desactiva otro")
     void administracionMenu() {
         login("admin", "admin123");
-        driver.get(url("/admin"));
+        ir("/admin");
         escribir("nombre", "Tacu Tacu");
         escribir("precio", "26.50");
         escribir("categoria", "Fondos");
@@ -195,8 +196,88 @@ class AceptacionWebIT extends NavegadorBase {
 
         escribir("precio", "-3");
         escribir("nombre", "Invalido");
-        escribir("categoria", "X");
         clic("btn-guardar-producto");
         assertTrue(textoDe("msg-error").contains("mayor que cero"));
+    }
+
+    @Test
+    @DisplayName("SE-13 [RF-03] el administrador cambia el rol de un usuario y el cambio rige al ingresar")
+    void cambioDeRol() {
+        login("admin", "admin123");
+        ir("/admin/usuarios");
+        escribir("u-username", "relevo");
+        escribir("u-nombre", "Persona de relevo");
+        escribir("u-password", "relevo123");
+        clic("btn-crear-usuario");
+        assertEquals("Usuario creado", textoDe("msg-ok"));
+        clic("btn-rol-relevo");
+        escribir("rol-nuevo", "Cajero");
+        clic("btn-guardar-rol");
+        assertEquals("Usuario actualizado", textoDe("msg-ok"));
+        assertTrue(textoDe("usuario-relevo").contains("Cajero"));
+        logout();
+
+        login("relevo", "relevo123");
+        assertEquals("Cajero", textoDe("rol-actual"));
+        assertTrue(driver.getCurrentUrl().endsWith("/caja"));
+    }
+
+    @Test
+    @DisplayName("SE-14 [RF-04] editar un producto cambia el precio sin alterar pedidos anteriores")
+    void edicionDeProducto() {
+        long id = crearPedidoLomo(11, 1);          // Lomo saltado a 28.90
+        login("admin", "admin123");
+        ir("/admin");
+        clic("btn-editar-3");
+        escribir("edit-precio", "31.00");
+        clic("btn-guardar-cambios");
+        assertEquals("Producto actualizado", textoDe("msg-ok"));
+        assertTrue(textoDe("producto-3").contains("S/ 31.00"));
+        ir("/pedidos");
+        assertTrue(textoDe("consulta-" + id).contains("S/ 28.90"), "El pedido conserva su precio historico");
+        ir("/admin");                              // se restaura el precio para las demas pruebas
+        clic("btn-editar-3");
+        escribir("edit-precio", "28.90");
+        clic("btn-guardar-cambios");
+        assertTrue(textoDe("producto-3").contains("S/ 28.90"));
+    }
+
+    @Test
+    @DisplayName("SE-15 [RF-23] una categoria desactivada deja de ofrecerse al tomar pedidos")
+    void categorias() {
+        login("admin", "admin123");
+        ir("/admin/categorias");
+        escribir("cat-nombre", "Sopas");
+        clic("btn-crear-categoria");
+        assertEquals("Categoría creada", textoDe("msg-ok"));
+        assertTrue(textoDe("tabla-categorias").contains("Sopas"));
+        clic("btn-toggle-categoria-4");            // Postres
+        logout();
+
+        login("mesero1", "mesero123");
+        clic("btn-nuevo-12");
+        assertEquals(0, driver.findElements(By.id("cantidad-8")).size(), "Postre oculto");
+        logout();
+
+        login("admin", "admin123");
+        ir("/admin/categorias");
+        clic("btn-toggle-categoria-4");
+        assertTrue(textoDe("categoria-4").contains("Activa"));
+    }
+
+    @Test
+    @DisplayName("SE-16 [RF-11/19] consulta de pedidos por estado y su historial")
+    void consultaEHistorial() {
+        long id = crearPedidoLomo(13, 1);
+        cocinaPrepara(id);
+        login("admin", "admin123");
+        ir("/pedidos");
+        escribir("filtro-estado", "Listo");
+        clic("btn-buscar");
+        assertTrue(textoDe("consulta-" + id).contains("Listo"));
+        clic("btn-historial-" + id);
+        String historial = textoDe("tabla-historial");
+        assertTrue(historial.contains("Registrado como Pendiente"), historial);
+        assertTrue(historial.contains("cocina1"), historial);
     }
 }

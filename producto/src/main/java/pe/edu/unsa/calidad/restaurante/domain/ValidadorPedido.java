@@ -17,7 +17,7 @@ public final class ValidadorPedido {
             throw ReglaNegocioException.invalida("La cantidad debe ser un entero estrictamente positivo");
         }
         if (cantidad > CANTIDAD_MAXIMA) {
-            throw ReglaNegocioException.invalida("La cantidad maxima por producto es " + CANTIDAD_MAXIMA);
+            throw ReglaNegocioException.invalida("La cantidad máxima por producto es " + CANTIDAD_MAXIMA);
         }
     }
 
@@ -26,7 +26,7 @@ public final class ValidadorPedido {
             throw ReglaNegocioException.noEncontrada("El producto no existe");
         }
         if (!producto.isActivo()) {
-            throw ReglaNegocioException.invalida("El producto '" + producto.getNombre() + "' esta inactivo");
+            throw ReglaNegocioException.invalida("El producto '" + producto.getNombre() + "' está inactivo");
         }
     }
 

@@ -121,4 +121,81 @@ class SeguridadApiIT {
         assertEquals("mesero1", yo.get("username"));
         assertFalse(yo.containsKey("passwordHash"));
     }
+
+    @Test
+    @DisplayName("SG-07 [RNF-02] con sesion, una escritura sin token CSRF se rechaza y con token se acepta")
+    void csrfObligatorioConSesion() {
+        Sesion s = ingresar("admin", "admin123");
+        HttpHeaders sinToken = new HttpHeaders();
+        sinToken.set(HttpHeaders.COOKIE, s.cookies());
+        sinToken.setContentType(MediaType.APPLICATION_JSON);
+        var rechazado = http.exchange("/api/categorias", HttpMethod.POST,
+                new HttpEntity<>("{\"nombre\":\"Sin token\"}", sinToken), String.class);
+        assertEquals(403, rechazado.getStatusCode().value());
+        var aceptado = http.exchange("/api/categorias", HttpMethod.POST,
+                new HttpEntity<>("{\"nombre\":\"Con token\"}", s.cabeceras()), String.class);
+        assertEquals(201, aceptado.getStatusCode().value(), aceptado.getBody());
+    }
+
+    @Test
+    @DisplayName("SG-08 [RF-03] cambiar el rol de un usuario corta su sesion abierta")
+    void sesionRevocada() {
+        var u = usuarios.crear("temporal2", "clave-temporal", "Temporal", Rol.MESERO, "admin");
+        Sesion s = ingresar("temporal2", "clave-temporal");
+        var lectura = new HttpEntity<Void>(s.cabeceras());
+        assertEquals(200, http.exchange("/api/mesas", HttpMethod.GET, lectura, String.class).getStatusCode().value());
+        usuarios.cambiarRol(u.getId(), Rol.COCINA, "admin");
+        assertEquals(401, http.exchange("/api/mesas", HttpMethod.GET, lectura, String.class).getStatusCode().value());
+    }
+
+    @Test
+    @DisplayName("SG-09 [RF-01] tras cinco intentos fallidos la cuenta queda bloqueada temporalmente")
+    void bloqueoPorIntentos() {
+        usuarios.crear("temporal3", "clave-temporal", "Temporal", Rol.MESERO, "admin");
+        for (int i = 0; i < 5; i++) {
+            assertEquals(401, llamar("temporal3", "mala", HttpMethod.GET, "/api/mesas", null).getStatusCode().value());
+        }
+        assertEquals(401, llamar("temporal3", "clave-temporal", HttpMethod.GET, "/api/mesas", null).getStatusCode().value());
+    }
+
+    @Test
+    @DisplayName("SG-10 [RF-03/04/23] solo el administrador gestiona usuarios, productos y categorias")
+    void escriturasDeAdministracion() {
+        String[][] rutas = {{"GET", "/api/usuarios"}, {"POST", "/api/usuarios"}, {"PUT", "/api/productos/1"},
+                {"PUT", "/api/categorias/1"}, {"POST", "/api/categorias"}, {"POST", "/api/mesas"}, {"GET", "/api/auditoria"},
+                {"GET", "/api/productos/todos"}, {"GET", "/api/reportes/ventas/csv?desde=2026-01-01&hasta=2026-12-31"}};
+        for (String[] r : rutas) {
+            assertEquals(403, llamar("mesero1", "mesero123", HttpMethod.valueOf(r[0]), r[1], "{}").getStatusCode().value(), r[1]);
+        }
+    }
+
+    private record Sesion(String cookies, HttpHeaders cabeceras) { }
+
+    /** Reproduce lo que hace la interfaz: pide el token CSRF, inicia sesion y vuelve a pedirlo. */
+    private Sesion ingresar(String usuario, String clave) {
+        var inicial = http.getForEntity("/api/auth/csrf", Map.class);
+        HttpHeaders h = new HttpHeaders();
+        h.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
+        h.set(HttpHeaders.COOKIE, cookie(inicial.getHeaders(), "XSRF-TOKEN"));
+        h.set("X-XSRF-TOKEN", String.valueOf(inicial.getBody().get("token")));
+        var login = http.exchange("/api/auth/login", HttpMethod.POST,
+                new HttpEntity<>("username=" + usuario + "&password=" + clave, h), String.class);
+        assertEquals(204, login.getStatusCode().value(), login.getBody());
+        String sesion = cookie(login.getHeaders(), "JSESSIONID");
+        HttpHeaders conSesion = new HttpHeaders();
+        conSesion.set(HttpHeaders.COOKIE, sesion);
+        var nuevo = http.exchange("/api/auth/csrf", HttpMethod.GET, new HttpEntity<>(conSesion), Map.class);
+        String cookies = sesion + "; " + cookie(nuevo.getHeaders(), "XSRF-TOKEN");
+        HttpHeaders cabeceras = new HttpHeaders();
+        cabeceras.setContentType(MediaType.APPLICATION_JSON);
+        cabeceras.set(HttpHeaders.COOKIE, cookies);
+        cabeceras.set("X-XSRF-TOKEN", String.valueOf(nuevo.getBody().get("token")));
+        return new Sesion(cookies, cabeceras);
+    }
+
+    private static String cookie(HttpHeaders h, String nombre) {
+        return h.getOrEmpty(HttpHeaders.SET_COOKIE).stream().map(c -> c.split(";", 2)[0])
+                .filter(c -> c.startsWith(nombre + "=") && c.length() > nombre.length() + 1)
+                .reduce((a, b) -> b).orElseThrow(() -> new AssertionError("Falta la cookie " + nombre));
+    }
 }

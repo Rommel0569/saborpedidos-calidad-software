@@ -30,8 +30,7 @@ class CapturasPantallasIT extends NavegadorBase {
     @Test
     @DisplayName("CP-01 captura de pantallas de los tres procesos")
     void recorrido() {
-        driver.get(url("/login"));
-        porId("btn-login");
+        ir("/login");
         foto("login");
         login("mesero1", "mesero123");
         foto("mesero_tablero");
@@ -65,20 +64,25 @@ class CapturasPantallasIT extends NavegadorBase {
         logout();
 
         login("admin", "admin123");
-        driver.get(url("/admin"));
-        porId("form-producto");
+        ir("/admin");
         foto("admin_menu_mesas");
-        driver.get(url("/admin/usuarios"));
-        porId("tabla-usuarios");
+        clic("btn-editar-3");
+        foto("admin_editar_producto");
+        ir("/admin/categorias");
+        foto("admin_categorias");
+        ir("/admin/usuarios");
         foto("admin_usuarios");
-        driver.get(url("/admin/reportes"));
-        porId("form-reporte");
+        clic("btn-rol-mesero1");
+        foto("admin_cambiar_rol");
+        ir("/admin/reportes");
         foto("admin_reportes_auditoria");
+        ir("/pedidos");
+        clic("btn-historial-" + id);
+        foto("consulta_historial");
         logout();
 
         login("mesero1", "mesero123");
-        driver.get(url("/caja"));
-        porId("titulo-denegado");
+        ir("/caja");
         foto("acceso_denegado");
     }
 }

@@ -2,7 +2,7 @@ package pe.edu.unsa.calidad.restaurante.model;
 
 /** Estados del pedido segun regla de negocio 6 (orden estricto). */
 public enum EstadoPedido {
-    PENDIENTE("Pendiente"), EN_PREPARACION("En preparacion"), LISTO("Listo"),
+    PENDIENTE("Pendiente"), EN_PREPARACION("En preparación"), LISTO("Listo"),
     ENTREGADO("Entregado"), CERRADO("Pagado y cerrado"),
     /** CC-01 (RF-25): pedido anulado por el mesero antes de que cocina lo inicie. */
     ANULADO("Anulado");

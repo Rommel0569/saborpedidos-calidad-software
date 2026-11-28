@@ -13,6 +13,8 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.TestExecutionExceptionHandler;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -75,7 +77,8 @@ public abstract class NavegadorBase {
         if (!Boolean.getBoolean("navegador.visible")) {
             op.addArguments("--headless=new");
         }
-        op.addArguments("--window-size=1366,900", "--disable-gpu", "--no-sandbox",
+        // -Dnavegador.ventana=390,844 prueba el tamaño de un teléfono
+        op.addArguments("--window-size=" + System.getProperty("navegador.ventana", "1366,900"), "--disable-gpu", "--no-sandbox",
                 "--disable-features=PasswordLeakDetection,PasswordManagerOnboarding,SafetyCheck",
                 "--disable-save-password-bubble", "--disable-notifications");
         // Evita avisos del gestor de contrasenas de Chrome (las credenciales demo son debiles a proposito).
@@ -105,56 +108,39 @@ public abstract class NavegadorBase {
         return espera.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
     }
 
+    /** Reemplaza el contenido de un campo como lo haria una persona (React no se entera de WebElement.clear()). */
     protected void escribir(String id, String texto) {
         WebElement e = porId(id);
-        e.clear();
+        if ("select".equals(e.getTagName())) {
+            new Select(e).selectByVisibleText(texto);
+            return;
+        }
+        e.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
         e.sendKeys(texto);
     }
 
     /**
-     * Clic que espera a que la navegacion termine antes de continuar.
-     * DEF-08/DEF-09: (1) solo se reintenta la LOCALIZACION de la pagina actual; el clic se ejecuta una unica vez.
-     * (2) Si Chrome responde "Node with given id does not belong to the document" mientras se espera la navegacion,
-     * significa que el documento ya cambio (la pagina anterior desaparecio) y se considera navegacion completada.
-     * (3) Si el elemento esta visible pero no es clicable (cubierto por un aviso del navegador) se hace clic por JavaScript.
-     * Las aserciones de cada prueba siguen verificando el resultado en el producto.
+     * Espera a que la interfaz termine: sin operaciones en curso (body data-pendientes = 0)
+     * y con la pantalla cargada (main data-listo = true).
      */
+    protected void esperarInterfaz() {
+        espera.until(d -> (Boolean) ((org.openqa.selenium.JavascriptExecutor) d).executeScript(
+                "return document.body.dataset.pendientes === '0' && !!document.querySelector('main[data-listo=\"true\"]')"));
+    }
+
+    /** El clic se ejecuta una unica vez (DEF-08) y se espera el resultado en pantalla. */
     protected void clic(String id) {
-        WebElement pagina = null;
-        for (int intento = 1; pagina == null; intento++) {
-            try {
-                pagina = driver.findElement(By.tagName("html"));
-            } catch (org.openqa.selenium.WebDriverException e) {
-                if (intento >= 3) {
-                    throw e;
-                }
-            }
-        }
-        final WebElement anterior = pagina;
-        try {
-            espera.until(ExpectedConditions.elementToBeClickable(By.id(id))).click();
-        } catch (org.openqa.selenium.TimeoutException noClicable) {
-            ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click()", driver.findElement(By.id(id)));
-        }
-        espera.until(d -> {
-            try {
-                anterior.isEnabled();
-                return false;                                   // la pagina anterior sigue viva
-            } catch (org.openqa.selenium.WebDriverException obsoleto) {
-                return true;                                    // obsoleta o "no pertenece al documento": ya navego
-            }
-        });
-        espera.until(d -> {
-            try {
-                return "complete".equals(((org.openqa.selenium.JavascriptExecutor) d).executeScript("return document.readyState"));
-            } catch (org.openqa.selenium.WebDriverException e) {
-                return false;
-            }
-        });
+        espera.until(ExpectedConditions.elementToBeClickable(By.id(id))).click();
+        esperarInterfaz();
+    }
+
+    protected void ir(String ruta) {
+        driver.get(url(ruta));
+        esperarInterfaz();
     }
 
     protected void login(String usuario, String clave) {
-        driver.get(url("/login"));
+        ir("/login");
         escribir("username", usuario);
         escribir("password", clave);
         clic("btn-login");

@@ -37,7 +37,7 @@ public class ProveedorAutenticacionConCache extends DaoAuthenticationProvider {
     protected void additionalAuthenticationChecks(UserDetails usuario, UsernamePasswordAuthenticationToken token)
             throws AuthenticationException {
         if (token.getCredentials() == null) {
-            throw new BadCredentialsException("Credenciales invalidas");
+            throw new BadCredentialsException("Credenciales inválidas");
         }
         String clave = digest(usuario.getUsername() + "\0" + token.getCredentials() + "\0" + usuario.getPassword());
         long ahora = System.currentTimeMillis();

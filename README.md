@@ -5,7 +5,10 @@ Sistema web de gestión de pedidos para restaurantes. Trabajo Final Integrador d
 **Integrantes:** Chambi Velasquez Rommel Abraham · Chura Monroy Daniel Wilston · Martell Villanueva Gabriela Vanessa · Soncco Mamani Max Junior
 **Docente:** Ing. José Rafael Delgado Bastidas
 
-![Tablero del mesero](docs/capturas/02_mesero_tablero.png)
+![Tablero del mesero](docs/capturas-v2/02_mesero_tablero.png)
+
+> **Versión 2.0:** interfaz en React, API en Spring Boot y PostgreSQL/Supabase. Detalles en [producto/README.md](producto/README.md) y publicación en [DESPLIEGUE.md](DESPLIEGUE.md).
+> Los documentos de las carpetas `G00`–`G09`, los manuales y el informe final describen la **versión 1.0.0** (etiqueta SVN y rama `main`).
 
 ## Ejecutar
 
@@ -28,8 +31,8 @@ Credenciales de demostración: no usar en un sistema real.
 ## Probar
 
 ```bash
-mvn verify               # 73 pruebas unitarias y cobertura
-mvn test -Dtest="*IT"    # 38 pruebas de integración y aceptación (requiere Google Chrome)
+mvn verify               # 82 pruebas unitarias y cobertura
+mvn test -Dtest="*IT"    # 46 pruebas de integración y aceptación (requiere Google Chrome)
 ```
 
 ## Procesos de negocio
@@ -40,15 +43,15 @@ mvn test -Dtest="*IT"    # 38 pruebas de integración y aceptación (requiere Go
 
 | Cocina | Caja | Reportes |
 |---|---|---|
-| ![Cocina](docs/capturas/06_cocina_en_preparacion.png) | ![Caja](docs/capturas/08_caja_cobro.png) | ![Reportes](docs/capturas/12_admin_reportes_auditoria.png) |
+| ![Cocina](docs/capturas-v2/06_cocina_en_preparacion.png) | ![Caja](docs/capturas-v2/08_caja_cobro.png) | ![Reportes](docs/capturas-v2/15_admin_reportes_auditoria.png) |
 
-**Tecnología:** Java 17, Spring Boot 3.3.5, Spring Security, Spring Data JPA, Thymeleaf, H2 / PostgreSQL, JUnit 5, Mockito, JaCoCo, Selenium, Apache JMeter, Subversion.
+**Tecnología:** React 18, TypeScript, Vite, Java 17, Spring Boot 3.3.5, Spring Security, Spring Data JPA, Flyway, H2 / PostgreSQL, JUnit 5, Mockito, JaCoCo, Selenium, Apache JMeter, Subversion.
 
 ## Contenido
 
 | Carpeta | Contenido |
 |---|---|
-| `producto/` | Código fuente v1.0.0 |
+| `producto/` | Código fuente v2.0.0 (la v1.0.0 está en la rama `main`) |
 | `Diapositivas/` | Presentación del segundo entregable |
 | `Informe_Final/` | Informe final, dictamen de liberación, manifiesto y PDF completo |
 | `G00_Herramientas/` | Fichas de herramientas |
