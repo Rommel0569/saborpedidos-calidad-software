@@ -41,9 +41,9 @@ Las claves iniciales se usan solo la primera vez, cuando la base está vacía.
 
 ## Paso 3. Publicar en Railway
 
-1. La versión 2 debe estar en GitHub (rama `v2-react`).
+1. El código está en la rama `main` de GitHub.
 2. En <https://railway.com>: **New Project > Deploy from GitHub repo**, elegir el repositorio.
-3. En el servicio, **Settings**: *Root Directory* `producto`, rama `v2-react`, *Healthcheck Path* `/actuator/health`.
+3. En el servicio, **Settings**: *Root Directory* `producto`, rama `main`, *Healthcheck Path* `/actuator/health`.
 4. En **Variables**, copiar las siete de su `.env` y agregar:
 
 | Variable | Valor |

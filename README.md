@@ -8,7 +8,7 @@ Sistema web de gestión de pedidos para restaurantes. Trabajo Final Integrador d
 ![Tablero del mesero](docs/capturas-v2/02_mesero_tablero.png)
 
 > **Versión 2.0:** interfaz en React, API en Spring Boot y PostgreSQL/Supabase. Detalles en [producto/README.md](producto/README.md) y publicación en [DESPLIEGUE.md](DESPLIEGUE.md).
-> Los documentos de las carpetas `G00`–`G09`, los manuales y el informe final describen la **versión 1.0.0** (etiqueta SVN y rama `main`).
+> Los documentos de las carpetas `G00`–`G09`, los manuales y el informe final describen la **versión 1.0.0** (etiqueta SVN, y etiqueta [`v1.0.0`](../../tree/v1.0.0) de este repositorio).
 
 ## Ejecutar
 
@@ -51,7 +51,7 @@ mvn test -Dtest="*IT"    # 53 pruebas de integración y aceptación (requiere Go
 
 | Carpeta | Contenido |
 |---|---|
-| `producto/` | Código fuente v2.0.0 (la v1.0.0 está en la rama `main`) |
+| `producto/` | Código fuente v2.0.0 (la v1.0.0 está en la etiqueta [`v1.0.0`](../../tree/v1.0.0)) |
 | `Diapositivas/` | Presentación del segundo entregable |
 | `Informe_Final/` | Informe final, dictamen de liberación, manifiesto y PDF completo |
 | `G00_Herramientas/` | Fichas de herramientas |
