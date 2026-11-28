@@ -9,7 +9,6 @@ Sistema web de gestión de pedidos para restaurantes. Interfaz en **React + Type
 | JDK | 17 |
 | Apache Maven | 3.9.9 |
 | Google Chrome (solo pruebas de navegador) | 158 |
-| Docker (opcional) | 28 |
 
 No hace falta instalar Node: Maven lo descarga la primera vez para compilar la interfaz.
 
