@@ -1,0 +1,12 @@
+@startsalt
+skinparam dpi 140
+{+
+<b>Modificar producto
+--
+Nombre | "Lomo saltado     "
+Precio (S/) | "28.90   "
+Categoría | ^Fondos        ^
+--
+[Guardar cambios] | [Cancelar]
+}
+@endsalt

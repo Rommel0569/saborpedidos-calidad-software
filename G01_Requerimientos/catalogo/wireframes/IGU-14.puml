@@ -1,0 +1,22 @@
+@startsalt
+skinparam dpi 140
+{+
+<b>Consulta de pedidos
+--
+{ Estado | ^Todos     ^ | Mesa | ^Todas ^ | [Buscar] }
+--
+{#
+<b>Pedido | <b>Mesa | <b>Estado | <b>Total | <b>Acción
+12 | 3 | Listo | 62.80 | [Ver historial]
+11 | 1 | Cerrado | 34.00 | [Ver historial]
+}
+--
+<b>Historial del pedido 12
+{#
+<b>Fecha y hora | <b>Desde | <b>Hasta | <b>Usuario
+12:01 | - | Pendiente | mesero1
+12:05 | Pendiente | En preparación | cocina1
+12:19 | En preparación | Listo | cocina1
+}
+}
+@endsalt

@@ -1,0 +1,15 @@
+@startsalt
+skinparam dpi 140
+{+
+<b>Categorías
+--
+{ Nombre | "                " | [Crear categoría] }
+--
+{#
+<b>Categoría | <b>Productos | <b>Estado | <b>Acción
+Entradas | 2 | Activa | [Desactivar]
+Fondos | 4 | Activa | [Desactivar]
+Bebidas | 3 | Activa | [Desactivar]
+}
+}
+@endsalt
