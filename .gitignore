@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 ~$*
 *.log.lck
+node_modules/
+.node/
+.env

@@ -30,8 +30,7 @@ class CapturasPantallasIT extends NavegadorBase {
     @Test
     @DisplayName("CP-01 captura de pantallas de los tres procesos")
     void recorrido() {
-        driver.get(url("/login"));
-        porId("btn-login");
+        ir("/login");
         foto("login");
         login("mesero1", "mesero123");
         foto("mesero_tablero");
@@ -42,11 +41,19 @@ class CapturasPantallasIT extends NavegadorBase {
         clic("btn-confirmar");
         foto("pedido_registrado");
         String msg = textoDe("msg-ok");
+        clic("btn-agregar-10");
+        escribir("cantidad-8", "1");
+        escribir("nota-8", "sin canela");
+        foto("agregar_a_la_cuenta");
+        clic("btn-cancelar");
         long id = Long.parseLong(msg.replaceAll(".*#(\\d+).*", "$1"));
         logout();
 
         login("cocina1", "cocina123");
         foto("cocina_pendiente");
+        clic("btn-agotados");
+        foto("cocina_agotados");
+        clic("btn-agotados");
         clic("btn-iniciar-" + id);
         foto("cocina_en_preparacion");
         clic("btn-listo-" + id);
@@ -58,27 +65,36 @@ class CapturasPantallasIT extends NavegadorBase {
         logout();
 
         login("cajero1", "cajero123");
-        escribir("recibido-" + id, "100");
+        escribir("recibido-10", "100");
         foto("caja_cobro");
-        clic("btn-cobrar-" + id);
+        clic("forma-yape-10");
+        foto("caja_yape");
+        clic("forma-efectivo-10");
+        escribir("recibido-10", "100");
+        clic("btn-cobrar-10");
         foto("caja_cobrado");
         logout();
 
         login("admin", "admin123");
-        driver.get(url("/admin"));
-        porId("form-producto");
+        ir("/admin");
         foto("admin_menu_mesas");
-        driver.get(url("/admin/usuarios"));
-        porId("tabla-usuarios");
+        clic("btn-editar-3");
+        foto("admin_editar_producto");
+        ir("/admin/categorias");
+        foto("admin_categorias");
+        ir("/admin/usuarios");
         foto("admin_usuarios");
-        driver.get(url("/admin/reportes"));
-        porId("form-reporte");
+        clic("btn-rol-mesero1");
+        foto("admin_cambiar_rol");
+        ir("/admin/reportes");
         foto("admin_reportes_auditoria");
+        ir("/pedidos");
+        clic("btn-historial-" + id);
+        foto("consulta_historial");
         logout();
 
         login("mesero1", "mesero123");
-        driver.get(url("/caja"));
-        porId("titulo-denegado");
+        ir("/caja");
         foto("acceso_denegado");
     }
 }

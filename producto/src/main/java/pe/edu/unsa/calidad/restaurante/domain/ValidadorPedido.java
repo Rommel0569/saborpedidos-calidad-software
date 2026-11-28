@@ -17,7 +17,7 @@ public final class ValidadorPedido {
             throw ReglaNegocioException.invalida("La cantidad debe ser un entero estrictamente positivo");
         }
         if (cantidad > CANTIDAD_MAXIMA) {
-            throw ReglaNegocioException.invalida("La cantidad maxima por producto es " + CANTIDAD_MAXIMA);
+            throw ReglaNegocioException.invalida("La cantidad máxima por producto es " + CANTIDAD_MAXIMA);
         }
     }
 
@@ -26,8 +26,34 @@ public final class ValidadorPedido {
             throw ReglaNegocioException.noEncontrada("El producto no existe");
         }
         if (!producto.isActivo()) {
-            throw ReglaNegocioException.invalida("El producto '" + producto.getNombre() + "' esta inactivo");
+            throw ReglaNegocioException.invalida("El producto '" + producto.getNombre() + "' está inactivo");
         }
+        if (producto.isAgotado()) {
+            throw ReglaNegocioException.invalida("El producto '" + producto.getNombre() + "' está agotado");
+        }
+    }
+
+    /** Un pedido adicional solo tiene sentido en una mesa que ya tiene una cuenta abierta. */
+    public static void validarMesaOcupada(Mesa mesa) {
+        if (mesa == null) {
+            throw ReglaNegocioException.noEncontrada("La mesa no existe");
+        }
+        if (mesa.getEstado() != EstadoMesa.OCUPADA) {
+            throw ReglaNegocioException.conflicto(
+                    "La mesa " + mesa.getNumero() + " está libre: registre un pedido nuevo");
+        }
+    }
+
+    /** Devuelve la indicación sin espacios sobrantes, o null si viene vacía. */
+    public static String normalizarNota(String nota) {
+        if (nota == null || nota.isBlank()) {
+            return null;
+        }
+        String limpia = nota.trim().replaceAll("\\s+", " ");
+        if (limpia.length() > 120) {
+            throw ReglaNegocioException.invalida("La indicación admite como máximo 120 caracteres");
+        }
+        return limpia;
     }
 
     public static void validarMesaDisponible(Mesa mesa) {

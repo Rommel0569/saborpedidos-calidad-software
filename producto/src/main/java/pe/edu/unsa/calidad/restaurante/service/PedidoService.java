@@ -1,5 +1,6 @@
 package pe.edu.unsa.calidad.restaurante.service;
 
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,7 +18,12 @@ import pe.edu.unsa.calidad.restaurante.repository.*;
 @Service
 public class PedidoService {
 
-    public record ItemSolicitud(Long productoId, int cantidad) { }
+    public record ItemSolicitud(Long productoId, int cantidad, String nota) {
+        public ItemSolicitud(Long productoId, int cantidad) { this(productoId, cantidad, null); }
+    }
+
+    /** Las unidades de un plato con la misma indicación forman una sola línea. */
+    private record Linea(Long productoId, String nota) { }
 
     private final PedidoRepository pedidos;
     private final MesaRepository mesas;
@@ -34,6 +40,16 @@ public class PedidoService {
     /** RF-08/09/10/21: registra cabecera y detalles de forma atomica. */
     @Transactional
     public Pedido crear(Long mesaId, List<ItemSolicitud> items, String claveOperacion, Usuario mesero) {
+        return crear(mesaId, items, claveOperacion, mesero, false);
+    }
+
+    /**
+     * @param adicional true para agregar a la cuenta de una mesa ocupada; false para abrir una mesa libre.
+     *                  Se pide de forma explícita para que dos meseros no abran la misma mesa sin saberlo (RNF-10).
+     */
+    @Transactional
+    public Pedido crear(Long mesaId, List<ItemSolicitud> items, String claveOperacion, Usuario mesero,
+                        boolean adicional) {
         if (claveOperacion != null && !claveOperacion.isBlank()) {
             Optional<Pedido> previo = pedidos.findByClaveOperacion(claveOperacion);
             if (previo.isPresent()) {
@@ -44,20 +60,32 @@ public class PedidoService {
         }
         ValidadorPedido.validarHayItems(items == null ? 0 : items.size());
 
-        Map<Long, Integer> consolidado = new LinkedHashMap<>();
+        Map<Linea, Integer> consolidado = new LinkedHashMap<>();
         for (ItemSolicitud it : items) {
-            consolidado.merge(it.productoId(), it.cantidad(), Integer::sum);
+            consolidado.merge(new Linea(it.productoId(), ValidadorPedido.normalizarNota(it.nota())), it.cantidad(),
+                    Integer::sum);
         }
 
         Mesa mesa = mesas.buscarParaActualizar(mesaId).orElse(null);
-        ValidadorPedido.validarMesaDisponible(mesa);
+        if (adicional) {
+            ValidadorPedido.validarMesaOcupada(mesa);
+        } else {
+            ValidadorPedido.validarMesaDisponible(mesa);
+        }
 
         Pedido pedido = new Pedido(mesa, mesero, claveOperacion);
-        for (Map.Entry<Long, Integer> e : consolidado.entrySet()) {
-            Producto p = e.getKey() == null ? null : productos.findById(e.getKey()).orElse(null);
+        Map<Long, Integer> porProducto = new HashMap<>();
+        for (Map.Entry<Linea, Integer> e : consolidado.entrySet()) {
+            Long productoId = e.getKey().productoId();
+            Producto p = productoId == null ? null : productos.findById(productoId).orElse(null);
             ValidadorPedido.validarProducto(p);
+            if (!productos.categoriaActiva(p.getCategoria()).orElse(true)) {
+                throw ReglaNegocioException.invalida("La categoría " + p.getCategoria() + " está inactiva");
+            }
             ValidadorPedido.validarCantidad(e.getValue());
-            pedido.agregarDetalle(new DetallePedido(p, e.getValue(), p.getPrecio()));
+            // el máximo es por plato, aunque venga repartido en líneas con indicaciones distintas
+            ValidadorPedido.validarCantidad(porProducto.merge(productoId, e.getValue(), Integer::sum));
+            pedido.agregarDetalle(new DetallePedido(p, e.getValue(), p.getPrecio(), e.getKey().nota()));
         }
         pedido.setTotal(CalculadoraImportes.total(pedido.getDetalles()));
         mesa.setEstado(EstadoMesa.OCUPADA);
@@ -76,10 +104,13 @@ public class PedidoService {
         MaquinaEstados.validarTransicion(pedido.getEstado(), destino, usuario.getRol());
         EstadoPedido anterior = pedido.getEstado();
         pedido.setEstado(destino);
-        if (destino == EstadoPedido.ANULADO) {            // CC-01: la mesa vuelve a estar disponible
+        if (destino == EstadoPedido.ANULADO) {            // CC-01: sin otros pedidos, la mesa vuelve a estar libre
             Mesa mesa = pedido.getMesa();
-            mesa.setEstado(EstadoMesa.LIBRE);
-            mesas.save(mesa);
+            mesas.buscarParaActualizar(mesa.getId());
+            if (!pedidos.existsByMesaIdAndEstadoInAndIdNot(mesa.getId(), EstadoPedido.ABIERTOS, pedidoId)) {
+                mesa.setEstado(EstadoMesa.LIBRE);
+                mesas.save(mesa);
+            }
         }
         Pedido guardado = pedidos.save(pedido);
         historial.save(new HistorialEstado(pedidoId, anterior, destino, usuario.getUsername()));

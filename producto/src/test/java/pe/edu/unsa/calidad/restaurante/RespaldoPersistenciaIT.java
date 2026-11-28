@@ -33,7 +33,7 @@ class RespaldoPersistenciaIT {
         String base = tmp.resolve("restaurante").toString().replace('\\', '/');
         return new SpringApplicationBuilder(RestauranteApplication.class).run(
                 "--server.port=0", "--spring.datasource.url=jdbc:h2:file:" + base,
-                "--spring.jpa.hibernate.ddl-auto=update", "--restaurante.mesas-demo=5", "--logging.level.root=ERROR");
+                "--restaurante.mesas-demo=5", "--logging.level.root=ERROR");
     }
 
     private long crearPedido(ConfigurableApplicationContext ctx, long mesaId) {
