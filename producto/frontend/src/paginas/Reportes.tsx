@@ -49,13 +49,40 @@ export function Reportes() {
               <div><dt>Total de ventas</dt><dd id="rep-total">S/ {dinero(ventas.datos.totalVentas)}</dd></div>
               <div><dt>Promedio por pedido</dt><dd>S/ {dinero(ventas.datos.cantidadPedidos ? ventas.datos.totalVentas / ventas.datos.cantidadPedidos : 0)}</dd></div>
             </dl>
+            {ventas.datos.pagos.length > 0 && (
+              <div className="resumen">
+                <section>
+                  <h2>Por forma de pago</h2>
+                  <table id="tabla-formas">
+                    <thead><tr><th>Forma</th><th className="num">Cobros</th><th className="num">Total</th></tr></thead>
+                    <tbody>
+                      {ventas.datos.porForma.map((f) => (
+                        <tr key={f.forma}><td>{f.forma}</td><td className="num">{f.cobros}</td><td className="num">S/ {dinero(f.total)}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </section>
+                <section>
+                  <h2>Platos más vendidos</h2>
+                  <table id="tabla-platos">
+                    <thead><tr><th>Plato</th><th className="num">Unidades</th><th className="num">Importe</th></tr></thead>
+                    <tbody>
+                      {ventas.datos.masVendidos.map((p) => (
+                        <tr key={p.nombre}><td>{p.nombre}</td><td className="num">{p.cantidad}</td><td className="num">S/ {dinero(p.importe)}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+            )}
             {ventas.datos.pagos.length === 0 ? <Vacio>No hay ventas cobradas en estas fechas.</Vacio> : (
               <div className="desplazable">
                 <table id="tabla-ventas">
-                  <thead><tr><th>Fecha</th><th>Pedido</th><th>Cajero</th><th className="num">Total</th></tr></thead>
+                  <thead><tr><th>Fecha</th><th>Pedido</th><th>Cajero</th><th>Forma</th><th className="num">Total</th></tr></thead>
                   <tbody>
                     {ventas.datos.pagos.map((p) => (
-                      <tr key={p.id}><td>{fechaHora(p.fecha)}</td><td>#{p.pedidoId}</td><td>{p.cajero}</td><td className="num">S/ {dinero(p.total)}</td></tr>
+                      <tr key={p.id}><td>{fechaHora(p.fecha)}</td><td>#{p.pedidoId}</td><td>{p.cajero}</td>
+                        <td>{p.forma}{p.referencia && ` (${p.referencia})`}</td><td className="num">S/ {dinero(p.total)}</td></tr>
                     ))}
                   </tbody>
                 </table>

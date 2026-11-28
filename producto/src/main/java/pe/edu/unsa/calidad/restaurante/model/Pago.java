@@ -23,6 +23,13 @@ public class Pago {
     @Column(nullable = false)
     private LocalDateTime fecha = LocalDateTime.now();
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private FormaPago formaPago = FormaPago.EFECTIVO;
+    /** Número de operación de Yape. */
+    @Column(length = 20)
+    private String referencia;
+
     protected Pago() { }
 
     public Pago(Pedido pedido, Usuario cajero, BigDecimal montoRecibido, BigDecimal total, BigDecimal cambio) {
@@ -30,6 +37,15 @@ public class Pago {
         this.total = total; this.cambio = cambio;
     }
 
+    public Pago(Pedido pedido, Usuario cajero, BigDecimal montoRecibido, BigDecimal total, BigDecimal cambio,
+                FormaPago formaPago, String referencia) {
+        this(pedido, cajero, montoRecibido, total, cambio);
+        this.formaPago = formaPago;
+        this.referencia = referencia;
+    }
+
+    public FormaPago getFormaPago() { return formaPago; }
+    public String getReferencia() { return referencia; }
     public Long getId() { return id; }
     public Pedido getPedido() { return pedido; }
     public Usuario getCajero() { return cajero; }

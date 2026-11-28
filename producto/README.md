@@ -44,18 +44,24 @@ Para publicar en internet, ver [DESPLIEGUE.md](../DESPLIEGUE.md).
 ## Probar
 
 ```bash
-mvn verify                # 82 pruebas unitarias; exige 80 % de líneas en domain y service
-mvn test -Dtest="*IT"     # 46 pruebas de integración, seguridad y navegador (ejecutar antes mvn verify)
+mvn verify                # 95 pruebas unitarias; exige 80 % de líneas en domain y service
+mvn test -Dtest="*IT"     # 53 pruebas de integración, seguridad y navegador (ejecutar antes mvn verify)
 mvn test -Dtest=AceptacionWebIT -Dnavegador.visible=true          # viendo el navegador
 mvn test -Dtest=CapturasPantallasIT -Dnavegador.ventana=390,844   # capturas en tamaño teléfono
 ```
 
 ## Funciones
 
-- **Mesero:** estado de las mesas, toma de pedidos, entrega y anulación.
-- **Cocina:** comandas por preparar y en preparación, con actualización automática.
-- **Caja:** cobro en efectivo con cálculo del cambio.
-- **Administrador:** productos, categorías, mesas, usuarios y roles, consulta de pedidos con historial, reporte de ventas en CSV y auditoría.
+- **Mesero:** estado y cuenta de cada mesa, toma de pedidos con indicaciones por plato, pedidos adicionales en una mesa ocupada, entrega y anulación.
+- **Cocina:** comandas por preparar y en preparación, con actualización automática; marca los platos agotados.
+- **Caja:** una cuenta por mesa; cobro en efectivo (calcula el cambio) o con Yape (anota el número de operación).
+- **Administrador:** productos, categorías, mesas, usuarios y roles, consulta de pedidos con historial, ventas por forma de pago, platos más vendidos, CSV y auditoría.
+
+## Reglas del salón
+
+- Una mesa libre se abre con un pedido; mientras esté ocupada admite pedidos adicionales, cada uno como una comanda aparte.
+- La cuenta se cobra completa cuando todos los pedidos de la mesa están entregados; recién entonces queda libre.
+- Anular un pedido libera la mesa solo si no le queda otro abierto.
 
 ## Seguridad
 
@@ -76,7 +82,8 @@ mvn test -Dtest=CapturasPantallasIT -Dnavegador.ventana=390,844   # capturas en 
 | `POST /api/pedidos` | mesero |
 | `GET /api/pedidos`, `GET /api/pedidos/{id}`, `GET /api/pedidos/{id}/historial` | con sesión |
 | `PATCH /api/pedidos/{id}/estado` | según el estado |
-| `POST /api/pedidos/{id}/pagos` | cajero |
+| `POST /api/mesas/{id}/cobro`, `POST /api/pedidos/{id}/pagos` | cajero |
+| `PATCH /api/productos/{id}/agotado` | cocina y administrador |
 | `/api/usuarios/**`, `/api/reportes/**`, `/api/auditoria` | administrador |
 
 ## Estructura
@@ -92,7 +99,9 @@ src/main/resources/db         migraciones (Flyway)
 
 ## Limitaciones
 
-- Solo efectivo: sin tarjeta, propinas, descuentos ni pagos parciales.
+- Para clientes en el local: sin delivery, para llevar ni reservas.
+- Sin pasarela de pagos: Yape solo se anota y el cajero verifica el abono en su teléfono.
+- Sin tarjeta, propinas, descuentos ni división de la cuenta entre varias personas.
 - El bloqueo por intentos y la caché de autenticación viven en memoria: valen para una sola instancia.
 - Las pruebas de rendimiento con JMeter se hicieron sobre la versión 1.0.0 y no se han repetido.
 

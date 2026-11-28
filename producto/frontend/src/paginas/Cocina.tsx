@@ -1,4 +1,4 @@
-import { api, EstadoPedido, Pedido } from '../api';
+import { api, EstadoPedido, Pedido, Producto } from '../api';
 import { Comanda, Pagina, useAccion, useDatos, Vacio } from '../comun';
 
 const CARRILES: { estado: EstadoPedido; titulo: string; vacio: string; boton: string; destino: EstadoPedido; texto: string; resultado: string }[] = [
@@ -21,6 +21,7 @@ export function Cocina() {
 
   return (
     <Pagina titulo="Cocina" ayuda="Las comandas llegan en orden. La lista se actualiza sola." listo={!!datos} fallo={fallo}>
+      <Agotados />
       {datos?.length === 0 && <Vacio id="sin-pedidos">No hay pedidos por preparar.</Vacio>}
       <div id="tabla-cocina" className="pase">
         {CARRILES.map((c) => {
@@ -45,5 +46,33 @@ export function Cocina() {
         })}
       </div>
     </Pagina>
+  );
+}
+
+/** Lo que cocina marca aquí deja de poder pedirse en sala. */
+function Agotados() {
+  const { datos, recargar } = useDatos<Producto[]>('/api/productos', 15000);
+  const { ejecutar, trabajando } = useAccion();
+  const cuantos = datos?.filter((p) => p.agotado).length ?? 0;
+
+  const cambiar = (p: Producto) => ejecutar(async () => {
+    await api.patch(`/api/productos/${p.id}/agotado`, { agotado: !p.agotado });
+    await recargar();
+    return p.agotado ? `${p.nombre} vuelve a estar disponible` : `${p.nombre} marcado como agotado`;
+  });
+
+  return (
+    <details className="bloque agotados" id="panel-agotados">
+      <summary id="btn-agotados">Platos agotados {cuantos > 0 && <span className="badge inactivo">{cuantos}</span>}</summary>
+      <ul>
+        {datos?.map((p) => (
+          <li key={p.id}>
+            <span>{p.nombre}</span>
+            <button type="button" id={`btn-agotado-${p.id}`} className={`boton chico ${p.agotado ? '' : 'claro'}`} disabled={trabajando}
+              onClick={() => cambiar(p)}>{p.agotado ? 'Volver a ofrecer' : 'Se acabó'}</button>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

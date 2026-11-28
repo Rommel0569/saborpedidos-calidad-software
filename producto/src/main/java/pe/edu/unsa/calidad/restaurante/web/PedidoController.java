@@ -17,22 +17,24 @@ import pe.edu.unsa.calidad.restaurante.service.*;
 @RequestMapping("/api/pedidos")
 public class PedidoController {
 
-    public record ItemDto(@NotNull Long productoId, int cantidad) { }
+    public record ItemDto(@NotNull Long productoId, int cantidad, String nota) { }
 
-    public record PedidoRequest(@NotNull Long mesaId, @NotNull List<@Valid ItemDto> items, String claveOperacion) { }
+    public record PedidoRequest(@NotNull Long mesaId, @NotNull List<@Valid ItemDto> items, String claveOperacion,
+                                Boolean adicional) { }
 
     public record EstadoRequest(@NotNull EstadoPedido estado) { }
 
-    public record PagoRequest(@NotNull BigDecimal monto) { }
+    public record PagoRequest(@NotNull BigDecimal monto, FormaPago forma, String referencia) { }
 
-    public record LineaDto(Long productoId, String producto, int cantidad, BigDecimal precioUnitario, BigDecimal subtotal) { }
+    public record LineaDto(Long productoId, String producto, int cantidad, BigDecimal precioUnitario, BigDecimal subtotal,
+                           String nota) { }
 
     public record PedidoDto(Long id, Long mesaId, int mesaNumero, EstadoPedido estado, String estadoEtiqueta,
                             BigDecimal total, String mesero, LocalDateTime fechaCreacion, long minutos, List<LineaDto> items) {
         static PedidoDto de(Pedido p) {
             List<LineaDto> lineas = p.getDetalles().stream()
                     .map(d -> new LineaDto(d.getProducto().getId(), d.getProducto().getNombre(), d.getCantidad(),
-                            d.getPrecioUnitario(), d.getSubtotal()))
+                            d.getPrecioUnitario(), d.getSubtotal(), d.getNota()))
                     .toList();
             return new PedidoDto(p.getId(), p.getMesa().getId(), p.getMesa().getNumero(), p.getEstado(),
                     p.getEstado().getEtiqueta(), p.getTotal(), p.getMesero().getUsername(), p.getFechaCreacion(),
@@ -64,8 +66,9 @@ public class PedidoController {
     public PedidoDto crear(@Valid @RequestBody PedidoRequest r, Principal principal) {
         Usuario mesero = usuarios.porUsername(principal.getName());
         List<PedidoService.ItemSolicitud> items = r.items().stream()
-                .map(i -> new PedidoService.ItemSolicitud(i.productoId(), i.cantidad())).toList();
-        return PedidoDto.de(pedidos.crear(r.mesaId(), items, r.claveOperacion(), mesero));
+                .map(i -> new PedidoService.ItemSolicitud(i.productoId(), i.cantidad(), i.nota())).toList();
+        return PedidoDto.de(pedidos.crear(r.mesaId(), items, r.claveOperacion(), mesero,
+                Boolean.TRUE.equals(r.adicional())));
     }
 
     /**
@@ -92,7 +95,7 @@ public class PedidoController {
     @PostMapping("/{id}/pagos")
     @ResponseStatus(HttpStatus.CREATED)
     public PagoDto cobrar(@PathVariable Long id, @Valid @RequestBody PagoRequest r, Principal principal) {
-        Pago pago = pagos.cobrar(id, r.monto(), usuarios.porUsername(principal.getName()));
+        Pago pago = pagos.cobrar(id, r.monto(), usuarios.porUsername(principal.getName()), r.forma(), r.referencia());
         return new PagoDto(pago.getId(), pago.getTotal(), pago.getCambio());
     }
 

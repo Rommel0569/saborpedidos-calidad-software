@@ -141,6 +141,28 @@ input.corto { width: 130px; }
 .previa.sin-monto { color: var(--gris); font-weight: 500; font-size: .9rem; }
 .vuelto { font: 800 1.6rem var(--titulo); background: var(--maiz); border-radius: 6px; padding: 16px 20px; margin-bottom: 20px; }
 
+/* ---------------------------------------------------------------- salón */
+.cuenta-mesa { font: 700 1.15rem var(--titulo); font-variant-numeric: tabular-nums; }
+.boton.sobre-oscuro { background: transparent; border-color: #fff; color: #fff; }
+.boton.sobre-oscuro:hover { background: #fff; color: var(--tinta); }
+.carta li { flex-wrap: wrap; }
+.carta li.agotado label { opacity: .55; text-decoration: line-through; cursor: default; }
+.indicacion { flex-basis: 100%; height: 36px; font-size: .92rem; border-style: dashed; }
+.nota-plato { display: block; font-size: .85rem; font-weight: 650; color: var(--rocoto); font-style: normal; }
+.agotados summary { cursor: pointer; font-weight: 650; }
+.agotados ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 8px 24px; margin-top: 14px; }
+.agotados li { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ronda { border-top: 1.5px dashed var(--linea); padding-top: 8px; }
+.ronda .detalle-ticket { border: 0; padding: 0; }
+.ronda .lineas { padding-top: 4px; }
+.espera { background: var(--maiz-claro); color: #7a5200; border-radius: 6px; padding: 10px 12px; font-weight: 600; }
+.formas { display: flex; gap: 8px; border: 0; padding: 0; margin: 0; }
+.formas legend { font-size: .87rem; font-weight: 600; padding: 0; margin-bottom: 5px; }
+.formas label { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 12px; border: 1.5px solid #aab5ae; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.formas label.activa { border-color: var(--huacatay); background: var(--huacatay-claro); }
+.formas input { width: auto; height: auto; accent-color: var(--huacatay); }
+.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-bottom: 26px; }
+
 /* ---------------------------------------------------------------- tablas */
 .desplazable { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }

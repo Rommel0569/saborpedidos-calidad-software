@@ -17,6 +17,11 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
     List<Pedido> findAllByOrderByIdDesc();
 
+    List<Pedido> findByMesaIdAndEstadoInOrderByIdAsc(Long mesaId, List<EstadoPedido> estados);
+
+    /** Indica si la mesa tiene otro pedido abierto además del indicado. */
+    boolean existsByMesaIdAndEstadoInAndIdNot(Long mesaId, List<EstadoPedido> estados, Long id);
+
     @Query("select p from Pedido p where (:estado is null or p.estado = :estado) "
             + "and (:mesaId is null or p.mesa.id = :mesaId) order by p.id desc")
     List<Pedido> buscar(@Param("estado") EstadoPedido estado, @Param("mesaId") Long mesaId);

@@ -60,6 +60,9 @@ class SeguridadApiIT {
             "cocina1 | cocina123 | GET | /api/reportes/ventas?desde=2026-01-01&hasta=2026-12-31 | 403",
             "admin | admin123 | POST | /api/pedidos | 403",
             "admin | admin123 | POST | /api/pedidos/1/pagos | 403",
+            "mesero1 | mesero123 | POST | /api/mesas/1/cobro | 403",
+            "admin | admin123 | POST | /api/mesas/1/cobro | 403",
+            "cajero1 | cajero123 | POST | /api/mesas | 403",
     })
     void accesoRestringidoRechazado(String usuario, String clave, String metodo, String ruta, int esperado) {
         String cuerpo = metodo.equals("POST") && ruta.equals("/api/pedidos") ? PEDIDO : "{}";
@@ -197,5 +200,14 @@ class SeguridadApiIT {
         return h.getOrEmpty(HttpHeaders.SET_COOKIE).stream().map(c -> c.split(";", 2)[0])
                 .filter(c -> c.startsWith(nombre + "=") && c.length() > nombre.length() + 1)
                 .reduce((a, b) -> b).orElseThrow(() -> new AssertionError("Falta la cookie " + nombre));
+    }
+
+    @Test
+    @DisplayName("SG-11 [RF-08/16] la API rechaza adicionales en mesa libre y cobros de mesas sin cuenta")
+    void reglasDeSalonEnLaApi() {
+        String adicional = "{\"mesaId\":19,\"adicional\":true,\"items\":[{\"productoId\":3,\"cantidad\":1}]}";
+        assertEquals(409, llamar("mesero1", "mesero123", HttpMethod.POST, "/api/pedidos", adicional).getStatusCode().value());
+        assertEquals(409, llamar("cajero1", "cajero123", HttpMethod.POST, "/api/mesas/19/cobro", "{\"monto\":10}")
+                .getStatusCode().value());
     }
 }

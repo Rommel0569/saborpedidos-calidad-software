@@ -1,5 +1,5 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { api, ErrorApi, EstadoPedido, ocupado, Pedido, dinero } from './api';
+import { api, ErrorApi, EstadoPedido, Linea, ocupado, Pedido, dinero } from './api';
 
 // ------------------------------------------------------------------ avisos
 
@@ -134,6 +134,20 @@ export function Estado({ estado, etiqueta, id }: { estado: EstadoPedido; etiquet
   return <span id={id} className={`badge ${estado}`}>{etiqueta}</span>;
 }
 
+export function Lineas({ items, precios }: { items: Linea[]; precios?: boolean }) {
+  return (
+    <>
+      {items.map((l, i) => (
+        <li key={i}>
+          <b>{l.cantidad}</b>
+          <span>{l.producto}{l.nota && <i className="nota-plato">{l.nota}</i>}</span>
+          {precios && <em>{dinero(l.subtotal)}</em>}
+        </li>
+      ))}
+    </>
+  );
+}
+
 /** El ticket de papel que comparten sala, cocina y caja. */
 export function Comanda({ pedido, precios = false, children }: { pedido: Pedido; precios?: boolean; children?: ReactNode }) {
   return (
@@ -146,13 +160,7 @@ export function Comanda({ pedido, precios = false, children }: { pedido: Pedido;
         Pedido #{pedido.id}, hace {pedido.minutos} min, {pedido.mesero}
       </p>
       <ul className="lineas">
-        {pedido.items.map((l) => (
-          <li key={l.productoId}>
-            <b>{l.cantidad}</b>
-            <span>{l.producto}</span>
-            {precios && <em>{dinero(l.subtotal)}</em>}
-          </li>
-        ))}
+        <Lineas items={pedido.items} precios={precios} />
       </ul>
       {children}
     </article>

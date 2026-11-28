@@ -77,6 +77,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/csrf", "/api/auth/login").permitAll()
                 .requestMatchers("/api/reportes/**", "/api/usuarios/**", "/api/auditoria/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.GET, "/api/productos/todos").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PATCH, "/api/productos/*/agotado").hasAnyRole("COCINA", "ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/mesas/*/cobro").hasRole("CAJERO")
                 .requestMatchers(HttpMethod.POST, "/api/productos/**", "/api/categorias/**", "/api/mesas/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/productos/**", "/api/categorias/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PATCH, "/api/productos/**", "/api/categorias/**").hasRole("ADMIN")

@@ -31,8 +31,8 @@ Credenciales de demostración: no usar en un sistema real.
 ## Probar
 
 ```bash
-mvn verify               # 82 pruebas unitarias y cobertura
-mvn test -Dtest="*IT"    # 46 pruebas de integración y aceptación (requiere Google Chrome)
+mvn verify               # 95 pruebas unitarias y cobertura
+mvn test -Dtest="*IT"    # 53 pruebas de integración y aceptación (requiere Google Chrome)
 ```
 
 ## Procesos de negocio
@@ -43,7 +43,7 @@ mvn test -Dtest="*IT"    # 46 pruebas de integración y aceptación (requiere Go
 
 | Cocina | Caja | Reportes |
 |---|---|---|
-| ![Cocina](docs/capturas-v2/06_cocina_en_preparacion.png) | ![Caja](docs/capturas-v2/08_caja_cobro.png) | ![Reportes](docs/capturas-v2/15_admin_reportes_auditoria.png) |
+| ![Cocina](docs/capturas-v2/08_cocina_en_preparacion.png) | ![Caja](docs/capturas-v2/10_caja_cobro.png) | ![Reportes](docs/capturas-v2/18_admin_reportes_auditoria.png) |
 
 **Tecnología:** React 18, TypeScript, Vite, Java 17, Spring Boot 3.3.5, Spring Security, Spring Data JPA, Flyway, H2 / PostgreSQL, JUnit 5, Mockito, JaCoCo, Selenium, Apache JMeter, Subversion.
 

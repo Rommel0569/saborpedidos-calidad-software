@@ -41,11 +41,19 @@ class CapturasPantallasIT extends NavegadorBase {
         clic("btn-confirmar");
         foto("pedido_registrado");
         String msg = textoDe("msg-ok");
+        clic("btn-agregar-10");
+        escribir("cantidad-8", "1");
+        escribir("nota-8", "sin canela");
+        foto("agregar_a_la_cuenta");
+        clic("btn-cancelar");
         long id = Long.parseLong(msg.replaceAll(".*#(\\d+).*", "$1"));
         logout();
 
         login("cocina1", "cocina123");
         foto("cocina_pendiente");
+        clic("btn-agotados");
+        foto("cocina_agotados");
+        clic("btn-agotados");
         clic("btn-iniciar-" + id);
         foto("cocina_en_preparacion");
         clic("btn-listo-" + id);
@@ -57,9 +65,13 @@ class CapturasPantallasIT extends NavegadorBase {
         logout();
 
         login("cajero1", "cajero123");
-        escribir("recibido-" + id, "100");
+        escribir("recibido-10", "100");
         foto("caja_cobro");
-        clic("btn-cobrar-" + id);
+        clic("forma-yape-10");
+        foto("caja_yape");
+        clic("forma-efectivo-10");
+        escribir("recibido-10", "100");
+        clic("btn-cobrar-10");
         foto("caja_cobrado");
         logout();
 

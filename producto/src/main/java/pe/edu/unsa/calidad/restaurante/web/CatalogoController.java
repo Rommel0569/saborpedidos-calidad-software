@@ -21,11 +21,14 @@ public class CatalogoController {
 
     public record CategoriaRequest(String nombre) { }
 
+    public record AgotadoRequest(@NotNull Boolean agotado) { }
+
     public record MesaRequest(@NotNull Integer numero) { }
 
-    public record ProductoDto(Long id, String nombre, BigDecimal precio, String categoria, boolean activo) {
+    public record ProductoDto(Long id, String nombre, BigDecimal precio, String categoria, boolean activo,
+                              boolean agotado) {
         static ProductoDto de(Producto p) {
-            return new ProductoDto(p.getId(), p.getNombre(), p.getPrecio(), p.getCategoria(), p.isActivo());
+            return new ProductoDto(p.getId(), p.getNombre(), p.getPrecio(), p.getCategoria(), p.isActivo(), p.isAgotado());
         }
     }
 
@@ -59,6 +62,11 @@ public class CatalogoController {
     @PatchMapping("/productos/{id}/activo")
     public ProductoDto activar(@PathVariable Long id, @Valid @RequestBody ActivoRequest r, Principal p) {
         return ProductoDto.de(catalogo.cambiarActivo(id, r.activo(), p.getName()));
+    }
+
+    @PatchMapping("/productos/{id}/agotado")
+    public ProductoDto agotado(@PathVariable Long id, @Valid @RequestBody AgotadoRequest r, Principal p) {
+        return ProductoDto.de(catalogo.cambiarAgotado(id, r.agotado(), p.getName()));
     }
 
     @GetMapping("/categorias")

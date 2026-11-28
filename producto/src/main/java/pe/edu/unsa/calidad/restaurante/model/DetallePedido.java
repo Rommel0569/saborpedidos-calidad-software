@@ -18,10 +18,19 @@ public class DetallePedido {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal precioUnitario;
 
+    /** Indicación del cliente para cocina, por ejemplo "sin ají". */
+    @Column(length = 120)
+    private String nota;
+
     protected DetallePedido() { }
 
     public DetallePedido(Producto producto, int cantidad, BigDecimal precioUnitario) {
         this.producto = producto; this.cantidad = cantidad; this.precioUnitario = precioUnitario;
+    }
+
+    public DetallePedido(Producto producto, int cantidad, BigDecimal precioUnitario, String nota) {
+        this(producto, cantidad, precioUnitario);
+        this.nota = nota;
     }
 
     void setPedido(Pedido pedido) { this.pedido = pedido; }
@@ -30,5 +39,6 @@ public class DetallePedido {
     public Producto getProducto() { return producto; }
     public int getCantidad() { return cantidad; }
     public BigDecimal getPrecioUnitario() { return precioUnitario; }
+    public String getNota() { return nota; }
     public BigDecimal getSubtotal() { return precioUnitario.multiply(BigDecimal.valueOf(cantidad)); }
 }

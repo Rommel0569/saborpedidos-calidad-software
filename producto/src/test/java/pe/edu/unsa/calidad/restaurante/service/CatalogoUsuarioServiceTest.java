@@ -231,4 +231,15 @@ class CatalogoUsuarioServiceTest {
         when(usuarios.countByRolAndActivoTrue(Rol.ADMIN)).thenReturn(2L);
         assertFalse(usuarioService.cambiarActivo(1L, false, "otro").isActivo());
     }
+
+    @Test
+    @DisplayName("PU-86 [RF-04] cocina marca un plato como agotado y lo vuelve a ofrecer")
+    void platoAgotado() {
+        Producto p = new Producto("Rocoto", BigDecimal.TEN, "Fondos");
+        when(productos.findById(5L)).thenReturn(Optional.of(p));
+        assertTrue(catalogo.cambiarAgotado(5L, true, "cocina1").isAgotado());
+        assertFalse(catalogo.cambiarAgotado(5L, false, "cocina1").isAgotado());
+        assertEquals(404, assertThrows(ReglaNegocioException.class,
+                () -> catalogo.cambiarAgotado(99L, true, "cocina1")).getEstadoHttp());
+    }
 }

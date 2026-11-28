@@ -120,14 +120,14 @@ class AceptacionWebIT extends NavegadorBase {
         meseroEntrega(id);
 
         login("cajero1", "cajero123");
-        assertEquals("57.80", textoDe("total-" + id));
-        escribir("recibido-" + id, "10");
-        clic("btn-cobrar-" + id);
+        assertEquals("57.80", textoDe("total-6"));
+        escribir("recibido-6", "10");
+        clic("btn-cobrar-6");
         assertTrue(textoDe("msg-error").contains("Monto insuficiente"));
 
-        escribir("recibido-" + id, "60");
-        clic("btn-cobrar-" + id);
-        assertTrue(textoDe("msg-ok").contains("cobrado y cerrado"));
+        escribir("recibido-6", "60");
+        clic("btn-cobrar-6");
+        assertTrue(textoDe("msg-ok").contains("cobrada y liberada"));
         assertTrue(textoDe("msg-cambio").contains("2.20"));
         logout();
 
@@ -152,8 +152,8 @@ class AceptacionWebIT extends NavegadorBase {
         cocinaPrepara(id);
         meseroEntrega(id);
         login("cajero1", "cajero123");
-        escribir("recibido-" + id, "30");
-        clic("btn-cobrar-" + id);
+        escribir("recibido-7", "30");
+        clic("btn-cobrar-7");
         porId("msg-ok");
         logout();
 
@@ -279,5 +279,92 @@ class AceptacionWebIT extends NavegadorBase {
         String historial = textoDe("tabla-historial");
         assertTrue(historial.contains("Registrado como Pendiente"), historial);
         assertTrue(historial.contains("cocina1"), historial);
+    }
+
+    @Test
+    @DisplayName("SE-17 [RF-08/16/17] se agrega un postre a una mesa ocupada y caja cobra la cuenta completa")
+    void agregarALaCuenta() {
+        long primero = crearPedidoLomo(14, 1);
+        login("mesero1", "mesero123");
+        clic("btn-agregar-14");
+        escribir("cantidad-8", "1");               // Suspiro limeno 11.50
+        escribir("nota-8", "sin canela");
+        clic("btn-confirmar");
+        long segundo = idDelMensaje();
+        assertEquals("S/ 40.40", textoDe("cuenta-mesa-14"));
+        logout();
+
+        cocinaPrepara(primero);
+        meseroEntrega(primero);
+        login("cajero1", "cajero123");
+        assertTrue(textoDe("espera-14").contains("Falta entregar 1 pedido"));
+        assertEquals(0, driver.findElements(By.id("btn-cobrar-14")).size(), "No se cobra con platos pendientes");
+        logout();
+
+        login("cocina1", "cocina123");
+        assertTrue(textoDe("pedido-" + segundo).contains("sin canela"), "Cocina ve la indicacion");
+        logout();
+        cocinaPrepara(segundo);
+        meseroEntrega(segundo);
+
+        login("cajero1", "cajero123");
+        assertEquals("40.40", textoDe("total-14"));
+        escribir("recibido-14", "50");
+        clic("btn-cobrar-14");
+        assertTrue(textoDe("msg-cambio").contains("9.60"));
+        logout();
+
+        login("mesero1", "mesero123");
+        assertEquals("Libre", textoDe("estado-mesa-14"));
+    }
+
+    @Test
+    @DisplayName("SE-18 [RF-16/18] cobro con Yape: exige el numero de operacion y aparece en el reporte")
+    void cobroConYape() {
+        long id = crearPedidoLomo(15, 1);
+        cocinaPrepara(id);
+        meseroEntrega(id);
+        login("cajero1", "cajero123");
+        clic("forma-yape-15");
+        escribir("operacion-15", "12");
+        clic("btn-cobrar-15");
+        assertTrue(textoDe("msg-error").contains("número de operación"));
+        escribir("operacion-15", "87654321");
+        clic("btn-cobrar-15");
+        assertTrue(textoDe("msg-ok").contains("cobrada y liberada"));
+        logout();
+
+        login("admin", "admin123");
+        ir("/admin/reportes");
+        assertTrue(textoDe("tabla-formas").contains("Yape"));
+        assertTrue(textoDe("tabla-ventas").contains("87654321"));
+        assertTrue(textoDe("tabla-platos").contains("Lomo saltado"));
+    }
+
+    @Test
+    @DisplayName("SE-19 [RF-04] cocina marca un plato como agotado y el mesero ya no puede pedirlo")
+    void platoAgotado() {
+        login("cocina1", "cocina123");
+        clic("btn-agotados");
+        clic("btn-agotado-5");                     // Rocoto relleno
+        assertTrue(textoDe("msg-ok").contains("agotado"));
+        logout();
+
+        login("mesero1", "mesero123");
+        clic("btn-nuevo-16");
+        assertEquals("Agotado", textoDe("agotado-5"));
+        assertEquals(0, driver.findElements(By.id("cantidad-5")).size());
+        logout();
+
+        login("cocina1", "cocina123");
+        clic("btn-agotados");
+        clic("btn-agotado-5");
+        assertTrue(textoDe("msg-ok").contains("disponible"));
+    }
+
+    private long idDelMensaje() {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("#(\\d+)").matcher(textoDe("msg-ok"));
+        assertTrue(m.find());
+        return Long.parseLong(m.group(1));
     }
 }

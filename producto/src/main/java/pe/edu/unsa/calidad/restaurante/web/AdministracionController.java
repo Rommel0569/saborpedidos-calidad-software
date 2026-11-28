@@ -32,10 +32,14 @@ public class AdministracionController {
         }
     }
 
-    public record PagoDto(Long id, Long pedidoId, LocalDateTime fecha, BigDecimal total, String cajero) { }
+    public record PagoDto(Long id, Long pedidoId, LocalDateTime fecha, BigDecimal total, String cajero, String forma,
+                          String referencia) { }
 
     public record VentasDto(LocalDate desde, LocalDate hasta, int cantidadPedidos, BigDecimal totalVentas,
-                            List<PagoDto> pagos) { }
+                            List<PagoDto> pagos, List<FormaDto> porForma,
+                            List<ReporteService.PlatoVendido> masVendidos) { }
+
+    public record FormaDto(String forma, int cobros, BigDecimal total) { }
 
     public record EventoDto(Long id, LocalDateTime fecha, String usuario, String accion, String entidad,
                             Long entidadId, String resultado) { }
@@ -75,9 +79,11 @@ public class AdministracionController {
         ReporteService.ReporteVentas r = reportes.ventas(desde, hasta);
         List<PagoDto> pagos = r.pagos().stream()
                 .map(g -> new PagoDto(g.getId(), g.getPedido().getId(), g.getFecha(), g.getTotal(),
-                        g.getCajero().getUsername()))
+                        g.getCajero().getUsername(), g.getFormaPago().getEtiqueta(), g.getReferencia()))
                 .toList();
-        return new VentasDto(r.desde(), r.hasta(), r.cantidadPedidos(), r.totalVentas(), pagos);
+        return new VentasDto(r.desde(), r.hasta(), r.cantidadPedidos(), r.totalVentas(), pagos,
+                r.porForma().stream().map(f -> new FormaDto(f.forma().getEtiqueta(), f.cobros(), f.total())).toList(),
+                r.masVendidos());
     }
 
     /** RF-22: exportación CSV del mismo filtro consultado. */
@@ -85,12 +91,13 @@ public class AdministracionController {
     @Transactional(readOnly = true)
     public ResponseEntity<byte[]> csv(@RequestParam LocalDate desde, @RequestParam LocalDate hasta) {
         VentasDto r = ventas(desde, hasta);
-        StringBuilder sb = new StringBuilder("pago_id,pedido_id,fecha,total,cajero\n");
+        StringBuilder sb = new StringBuilder("pago_id,pedido_id,fecha,total,cajero,forma_pago,operacion\n");
         for (PagoDto g : r.pagos()) {
             sb.append(g.id()).append(',').append(g.pedidoId()).append(',').append(g.fecha()).append(',')
-              .append(g.total()).append(',').append(celda(g.cajero())).append('\n');
+              .append(g.total()).append(',').append(celda(g.cajero())).append(',').append(g.forma()).append(',')
+              .append(g.referencia() == null ? "" : g.referencia()).append('\n');
         }
-        sb.append("TOTAL,").append(r.cantidadPedidos()).append(",,").append(r.totalVentas()).append(",\n");
+        sb.append("TOTAL,").append(r.cantidadPedidos()).append(",,").append(r.totalVentas()).append(",,,\n");
         return ResponseEntity.ok()
                 .contentType(new MediaType("text", "csv", StandardCharsets.UTF_8))
                 .header(HttpHeaders.CONTENT_DISPOSITION,

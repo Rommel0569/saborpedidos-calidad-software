@@ -7,6 +7,10 @@ public enum EstadoPedido {
     /** CC-01 (RF-25): pedido anulado por el mesero antes de que cocina lo inicie. */
     ANULADO("Anulado");
 
+    /** Pedidos que mantienen ocupada su mesa: todavía no se cobraron ni se anularon. */
+    public static final java.util.List<EstadoPedido> ABIERTOS =
+            java.util.List.of(PENDIENTE, EN_PREPARACION, LISTO, ENTREGADO);
+
     private final String etiqueta;
 
     EstadoPedido(String etiqueta) { this.etiqueta = etiqueta; }

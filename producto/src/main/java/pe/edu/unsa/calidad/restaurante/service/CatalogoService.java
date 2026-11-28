@@ -76,6 +76,15 @@ public class CatalogoService {
         return productos.save(p);
     }
 
+    /** Cocina avisa que un plato se acabó, o que vuelve a estar disponible. */
+    @Transactional
+    public Producto cambiarAgotado(Long id, boolean agotado, String actor) {
+        Producto p = producto(id);
+        p.setAgotado(agotado);
+        auditoria.registrar(actor, agotado ? "PRODUCTO_AGOTADO" : "PRODUCTO_DISPONIBLE", "Producto", id, "OK");
+        return productos.save(p);
+    }
+
     @Transactional(readOnly = true)
     public List<Producto> menuActivo() { return productos.menuDisponible(); }
 

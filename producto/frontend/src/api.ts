@@ -6,9 +6,11 @@ export type EstadoPedido = 'PENDIENTE' | 'EN_PREPARACION' | 'LISTO' | 'ENTREGADO
 export interface Usuario { username: string; nombre: string; rol: Rol }
 export interface Cuenta { id: number; username: string; nombre: string; rol: Rol; activo: boolean }
 export interface Mesa { id: number; numero: number; estado: 'LIBRE' | 'OCUPADA' }
-export interface Producto { id: number; nombre: string; precio: number; categoria: string; activo: boolean }
+export interface Producto { id: number; nombre: string; precio: number; categoria: string; activo: boolean; agotado: boolean }
 export interface Categoria { id: number; nombre: string; activa: boolean; productos: number }
-export interface Linea { productoId: number; producto: string; cantidad: number; precioUnitario: number; subtotal: number }
+export interface Linea {
+  productoId: number; producto: string; cantidad: number; precioUnitario: number; subtotal: number; nota: string | null;
+}
 export interface Pedido {
   id: number; mesaId: number; mesaNumero: number; estado: EstadoPedido; estadoEtiqueta: string;
   total: number; mesero: string; fechaCreacion: string; minutos: number; items: Linea[];
@@ -16,7 +18,9 @@ export interface Pedido {
 export interface Cambio { desde: string | null; hasta: string; usuario: string; fecha: string }
 export interface Ventas {
   cantidadPedidos: number; totalVentas: number;
-  pagos: { id: number; pedidoId: number; fecha: string; total: number; cajero: string }[];
+  pagos: { id: number; pedidoId: number; fecha: string; total: number; cajero: string; forma: string; referencia: string | null }[];
+  porForma: { forma: string; cobros: number; total: number }[];
+  masVendidos: { nombre: string; cantidad: number; importe: number }[];
 }
 export interface Evento {
   id: number; fecha: string; usuario: string; accion: string; entidad: string | null; entidadId: number | null; resultado: string;

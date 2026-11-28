@@ -1,8 +1,10 @@
 package pe.edu.unsa.calidad.restaurante.repository;
 
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import pe.edu.unsa.calidad.restaurante.model.Producto;
 
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
@@ -12,6 +14,10 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     List<Producto> menuDisponible();
 
     List<Producto> findAllByOrderByCategoriaAscNombreAsc();
+
+    /** Vacío si la categoría no está registrada. */
+    @Query("select c.activa from Categoria c where c.nombre = :nombre")
+    Optional<Boolean> categoriaActiva(@Param("nombre") String nombre);
 
     boolean existsByNombreIgnoreCase(String nombre);
 

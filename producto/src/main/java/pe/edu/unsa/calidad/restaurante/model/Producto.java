@@ -17,6 +17,10 @@ public class Producto {
     @Column(nullable = false)
     private boolean activo = true;
 
+    /** Se acabó por hoy: se muestra en la carta pero no se puede pedir. Lo marca cocina. */
+    @Column(nullable = false)
+    private boolean agotado;
+
     protected Producto() { }
 
     public Producto(String nombre, BigDecimal precio, String categoria) {
@@ -30,6 +34,8 @@ public class Producto {
     public void setPrecio(BigDecimal precio) { this.precio = precio; }
     public String getCategoria() { return categoria; }
     public void setCategoria(String categoria) { this.categoria = categoria; }
+    public boolean isAgotado() { return agotado; }
+    public void setAgotado(boolean agotado) { this.agotado = agotado; }
     public boolean isActivo() { return activo; }
     public void setActivo(boolean activo) { this.activo = activo; }
 }

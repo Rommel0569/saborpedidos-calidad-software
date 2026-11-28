@@ -175,4 +175,70 @@ class PedidoServiceTest {
         assertTrue(servicio.porEstados(List.of(EstadoPedido.PENDIENTE)).isEmpty());
         assertTrue(servicio.historial(1L).isEmpty());
     }
+
+    @Test
+    @DisplayName("PU-74 [RF-08] se agrega otro pedido a la cuenta de una mesa ocupada")
+    void pedidoAdicional() {
+        mesa.setEstado(EstadoMesa.OCUPADA);
+        Pedido p = servicio.crear(1L, List.of(new ItemSolicitud(10L, 1)), null, mesero, true);
+        assertEquals(EstadoPedido.PENDIENTE, p.getEstado());
+        assertEquals(EstadoMesa.OCUPADA, mesa.getEstado());
+    }
+
+    @Test
+    @DisplayName("PU-75 [RF-08/RNF-10] no hay adicional en mesa libre, ni pedido nuevo en mesa ocupada")
+    void adicionalSoloEnMesaOcupada() {
+        assertEquals(409, assertThrows(pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException.class,
+                () -> servicio.crear(1L, List.of(new ItemSolicitud(10L, 1)), null, mesero, true)).getEstadoHttp());
+        mesa.setEstado(EstadoMesa.OCUPADA);
+        assertThrows(pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException.class,
+                () -> servicio.crear(1L, List.of(new ItemSolicitud(10L, 1)), null, mesero));
+        verify(pedidos, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("PU-76 [RF-08] cada indicacion distinta es una linea; las iguales se juntan")
+    void indicacionesPorPlato() {
+        Pedido p = servicio.crear(1L, List.of(new ItemSolicitud(10L, 1, "  sin   cebolla "),
+                new ItemSolicitud(10L, 2, "sin cebolla"), new ItemSolicitud(10L, 1, " ")), null, mesero);
+        assertEquals(2, p.getDetalles().size());
+        assertEquals("sin cebolla", p.getDetalles().get(0).getNota());
+        assertEquals(3, p.getDetalles().get(0).getCantidad());
+        assertNull(p.getDetalles().get(1).getNota());
+    }
+
+    @Test
+    @DisplayName("PU-77 [RF-09] indicacion demasiado larga o mas de 50 unidades repartidas se rechazan")
+    void limitesDeIndicacionYCantidad() {
+        assertThrows(pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException.class,
+                () -> servicio.crear(1L, List.of(new ItemSolicitud(10L, 1, "x".repeat(121))), null, mesero));
+        assertThrows(pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException.class, () -> servicio.crear(1L,
+                List.of(new ItemSolicitud(10L, 30, "a"), new ItemSolicitud(10L, 30, "b")), null, mesero));
+        verify(pedidos, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("PU-78 [RF-09/23] un plato agotado o de categoria inactiva no se puede pedir")
+    void agotadoOCategoriaInactiva() {
+        lomo.setAgotado(true);
+        assertTrue(assertThrows(pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException.class,
+                () -> servicio.crear(1L, List.of(new ItemSolicitud(10L, 1)), null, mesero)).getMessage().contains("agotado"));
+        lomo.setAgotado(false);
+        when(productos.categoriaActiva(lomo.getCategoria())).thenReturn(Optional.of(false));
+        assertThrows(pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException.class,
+                () -> servicio.crear(1L, List.of(new ItemSolicitud(10L, 1)), null, mesero));
+        verify(pedidos, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("PU-79 [RF-25] anular un pedido no libera la mesa si le queda otro abierto")
+    void anularConOtroPedidoAbierto() {
+        mesa.setEstado(EstadoMesa.OCUPADA);
+        Pedido p = new Pedido(mesa, mesero, null);
+        when(pedidos.findById(8L)).thenReturn(Optional.of(p));
+        when(pedidos.existsByMesaIdAndEstadoInAndIdNot(any(), any(), any())).thenReturn(true);
+        servicio.cambiarEstado(8L, EstadoPedido.ANULADO, mesero);
+        assertEquals(EstadoPedido.ANULADO, p.getEstado());
+        assertEquals(EstadoMesa.OCUPADA, mesa.getEstado());
+    }
 }
