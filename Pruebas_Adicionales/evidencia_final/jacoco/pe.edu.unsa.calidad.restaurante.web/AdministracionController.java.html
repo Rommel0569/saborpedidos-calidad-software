@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AdministracionController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.web</a> &gt; <span class="el_source">AdministracionController.java</span></div><h1>AdministracionController.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.web;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.security.Principal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
+import pe.edu.unsa.calidad.restaurante.model.*;
+import pe.edu.unsa.calidad.restaurante.service.*;
+
+/** Usuarios, reportes y auditoría. Solo el administrador (RF-03, RF-18, RF-22, RF-24). */
+@RestController
+@RequestMapping(&quot;/api&quot;)
+public class AdministracionController {
+
+<span class="nc" id="L25">    public record UsuarioRequest(String username, String password, String nombre, Rol rol) { }</span>
+
+<span class="nc" id="L27">    public record RolRequest(@NotNull Rol rol) { }</span>
+
+<span class="nc" id="L29">    public record UsuarioDto(Long id, String username, String nombre, Rol rol, boolean activo) {</span>
+        static UsuarioDto de(Usuario u) {
+<span class="nc" id="L31">            return new UsuarioDto(u.getId(), u.getUsername(), u.getNombre(), u.getRol(), u.isActivo());</span>
+        }
+    }
+
+<span class="nc" id="L35">    public record PagoDto(Long id, Long pedidoId, LocalDateTime fecha, BigDecimal total, String cajero, String forma,</span>
+                          String referencia) { }
+
+<span class="nc" id="L38">    public record VentasDto(LocalDate desde, LocalDate hasta, int cantidadPedidos, BigDecimal totalVentas,</span>
+                            List&lt;PagoDto&gt; pagos, List&lt;FormaDto&gt; porForma,
+                            List&lt;ReporteService.PlatoVendido&gt; masVendidos) { }
+
+<span class="nc" id="L42">    public record FormaDto(String forma, int cobros, BigDecimal total) { }</span>
+
+<span class="nc" id="L44">    public record EventoDto(Long id, LocalDateTime fecha, String usuario, String accion, String entidad,</span>
+                            Long entidadId, String resultado) { }
+
+    private final UsuarioService usuarios;
+    private final ReporteService reportes;
+    private final AuditoriaService auditoria;
+
+<span class="nc" id="L51">    public AdministracionController(UsuarioService usuarios, ReporteService reportes, AuditoriaService auditoria) {</span>
+<span class="nc" id="L52">        this.usuarios = usuarios;</span>
+<span class="nc" id="L53">        this.reportes = reportes;</span>
+<span class="nc" id="L54">        this.auditoria = auditoria;</span>
+<span class="nc" id="L55">    }</span>
+
+    @GetMapping(&quot;/usuarios&quot;)
+<span class="nc" id="L58">    public List&lt;UsuarioDto&gt; listar() { return usuarios.listar().stream().map(UsuarioDto::de).toList(); }</span>
+
+    @PostMapping(&quot;/usuarios&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    public UsuarioDto crear(@RequestBody UsuarioRequest r, Principal p) {
+<span class="nc" id="L63">        return UsuarioDto.de(usuarios.crear(r.username(), r.password(), r.nombre(), r.rol(), p.getName()));</span>
+    }
+
+    @PatchMapping(&quot;/usuarios/{id}/rol&quot;)
+    public UsuarioDto cambiarRol(@PathVariable Long id, @Valid @RequestBody RolRequest r, Principal p) {
+<span class="nc" id="L68">        return UsuarioDto.de(usuarios.cambiarRol(id, r.rol(), p.getName()));</span>
+    }
+
+    @PatchMapping(&quot;/usuarios/{id}/activo&quot;)
+    public UsuarioDto activar(@PathVariable Long id, @Valid @RequestBody CatalogoController.ActivoRequest r, Principal p) {
+<span class="nc" id="L73">        return UsuarioDto.de(usuarios.cambiarActivo(id, r.activo(), p.getName()));</span>
+    }
+
+    @GetMapping(&quot;/reportes/ventas&quot;)
+    @Transactional(readOnly = true)
+    public VentasDto ventas(@RequestParam LocalDate desde, @RequestParam LocalDate hasta) {
+<span class="nc" id="L79">        ReporteService.ReporteVentas r = reportes.ventas(desde, hasta);</span>
+<span class="nc" id="L80">        List&lt;PagoDto&gt; pagos = r.pagos().stream()</span>
+<span class="nc" id="L81">                .map(g -&gt; new PagoDto(g.getId(), g.getPedido().getId(), g.getFecha(), g.getTotal(),</span>
+<span class="nc" id="L82">                        g.getCajero().getUsername(), g.getFormaPago().getEtiqueta(), g.getReferencia()))</span>
+<span class="nc" id="L83">                .toList();</span>
+<span class="nc" id="L84">        return new VentasDto(r.desde(), r.hasta(), r.cantidadPedidos(), r.totalVentas(), pagos,</span>
+<span class="nc" id="L85">                r.porForma().stream().map(f -&gt; new FormaDto(f.forma().getEtiqueta(), f.cobros(), f.total())).toList(),</span>
+<span class="nc" id="L86">                r.masVendidos());</span>
+    }
+
+    /** RF-22: exportación CSV del mismo filtro consultado. */
+    @GetMapping(&quot;/reportes/ventas/csv&quot;)
+    @Transactional(readOnly = true)
+    public ResponseEntity&lt;byte[]&gt; csv(@RequestParam LocalDate desde, @RequestParam LocalDate hasta) {
+<span class="nc" id="L93">        VentasDto r = ventas(desde, hasta);</span>
+<span class="nc" id="L94">        StringBuilder sb = new StringBuilder(&quot;pago_id,pedido_id,fecha,total,cajero,forma_pago,operacion\n&quot;);</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">        for (PagoDto g : r.pagos()) {</span>
+<span class="nc" id="L96">            sb.append(g.id()).append(',').append(g.pedidoId()).append(',').append(g.fecha()).append(',')</span>
+<span class="nc" id="L97">              .append(g.total()).append(',').append(celda(g.cajero())).append(',').append(g.forma()).append(',')</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">              .append(g.referencia() == null ? &quot;&quot; : g.referencia()).append('\n');</span>
+<span class="nc" id="L99">        }</span>
+<span class="nc" id="L100">        sb.append(&quot;TOTAL,&quot;).append(r.cantidadPedidos()).append(&quot;,,&quot;).append(r.totalVentas()).append(&quot;,,,\n&quot;);</span>
+<span class="nc" id="L101">        return ResponseEntity.ok()</span>
+<span class="nc" id="L102">                .contentType(new MediaType(&quot;text&quot;, &quot;csv&quot;, StandardCharsets.UTF_8))</span>
+<span class="nc" id="L103">                .header(HttpHeaders.CONTENT_DISPOSITION,</span>
+                        &quot;attachment; filename=ventas_&quot; + desde + &quot;_&quot; + hasta + &quot;.csv&quot;)
+<span class="nc" id="L105">                .body(sb.toString().getBytes(StandardCharsets.UTF_8));</span>
+    }
+
+    @GetMapping(&quot;/auditoria&quot;)
+    public List&lt;EventoDto&gt; auditoria() {
+<span class="nc" id="L110">        return auditoria.ultimos().stream()</span>
+<span class="nc" id="L111">                .map(e -&gt; new EventoDto(e.getId(), e.getFecha(), e.getUsuario(), e.getAccion(), e.getEntidad(),</span>
+<span class="nc" id="L112">                        e.getEntidadId(), e.getResultado()))</span>
+<span class="nc" id="L113">                .toList();</span>
+    }
+
+    /** Evita que un texto con comas o que empiece como fórmula altere la hoja de cálculo. */
+    static String celda(String valor) {
+<span class="nc bnc" id="L118" title="All 2 branches missed.">        String v = valor.matches(&quot;^[=+\\-@].*&quot;) ? &quot;'&quot; + valor : valor;</span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">        return v.matches(&quot;(?s).*[,\&quot;\\n].*&quot;) ? &quot;\&quot;&quot; + v.replace(&quot;\&quot;&quot;, &quot;\&quot;\&quot;&quot;) + &quot;\&quot;&quot; : v;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

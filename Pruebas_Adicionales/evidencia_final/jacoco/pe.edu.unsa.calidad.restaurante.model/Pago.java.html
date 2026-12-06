@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Pago.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.model</a> &gt; <span class="el_source">Pago.java</span></div><h1>Pago.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.model;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = &quot;pagos&quot;)
+public class Pago {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    /** Unico: un solo pago por pedido (regla 9, RF-16). */
+    @OneToOne(optional = false) @JoinColumn(unique = true)
+    private Pedido pedido;
+    @ManyToOne(optional = false)
+    private Usuario cajero;
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal montoRecibido;
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal total;
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal cambio;
+<span class="pc" id="L23">    @Column(nullable = false)</span>
+<span class="pc" id="L24">    private LocalDateTime fecha = LocalDateTime.now();</span>
+
+<span class="pc" id="L26">    @Enumerated(EnumType.STRING)</span>
+    @Column(nullable = false, length = 10)
+    private FormaPago formaPago = FormaPago.EFECTIVO;
+    /** Número de operación de Yape. */
+    @Column(length = 20)
+    private String referencia;
+
+<span class="nc" id="L33">    protected Pago() { }</span>
+
+<span class="fc" id="L35">    public Pago(Pedido pedido, Usuario cajero, BigDecimal montoRecibido, BigDecimal total, BigDecimal cambio) {</span>
+<span class="fc" id="L36">        this.pedido = pedido; this.cajero = cajero; this.montoRecibido = montoRecibido;</span>
+<span class="fc" id="L37">        this.total = total; this.cambio = cambio;</span>
+<span class="fc" id="L38">    }</span>
+
+    public Pago(Pedido pedido, Usuario cajero, BigDecimal montoRecibido, BigDecimal total, BigDecimal cambio,
+                FormaPago formaPago, String referencia) {
+<span class="fc" id="L42">        this(pedido, cajero, montoRecibido, total, cambio);</span>
+<span class="fc" id="L43">        this.formaPago = formaPago;</span>
+<span class="fc" id="L44">        this.referencia = referencia;</span>
+<span class="fc" id="L45">    }</span>
+
+<span class="fc" id="L47">    public FormaPago getFormaPago() { return formaPago; }</span>
+<span class="fc" id="L48">    public String getReferencia() { return referencia; }</span>
+<span class="nc" id="L49">    public Long getId() { return id; }</span>
+<span class="fc" id="L50">    public Pedido getPedido() { return pedido; }</span>
+<span class="nc" id="L51">    public Usuario getCajero() { return cajero; }</span>
+<span class="fc" id="L52">    public BigDecimal getMontoRecibido() { return montoRecibido; }</span>
+<span class="fc" id="L53">    public BigDecimal getTotal() { return total; }</span>
+<span class="fc" id="L54">    public BigDecimal getCambio() { return cambio; }</span>
+<span class="nc" id="L55">    public LocalDateTime getFecha() { return fecha; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

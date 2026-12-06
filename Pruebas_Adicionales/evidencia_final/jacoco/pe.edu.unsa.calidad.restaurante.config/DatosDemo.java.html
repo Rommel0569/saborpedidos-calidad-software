@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DatosDemo.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.config</a> &gt; <span class="el_source">DatosDemo.java</span></div><h1>DatosDemo.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.config;
+
+import java.math.BigDecimal;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import pe.edu.unsa.calidad.restaurante.model.*;
+import pe.edu.unsa.calidad.restaurante.repository.*;
+
+/**
+ * Datos iniciales (solo si la base está vacía). En local usa claves de demostración documentadas en el README;
+ * en el perfil &quot;nube&quot; las claves se leen del entorno y deben ser largas.
+ */
+@Configuration
+<span class="nc" id="L17">public class DatosDemo {</span>
+
+    @Bean
+    CommandLineRunner cargarDatos(UsuarioRepository usuarios, MesaRepository mesas, CategoriaRepository categorias,
+                                  ProductoRepository productos, PasswordEncoder encoder, Environment entorno) {
+<span class="nc" id="L22">        return args -&gt; {</span>
+<span class="nc bnc" id="L23" title="All 2 branches missed.">            if (usuarios.count() &gt; 0) {</span>
+<span class="nc" id="L24">                return;</span>
+            }
+<span class="nc" id="L26">            String admin = clave(entorno, &quot;admin&quot;);</span>
+<span class="nc" id="L27">            String mesero = clave(entorno, &quot;mesero&quot;);</span>
+<span class="nc" id="L28">            String cocina = clave(entorno, &quot;cocina&quot;);</span>
+<span class="nc" id="L29">            String cajero = clave(entorno, &quot;cajero&quot;);</span>
+<span class="nc" id="L30">            usuarios.save(new Usuario(&quot;admin&quot;, encoder.encode(admin), &quot;Administrador General&quot;, Rol.ADMIN));</span>
+<span class="nc" id="L31">            usuarios.save(new Usuario(&quot;mesero1&quot;, encoder.encode(mesero), &quot;Mesero Uno&quot;, Rol.MESERO));</span>
+<span class="nc" id="L32">            usuarios.save(new Usuario(&quot;cocina1&quot;, encoder.encode(cocina), &quot;Cocinero Uno&quot;, Rol.COCINA));</span>
+<span class="nc" id="L33">            usuarios.save(new Usuario(&quot;cajero1&quot;, encoder.encode(cajero), &quot;Cajero Uno&quot;, Rol.CAJERO));</span>
+
+<span class="nc" id="L35">            int cantidadMesas = entorno.getProperty(&quot;restaurante.mesas-demo&quot;, Integer.class, 8);</span>
+<span class="nc bnc" id="L36" title="All 2 branches missed.">            for (int i = 1; i &lt;= cantidadMesas; i++) {</span>
+<span class="nc" id="L37">                mesas.save(new Mesa(i));</span>
+            }
+<span class="nc bnc" id="L39" title="All 2 branches missed.">            for (String c : new String[] {&quot;Entradas&quot;, &quot;Fondos&quot;, &quot;Bebidas&quot;, &quot;Postres&quot;}) {</span>
+<span class="nc" id="L40">                categorias.save(new Categoria(c));</span>
+            }
+<span class="nc" id="L42">            productos.save(new Producto(&quot;Ceviche clásico&quot;, new BigDecimal(&quot;32.50&quot;), &quot;Entradas&quot;));</span>
+<span class="nc" id="L43">            productos.save(new Producto(&quot;Papa a la huancaína&quot;, new BigDecimal(&quot;14.00&quot;), &quot;Entradas&quot;));</span>
+<span class="nc" id="L44">            productos.save(new Producto(&quot;Lomo saltado&quot;, new BigDecimal(&quot;28.90&quot;), &quot;Fondos&quot;));</span>
+<span class="nc" id="L45">            productos.save(new Producto(&quot;Ají de gallina&quot;, new BigDecimal(&quot;24.00&quot;), &quot;Fondos&quot;));</span>
+<span class="nc" id="L46">            productos.save(new Producto(&quot;Rocoto relleno&quot;, new BigDecimal(&quot;22.50&quot;), &quot;Fondos&quot;));</span>
+<span class="nc" id="L47">            productos.save(new Producto(&quot;Chicha morada (jarra)&quot;, new BigDecimal(&quot;12.00&quot;), &quot;Bebidas&quot;));</span>
+<span class="nc" id="L48">            productos.save(new Producto(&quot;Gaseosa personal&quot;, new BigDecimal(&quot;5.00&quot;), &quot;Bebidas&quot;));</span>
+<span class="nc" id="L49">            productos.save(new Producto(&quot;Suspiro limeño&quot;, new BigDecimal(&quot;11.50&quot;), &quot;Postres&quot;));</span>
+<span class="nc" id="L50">            Producto agotado = new Producto(&quot;Cuy chactado&quot;, new BigDecimal(&quot;65.00&quot;), &quot;Fondos&quot;);</span>
+<span class="nc" id="L51">            agotado.setActivo(false);</span>
+<span class="nc" id="L52">            productos.save(agotado);</span>
+<span class="nc" id="L53">        };</span>
+    }
+
+    private static String clave(Environment entorno, String usuario) {
+<span class="nc" id="L57">        String valor = entorno.getRequiredProperty(&quot;restaurante.claves.&quot; + usuario);</span>
+<span class="nc" id="L58">        int minimo = entorno.getProperty(&quot;restaurante.claves.longitud-minima&quot;, Integer.class, 6);</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">        if (valor.length() &lt; minimo) {</span>
+<span class="nc" id="L60">            throw new IllegalStateException(</span>
+                    &quot;La clave inicial de '&quot; + usuario + &quot;' debe tener al menos &quot; + minimo + &quot; caracteres&quot;);
+        }
+<span class="nc" id="L63">        return valor;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

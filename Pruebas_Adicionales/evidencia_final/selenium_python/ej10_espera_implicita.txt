@@ -1,0 +1,4 @@
+﻿Tablero: Pedidos en curso
+Elemento inexistente: la espera implicita agoto 3.0 s antes de fallar
+EJ10 OK
+exit=0

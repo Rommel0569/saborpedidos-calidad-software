@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CatalogoController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.web</a> &gt; <span class="el_source">CatalogoController.java</span></div><h1>CatalogoController.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.web;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import java.math.BigDecimal;
+import java.security.Principal;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import pe.edu.unsa.calidad.restaurante.model.*;
+import pe.edu.unsa.calidad.restaurante.service.CatalogoService;
+
+/** Menú, categorías y mesas (RF-04 a RF-07 y RF-23). */
+@RestController
+@RequestMapping(&quot;/api&quot;)
+public class CatalogoController {
+
+<span class="nc" id="L18">    public record ProductoRequest(String nombre, BigDecimal precio, String categoria) { }</span>
+
+<span class="nc" id="L20">    public record ActivoRequest(@NotNull Boolean activo) { }</span>
+
+<span class="nc" id="L22">    public record CategoriaRequest(String nombre) { }</span>
+
+<span class="nc" id="L24">    public record AgotadoRequest(@NotNull Boolean agotado) { }</span>
+
+<span class="nc" id="L26">    public record MesaRequest(@NotNull Integer numero) { }</span>
+
+<span class="nc" id="L28">    public record ProductoDto(Long id, String nombre, BigDecimal precio, String categoria, boolean activo,</span>
+                              boolean agotado) {
+        static ProductoDto de(Producto p) {
+<span class="nc" id="L31">            return new ProductoDto(p.getId(), p.getNombre(), p.getPrecio(), p.getCategoria(), p.isActivo(), p.isAgotado());</span>
+        }
+    }
+
+<span class="nc" id="L35">    public record CategoriaDto(Long id, String nombre, boolean activa, long productos) { }</span>
+
+<span class="nc" id="L37">    public record MesaDto(Long id, int numero, EstadoMesa estado) {</span>
+<span class="nc" id="L38">        static MesaDto de(Mesa m) { return new MesaDto(m.getId(), m.getNumero(), m.getEstado()); }</span>
+    }
+
+    private final CatalogoService catalogo;
+
+<span class="nc" id="L43">    public CatalogoController(CatalogoService catalogo) { this.catalogo = catalogo; }</span>
+
+    @GetMapping(&quot;/productos&quot;)
+<span class="nc" id="L46">    public List&lt;ProductoDto&gt; menu() { return catalogo.menuActivo().stream().map(ProductoDto::de).toList(); }</span>
+
+    @GetMapping(&quot;/productos/todos&quot;)
+<span class="nc" id="L49">    public List&lt;ProductoDto&gt; todos() { return catalogo.menuCompleto().stream().map(ProductoDto::de).toList(); }</span>
+
+    @PostMapping(&quot;/productos&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProductoDto crear(@RequestBody ProductoRequest r, Principal p) {
+<span class="nc" id="L54">        return ProductoDto.de(catalogo.crearProducto(r.nombre(), r.precio(), r.categoria(), p.getName()));</span>
+    }
+
+    @PutMapping(&quot;/productos/{id}&quot;)
+    public ProductoDto modificar(@PathVariable Long id, @RequestBody ProductoRequest r, Principal p) {
+<span class="nc" id="L59">        return ProductoDto.de(catalogo.modificarProducto(id, r.nombre(), r.precio(), r.categoria(), p.getName()));</span>
+    }
+
+    @PatchMapping(&quot;/productos/{id}/activo&quot;)
+    public ProductoDto activar(@PathVariable Long id, @Valid @RequestBody ActivoRequest r, Principal p) {
+<span class="nc" id="L64">        return ProductoDto.de(catalogo.cambiarActivo(id, r.activo(), p.getName()));</span>
+    }
+
+    @PatchMapping(&quot;/productos/{id}/agotado&quot;)
+    public ProductoDto agotado(@PathVariable Long id, @Valid @RequestBody AgotadoRequest r, Principal p) {
+<span class="nc" id="L69">        return ProductoDto.de(catalogo.cambiarAgotado(id, r.agotado(), p.getName()));</span>
+    }
+
+    @GetMapping(&quot;/categorias&quot;)
+    public List&lt;CategoriaDto&gt; categorias() {
+<span class="nc" id="L74">        List&lt;Producto&gt; productos = catalogo.menuCompleto();</span>
+<span class="nc" id="L75">        return catalogo.categorias().stream()</span>
+<span class="nc" id="L76">                .map(c -&gt; new CategoriaDto(c.getId(), c.getNombre(), c.isActiva(),</span>
+<span class="nc" id="L77">                        productos.stream().filter(x -&gt; x.getCategoria().equals(c.getNombre())).count()))</span>
+<span class="nc" id="L78">                .toList();</span>
+    }
+
+    @PostMapping(&quot;/categorias&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    public CategoriaDto crearCategoria(@RequestBody CategoriaRequest r, Principal p) {
+<span class="nc" id="L84">        Categoria c = catalogo.crearCategoria(r.nombre(), p.getName());</span>
+<span class="nc" id="L85">        return new CategoriaDto(c.getId(), c.getNombre(), c.isActiva(), 0);</span>
+    }
+
+    @PutMapping(&quot;/categorias/{id}&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void renombrar(@PathVariable Long id, @RequestBody CategoriaRequest r, Principal p) {
+<span class="nc" id="L91">        catalogo.renombrarCategoria(id, r.nombre(), p.getName());</span>
+<span class="nc" id="L92">    }</span>
+
+    @PatchMapping(&quot;/categorias/{id}/activa&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void activarCategoria(@PathVariable Long id, @Valid @RequestBody ActivoRequest r, Principal p) {
+<span class="nc" id="L97">        catalogo.cambiarCategoriaActiva(id, r.activo(), p.getName());</span>
+<span class="nc" id="L98">    }</span>
+
+    @GetMapping(&quot;/mesas&quot;)
+<span class="nc" id="L101">    public List&lt;MesaDto&gt; mesas() { return catalogo.mesas().stream().map(MesaDto::de).toList(); }</span>
+
+    @PostMapping(&quot;/mesas&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    public MesaDto crearMesa(@Valid @RequestBody MesaRequest r, Principal p) {
+<span class="nc" id="L106">        return MesaDto.de(catalogo.crearMesa(r.numero(), p.getName()));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

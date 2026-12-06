@@ -1,0 +1,11 @@
+﻿python : C:\Users\WIN11PRO\AppData\Local\Programs\Python\Python311\python.exe: can't open file 
+'D:\\UNSA\\Semestre10\\Calidad de 
+Software\\lab\\saborpedidos\\Pruebas_Adicionales\\selenium_python\\ej05_toggle,ej27_edge.py': [Errno 2] No such file 
+or directory
+At D:\UNSA\Semestre10\Calidad de Software\lab\saborpedidos\Pruebas_Adicionales\fase2_selenium_junit.ps1:43 char:7
++       python "$e.py" 2>&1 | Out-File "evidencias\$e.txt" -Encoding ut ...
++       ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\WIN11P...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit=2

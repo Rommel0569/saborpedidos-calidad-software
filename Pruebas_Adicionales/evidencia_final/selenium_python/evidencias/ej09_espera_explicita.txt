@@ -1,0 +1,2 @@
+﻿EJ9 OK: la espera termina en cuanto el elemento aparece, con un maximo de 10 s
+exit=0

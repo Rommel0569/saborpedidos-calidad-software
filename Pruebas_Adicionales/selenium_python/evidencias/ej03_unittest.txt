@@ -1,0 +1,15 @@
+﻿python : test_credenciales_invalidas_no_abren_sesion 
+(__main__.IngresoTest.test_credenciales_invalidas_no_abren_sesion) ... ok
+At D:\UNSA\Semestre10\Calidad de Software\lab\saborpedidos\Pruebas_Adicionales\fase2_selenium_junit.ps1:39 char:7
++       python "$e.py" 2>&1 | Out-File "evidencias\$e.txt" -Encoding ut ...
++       ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_credencial..._sesion) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_ingreso_correcto_del_mesero (__main__.IngresoTest.test_ingreso_correcto_del_mesero) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 11.350s
+
+OK
+exit=0

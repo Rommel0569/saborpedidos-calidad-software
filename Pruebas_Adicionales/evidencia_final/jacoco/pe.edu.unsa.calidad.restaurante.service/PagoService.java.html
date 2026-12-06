@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PagoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.service</a> &gt; <span class="el_source">PagoService.java</span></div><h1>PagoService.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.service;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import pe.edu.unsa.calidad.restaurante.domain.CalculadoraImportes;
+import pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException;
+import pe.edu.unsa.calidad.restaurante.domain.ValidadorPago;
+import pe.edu.unsa.calidad.restaurante.model.*;
+import pe.edu.unsa.calidad.restaurante.repository.*;
+
+/** Proceso P03: cobro, cierre de pedidos y liberación de mesa en una única transacción (RF-16, RF-17). */
+@Service
+public class PagoService {
+
+    /** Resultado de cobrar toda la cuenta de una mesa. */
+<span class="fc" id="L19">    public record Cuenta(BigDecimal total, BigDecimal cambio, List&lt;Pago&gt; pagos) { }</span>
+
+    private final PedidoRepository pedidos;
+    private final PagoRepository pagos;
+    private final MesaRepository mesas;
+    private final HistorialEstadoRepository historial;
+    private final AuditoriaService auditoria;
+
+    public PagoService(PedidoRepository pedidos, PagoRepository pagos, MesaRepository mesas,
+<span class="fc" id="L28">                       HistorialEstadoRepository historial, AuditoriaService auditoria) {</span>
+<span class="fc" id="L29">        this.pedidos = pedidos;</span>
+<span class="fc" id="L30">        this.pagos = pagos;</span>
+<span class="fc" id="L31">        this.mesas = mesas;</span>
+<span class="fc" id="L32">        this.historial = historial;</span>
+<span class="fc" id="L33">        this.auditoria = auditoria;</span>
+<span class="fc" id="L34">    }</span>
+
+    @Transactional
+    public Pago cobrar(Long pedidoId, BigDecimal montoRecibido, Usuario cajero) {
+<span class="fc" id="L38">        return cobrar(pedidoId, montoRecibido, cajero, FormaPago.EFECTIVO, null);</span>
+    }
+
+    /** Cobra un solo pedido. La mesa se libera si no le queda otro abierto. */
+    @Transactional
+    public Pago cobrar(Long pedidoId, BigDecimal montoRecibido, Usuario cajero, FormaPago forma, String referencia) {
+<span class="fc" id="L44">        exigirCajero(cajero);</span>
+<span class="fc" id="L45">        Pedido pedido = pedidos.findById(pedidoId).orElse(null);</span>
+<span class="fc" id="L46">        ValidadorPago.validar(pedido, montoRecibido);</span>
+<span class="fc" id="L47">        String anotada = referenciaValida(forma, referencia, montoRecibido, pedido.getTotal());</span>
+<span class="fc" id="L48">        Mesa mesa = pedido.getMesa();</span>
+<span class="fc" id="L49">        mesas.buscarParaActualizar(mesa.getId());       // evita que se agregue un pedido mientras se libera</span>
+<span class="fc" id="L50">        BigDecimal cambio = CalculadoraImportes.cambio(montoRecibido, pedido.getTotal());</span>
+<span class="fc" id="L51">        Pago pago = registrar(pedido, pedidoId, cajero, montoRecibido, cambio, forma, anotada);</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (!pedidos.existsByMesaIdAndEstadoInAndIdNot(mesa.getId(), EstadoPedido.ABIERTOS, pedidoId)) {</span>
+<span class="fc" id="L53">            liberar(mesa);</span>
+        }
+<span class="fc" id="L55">        return pago;</span>
+    }
+
+    /** Cobra de una vez todos los pedidos de la mesa. Exige que ya estén todos entregados. */
+    @Transactional
+    public Cuenta cobrarMesa(Long mesaId, BigDecimal montoRecibido, Usuario cajero, FormaPago forma, String referencia) {
+<span class="fc" id="L61">        exigirCajero(cajero);</span>
+<span class="fc" id="L62">        Mesa mesa = mesas.buscarParaActualizar(mesaId)</span>
+<span class="fc" id="L63">                .orElseThrow(() -&gt; ReglaNegocioException.noEncontrada(&quot;La mesa no existe&quot;));</span>
+<span class="fc" id="L64">        List&lt;Pedido&gt; abiertos = pedidos.findByMesaIdAndEstadoInOrderByIdAsc(mesaId, EstadoPedido.ABIERTOS);</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        if (abiertos.isEmpty()) {</span>
+<span class="fc" id="L66">            throw ReglaNegocioException.conflicto(&quot;La mesa no tiene pedidos por cobrar&quot;);</span>
+        }
+<span class="fc bfc" id="L68" title="All 4 branches covered.">        if (abiertos.stream().anyMatch(p -&gt; p.getEstado() != EstadoPedido.ENTREGADO)) {</span>
+<span class="fc" id="L69">            throw ReglaNegocioException.conflicto(&quot;La mesa tiene pedidos sin entregar&quot;);</span>
+        }
+<span class="fc" id="L71">        BigDecimal total = abiertos.stream().map(Pedido::getTotal).reduce(BigDecimal.ZERO, BigDecimal::add);</span>
+<span class="fc" id="L72">        ValidadorPago.validarMonto(montoRecibido, total);</span>
+<span class="fc" id="L73">        String anotada = referenciaValida(forma, referencia, montoRecibido, total);</span>
+<span class="fc" id="L74">        BigDecimal cambio = CalculadoraImportes.cambio(montoRecibido, total);</span>
+
+        // un pago por pedido; lo que sobra del billete queda anotado en el último
+<span class="fc" id="L77">        List&lt;Pago&gt; registrados = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L78">        BigDecimal restante = montoRecibido;</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">        for (int i = 0; i &lt; abiertos.size(); i++) {</span>
+<span class="fc" id="L80">            Pedido p = abiertos.get(i);</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">            boolean ultimo = i == abiertos.size() - 1;</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">            BigDecimal recibido = ultimo ? restante : p.getTotal();</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">            registrados.add(registrar(p, p.getId(), cajero, recibido, ultimo ? cambio : BigDecimal.ZERO.setScale(2),</span>
+                    forma, anotada));
+<span class="fc" id="L85">            restante = restante.subtract(p.getTotal());</span>
+        }
+<span class="fc" id="L87">        liberar(mesa);</span>
+<span class="fc" id="L88">        return new Cuenta(total, cambio, registrados);</span>
+    }
+
+    private static void exigirCajero(Usuario cajero) {
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        if (cajero.getRol() != Rol.CAJERO) {</span>
+<span class="fc" id="L93">            throw ReglaNegocioException.prohibida(&quot;Solo caja puede registrar pagos&quot;);</span>
+        }
+<span class="fc" id="L95">    }</span>
+
+    private String referenciaValida(FormaPago forma, String referencia, BigDecimal monto, BigDecimal total) {
+<span class="fc" id="L98">        String limpia = ValidadorPago.validarForma(forma, referencia, monto, total);</span>
+<span class="fc bfc" id="L99" title="All 4 branches covered.">        if (limpia != null &amp;&amp; pagos.existsByReferencia(limpia)) {</span>
+<span class="fc" id="L100">            throw ReglaNegocioException.conflicto(&quot;Ese número de operación ya fue registrado&quot;);</span>
+        }
+<span class="fc" id="L102">        return limpia;</span>
+    }
+
+    private Pago registrar(Pedido pedido, Long pedidoId, Usuario cajero, BigDecimal recibido, BigDecimal cambio,
+                           FormaPago forma, String referencia) {
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">        FormaPago usada = forma == null ? FormaPago.EFECTIVO : forma;</span>
+<span class="fc" id="L108">        Pago pago = pagos.save(new Pago(pedido, cajero, recibido, pedido.getTotal(), cambio, usada, referencia));</span>
+<span class="fc" id="L109">        pedido.setEstado(EstadoPedido.CERRADO);</span>
+<span class="fc" id="L110">        pedidos.save(pedido);</span>
+<span class="fc" id="L111">        historial.save(new HistorialEstado(pedidoId, EstadoPedido.ENTREGADO, EstadoPedido.CERRADO, cajero.getUsername()));</span>
+<span class="fc" id="L112">        auditoria.registrar(cajero.getUsername(), &quot;PAGO_REGISTRADO&quot;, &quot;Pedido&quot;, pedidoId,</span>
+<span class="fc" id="L113">                &quot;OK &quot; + usada.getEtiqueta() + &quot; monto=&quot; + recibido);</span>
+<span class="fc" id="L114">        return pago;</span>
+    }
+
+    private void liberar(Mesa mesa) {
+<span class="fc" id="L118">        mesa.setEstado(EstadoMesa.LIBRE);</span>
+<span class="fc" id="L119">        mesas.save(mesa);</span>
+<span class="fc" id="L120">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

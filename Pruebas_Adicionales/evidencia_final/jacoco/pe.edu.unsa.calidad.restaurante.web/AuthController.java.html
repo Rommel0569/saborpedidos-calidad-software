@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.web</a> &gt; <span class="el_source">AuthController.java</span></div><h1>AuthController.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.web;
+
+import java.security.Principal;
+import java.util.Map;
+import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.web.bind.annotation.*;
+import pe.edu.unsa.calidad.restaurante.model.Usuario;
+import pe.edu.unsa.calidad.restaurante.service.UsuarioService;
+
+/** Datos de la sesión. El inicio y cierre de sesión (POST /api/auth/login y /logout) los atiende Spring Security. */
+@RestController
+@RequestMapping(&quot;/api/auth&quot;)
+public class AuthController {
+
+    private final UsuarioService usuarios;
+
+<span class="nc" id="L17">    public AuthController(UsuarioService usuarios) { this.usuarios = usuarios; }</span>
+
+    /** Entrega el token CSRF (y su cookie) que la interfaz debe devolver en cada operación de escritura. */
+    @GetMapping(&quot;/csrf&quot;)
+    public Map&lt;String, String&gt; csrf(CsrfToken token) {
+<span class="nc" id="L22">        return Map.of(&quot;cabecera&quot;, token.getHeaderName(), &quot;token&quot;, token.getToken());</span>
+    }
+
+    @GetMapping(&quot;/me&quot;)
+    public Map&lt;String, Object&gt; yo(Principal principal) {
+<span class="nc" id="L27">        Usuario u = usuarios.porUsername(principal.getName());</span>
+<span class="nc" id="L28">        return Map.of(&quot;username&quot;, u.getUsername(), &quot;nombre&quot;, u.getNombre(), &quot;rol&quot;, u.getRol().name());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -7,3 +7,8 @@ __pycache__/
 node_modules/
 .node/
 .env
+
+# Herramientas descargables de las pruebas adicionales (no se versionan)
+Pruebas_Adicionales/tools/
+Pruebas_Adicionales/junit_anexo1/out/
+Pruebas_Adicionales/junit_anexo1/*.jar
