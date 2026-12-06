@@ -1,0 +1,3 @@
+﻿Opciones: ['Administrador', 'Mesero', 'Cocina', 'Cajero']
+EJ6 OK
+exit=0

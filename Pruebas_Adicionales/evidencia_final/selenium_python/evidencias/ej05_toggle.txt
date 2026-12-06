@@ -1,0 +1,3 @@
+﻿Texto del boton antes: 'Desactivar'; despues de dos clics: 'Desactivar'
+EJ5 OK
+exit=0

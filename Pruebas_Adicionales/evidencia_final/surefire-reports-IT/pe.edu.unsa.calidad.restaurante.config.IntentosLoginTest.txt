@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: pe.edu.unsa.calidad.restaurante.config.IntentosLoginTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.266 s -- in pe.edu.unsa.calidad.restaurante.config.IntentosLoginTest

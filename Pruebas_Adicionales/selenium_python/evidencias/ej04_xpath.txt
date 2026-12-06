@@ -1,0 +1,3 @@
+﻿mesero1 -> rol: Mesero; estado: Activo
+EJ4 OK
+exit=0

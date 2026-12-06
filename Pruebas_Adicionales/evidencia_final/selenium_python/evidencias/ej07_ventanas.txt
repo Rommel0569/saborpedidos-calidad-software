@@ -1,0 +1,3 @@
+﻿Pestanas abiertas: 2
+EJ7 OK: de vuelta en la pestana principal, la sesion sigue abierta
+exit=0

@@ -1,0 +1,126 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< pe.edu.unsa.calidad:restaurante-pedidos >---------------
+[INFO] Building Sistema Web de Gestion de Pedidos para Restaurantes 2.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ restaurante-pedidos ---
+[INFO] argLine set to "-javaagent:C:\\Users\\WIN11PRO\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\UNSA\\Semestre10\\Calidad de Software\\lab\\saborpedidos\\producto\\target\\jacoco.exec"
+[INFO] 
+[INFO] --- frontend:1.15.1:install-node-and-npm (node) @ restaurante-pedidos ---
+[INFO] Node v22.19.0 is already installed.
+[INFO] 
+[INFO] --- frontend:1.15.1:npm (dependencias) @ restaurante-pedidos ---
+[INFO] Running 'npm ci --no-audit --no-fund' in D:\UNSA\Semestre10\Calidad de Software\lab\saborpedidos\producto\frontend
+[INFO] 
+[INFO] added 76 packages in 5s
+[INFO] 
+[INFO] --- frontend:1.15.1:npm (interfaz) @ restaurante-pedidos ---
+[INFO] Running 'npm run build' in D:\UNSA\Semestre10\Calidad de Software\lab\saborpedidos\producto\frontend
+[INFO] 
+[INFO] > saborpedidos-web@2.0.0 build
+[INFO] > tsc --noEmit && vite build
+[INFO] 
+[INFO] vite v6.4.6 building for production...
+[INFO] transforming...
+[INFO] ✓ 44 modules transformed.
+[INFO] rendering chunks...
+[INFO] computing gzip size...
+[INFO] ../target/classes/static/index.html                                                          0.58 kB │ gzip:  0.35 kB
+[INFO] ../target/classes/static/assets/bricolage-grotesque-vietnamese-wght-normal-BUzh504Q.woff2    8.61 kB
+[INFO] ../target/classes/static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2        11.14 kB
+[INFO] ../target/classes/static/assets/bricolage-grotesque-latin-ext-wght-normal-CcLUaPy7.woff2    18.67 kB
+[INFO] ../target/classes/static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2            30.09 kB
+[INFO] ../target/classes/static/assets/bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2        41.34 kB
+[INFO] ../target/classes/static/assets/index-Dl2hwTcZ.css                                          15.83 kB │ gzip:  4.36 kB
+[INFO] ../target/classes/static/assets/index-D_OZTHmh.js                                          209.36 kB │ gzip: 66.12 kB
+[INFO] ✓ built in 1.56s
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ restaurante-pedidos ---
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ restaurante-pedidos ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ restaurante-pedidos ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ restaurante-pedidos ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ restaurante-pedidos ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pe.edu.unsa.calidad.restaurante.web.EntradasMaliciosasIT
+20:22:40.133 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pe.edu.unsa.calidad.restaurante.web.EntradasMaliciosasIT]: EntradasMaliciosasIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:22:40.642 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pe.edu.unsa.calidad.restaurante.RestauranteApplication for test class pe.edu.unsa.calidad.restaurante.web.EntradasMaliciosasIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T20:22:42.072-05:00  INFO 3764 --- [restaurante-pedidos] [           main] p.e.u.c.r.web.EntradasMaliciosasIT       : Starting EntradasMaliciosasIT using Java 17.0.12 with PID 3764 (started by WIN11PRO in D:\UNSA\Semestre10\Calidad de Software\lab\saborpedidos\producto)
+2026-12-05T20:22:42.076-05:00  INFO 3764 --- [restaurante-pedidos] [           main] p.e.u.c.r.web.EntradasMaliciosasIT       : The following 1 profile is active: "test"
+2026-12-05T20:22:45.099-05:00  INFO 3764 --- [restaurante-pedidos] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T20:22:45.306-05:00  INFO 3764 --- [restaurante-pedidos] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 181 ms. Found 8 JPA repository interfaces.
+2026-12-05T20:22:47.687-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-05T20:22:47.726-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T20:22:47.727-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-05T20:22:47.935-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-05T20:22:47.938-05:00  INFO 3764 --- [restaurante-pedidos] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5810 ms
+2026-12-05T20:22:49.088-05:00  INFO 3764 --- [restaurante-pedidos] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T20:22:49.816-05:00  INFO 3764 --- [restaurante-pedidos] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:test-b38863aa-78f4-44e0-9a21-0449a11c3c4f user=SA
+2026-12-05T20:22:49.820-05:00  INFO 3764 --- [restaurante-pedidos] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T20:22:49.998-05:00  INFO 3764 --- [restaurante-pedidos] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:test-b38863aa-78f4-44e0-9a21-0449a11c3c4f (H2 2.2)
+2026-12-05T20:22:50.016-05:00  WARN 3764 --- [restaurante-pedidos] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-05T20:22:50.083-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-05T20:22:50.090-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.042s)
+2026-12-05T20:22:50.113-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-05T20:22:50.211-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-05T20:22:50.237-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - esquema"
+2026-12-05T20:22:50.341-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - salon"
+2026-12-05T20:22:50.431-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "PUBLIC", now at version v2 (execution time 00:00.134s)
+2026-12-05T20:22:50.695-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-05T20:22:50.881-05:00  INFO 3764 --- [restaurante-pedidos] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-05T20:22:50.997-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-05T20:22:51.921-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T20:22:54.940-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T20:22:55.005-05:00  INFO 3764 --- [restaurante-pedidos] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T20:22:56.077-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-05T20:22:58.079-05:00  INFO 3764 --- [restaurante-pedidos] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name proveedorAutenticacion
+2026-12-05T20:22:58.080-05:00  WARN 3764 --- [restaurante-pedidos] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2026-12-05T20:22:58.272-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-05T20:22:59.123-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-05T20:23:00.683-05:00  INFO 3764 --- [restaurante-pedidos] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 65233 (http) with context path '/'
+2026-12-05T20:23:00.714-05:00  INFO 3764 --- [restaurante-pedidos] [           main] p.e.u.c.r.web.EntradasMaliciosasIT       : Started EntradasMaliciosasIT in 19.498 seconds (process running for 22.998)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-05T20:23:02.868-05:00  INFO 3764 --- [restaurante-pedidos] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-05T20:23:02.868-05:00  INFO 3764 --- [restaurante-pedidos] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-05T20:23:02.872-05:00  INFO 3764 --- [restaurante-pedidos] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.80 s -- in pe.edu.unsa.calidad.restaurante.web.EntradasMaliciosasIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ restaurante-pedidos ---
+[INFO] Loading execution data file D:\UNSA\Semestre10\Calidad de Software\lab\saborpedidos\producto\target\jacoco.exec
+[INFO] Analyzed bundle 'Sistema Web de Gestion de Pedidos para Restaurantes' with 68 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  45.744 s
+[INFO] Finished at: 2026-12-05T20:23:07-05:00
+[INFO] ------------------------------------------------------------------------
+FIN_MALICIOSAS exit=0 

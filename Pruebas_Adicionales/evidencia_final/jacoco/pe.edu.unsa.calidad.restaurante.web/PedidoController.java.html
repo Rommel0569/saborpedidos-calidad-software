@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PedidoController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.web</a> &gt; <span class="el_source">PedidoController.java</span></div><h1>PedidoController.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.web;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import java.math.BigDecimal;
+import java.security.Principal;
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import pe.edu.unsa.calidad.restaurante.model.*;
+import pe.edu.unsa.calidad.restaurante.service.*;
+
+/** Procesos P01 a P03 y consulta de pedidos. Toda regla se valida en los servicios. */
+@RestController
+@RequestMapping(&quot;/api/pedidos&quot;)
+public class PedidoController {
+
+<span class="nc" id="L20">    public record ItemDto(@NotNull Long productoId, int cantidad, String nota) { }</span>
+
+<span class="nc" id="L22">    public record PedidoRequest(@NotNull Long mesaId, @NotNull List&lt;@Valid ItemDto&gt; items, String claveOperacion,</span>
+                                Boolean adicional) { }
+
+<span class="nc" id="L25">    public record EstadoRequest(@NotNull EstadoPedido estado) { }</span>
+
+<span class="nc" id="L27">    public record PagoRequest(@NotNull BigDecimal monto, FormaPago forma, String referencia) { }</span>
+
+<span class="nc" id="L29">    public record LineaDto(Long productoId, String producto, int cantidad, BigDecimal precioUnitario, BigDecimal subtotal,</span>
+                           String nota) { }
+
+<span class="nc" id="L32">    public record PedidoDto(Long id, Long mesaId, int mesaNumero, EstadoPedido estado, String estadoEtiqueta,</span>
+                            BigDecimal total, String mesero, LocalDateTime fechaCreacion, long minutos, List&lt;LineaDto&gt; items) {
+        static PedidoDto de(Pedido p) {
+<span class="nc" id="L35">            List&lt;LineaDto&gt; lineas = p.getDetalles().stream()</span>
+<span class="nc" id="L36">                    .map(d -&gt; new LineaDto(d.getProducto().getId(), d.getProducto().getNombre(), d.getCantidad(),</span>
+<span class="nc" id="L37">                            d.getPrecioUnitario(), d.getSubtotal(), d.getNota()))</span>
+<span class="nc" id="L38">                    .toList();</span>
+<span class="nc" id="L39">            return new PedidoDto(p.getId(), p.getMesa().getId(), p.getMesa().getNumero(), p.getEstado(),</span>
+<span class="nc" id="L40">                    p.getEstado().getEtiqueta(), p.getTotal(), p.getMesero().getUsername(), p.getFechaCreacion(),</span>
+<span class="nc" id="L41">                    Math.max(0, Duration.between(p.getFechaCreacion(), LocalDateTime.now()).toMinutes()), lineas);</span>
+        }
+    }
+
+<span class="nc" id="L45">    public record PagoDto(Long pagoId, BigDecimal total, BigDecimal cambio) { }</span>
+
+<span class="nc" id="L47">    public record HistorialDto(String desde, String hasta, String usuario, LocalDateTime fecha) {</span>
+        static HistorialDto de(HistorialEstado h) {
+<span class="nc bnc" id="L49" title="All 2 branches missed.">            return new HistorialDto(h.getDesde() == null ? null : h.getDesde().getEtiqueta(),</span>
+<span class="nc" id="L50">                    h.getHasta().getEtiqueta(), h.getUsuario(), h.getFecha());</span>
+        }
+    }
+
+    private final PedidoService pedidos;
+    private final PagoService pagos;
+    private final UsuarioService usuarios;
+
+<span class="nc" id="L58">    public PedidoController(PedidoService pedidos, PagoService pagos, UsuarioService usuarios) {</span>
+<span class="nc" id="L59">        this.pedidos = pedidos;</span>
+<span class="nc" id="L60">        this.pagos = pagos;</span>
+<span class="nc" id="L61">        this.usuarios = usuarios;</span>
+<span class="nc" id="L62">    }</span>
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public PedidoDto crear(@Valid @RequestBody PedidoRequest r, Principal principal) {
+<span class="nc" id="L67">        Usuario mesero = usuarios.porUsername(principal.getName());</span>
+<span class="nc" id="L68">        List&lt;PedidoService.ItemSolicitud&gt; items = r.items().stream()</span>
+<span class="nc" id="L69">                .map(i -&gt; new PedidoService.ItemSolicitud(i.productoId(), i.cantidad(), i.nota())).toList();</span>
+<span class="nc" id="L70">        return PedidoDto.de(pedidos.crear(r.mesaId(), items, r.claveOperacion(), mesero,</span>
+<span class="nc" id="L71">                Boolean.TRUE.equals(r.adicional())));</span>
+    }
+
+    /**
+     * RF-11. Con &quot;estados&quot; devuelve esa bandeja en orden de llegada; sin él, filtra por estado y mesa
+     * con los más recientes primero.
+     */
+    @GetMapping
+    public List&lt;PedidoDto&gt; buscar(@RequestParam(required = false) EstadoPedido estado,
+                                  @RequestParam(required = false) Long mesaId,
+                                  @RequestParam(required = false) List&lt;EstadoPedido&gt; estados) {
+<span class="nc bnc" id="L82" title="All 4 branches missed.">        List&lt;Pedido&gt; lista = estados != null &amp;&amp; !estados.isEmpty()</span>
+<span class="nc" id="L83">                ? pedidos.porEstados(estados) : pedidos.buscar(estado, mesaId);</span>
+<span class="nc" id="L84">        return lista.stream().map(PedidoDto::de).toList();</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+<span class="nc" id="L88">    public PedidoDto detalle(@PathVariable Long id) { return PedidoDto.de(pedidos.obtener(id)); }</span>
+
+    @PatchMapping(&quot;/{id}/estado&quot;)
+    public PedidoDto cambiarEstado(@PathVariable Long id, @Valid @RequestBody EstadoRequest r, Principal principal) {
+<span class="nc" id="L92">        return PedidoDto.de(pedidos.cambiarEstado(id, r.estado(), usuarios.porUsername(principal.getName())));</span>
+    }
+
+    @PostMapping(&quot;/{id}/pagos&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    public PagoDto cobrar(@PathVariable Long id, @Valid @RequestBody PagoRequest r, Principal principal) {
+<span class="nc" id="L98">        Pago pago = pagos.cobrar(id, r.monto(), usuarios.porUsername(principal.getName()), r.forma(), r.referencia());</span>
+<span class="nc" id="L99">        return new PagoDto(pago.getId(), pago.getTotal(), pago.getCambio());</span>
+    }
+
+    @GetMapping(&quot;/{id}/historial&quot;)
+    public List&lt;HistorialDto&gt; historial(@PathVariable Long id) {
+<span class="nc" id="L104">        pedidos.obtener(id);       // 404 si no existe</span>
+<span class="nc" id="L105">        return pedidos.historial(id).stream().map(HistorialDto::de).toList();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

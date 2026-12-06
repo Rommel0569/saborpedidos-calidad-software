@@ -1,0 +1,62 @@
+﻿python : Traceback (most recent call last):
+At D:\UNSA\Semestre10\Calidad de Software\lab\saborpedidos\Pruebas_Adicionales\fase2_selenium_junit.ps1:39 char:7
++       python "$e.py" 2>&1 | Out-File "evidencias\$e.txt" -Encoding ut ...
++       ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\UNSA\Semestre10\Calidad de Software\lab\saborpedidos\Pruebas_Adicionales\selenium_python\ej05_toggle.py", 
+line 16, in <module>
+    esperar(driver, "btn-activo-cocina1").click()   # vuelve al estado original
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\WIN11PRO\AppData\Local\Programs\Python\Python311\Lib\site-packages\selenium\webdriver\remote\webelement.py", 
+line 117, in click
+    self._execute(Command.CLICK_ELEMENT)
+  File 
+"C:\Users\WIN11PRO\AppData\Local\Programs\Python\Python311\Lib\site-packages\selenium\webdriver\remote\webelement.py", 
+line 532, in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\WIN11PRO\AppData\Local\Programs\Python\Python311\Lib\site-packages\selenium\webdriver\remote\webdriver.py", 
+line 569, in execute
+    self.error_handler.check_response(response)
+  File "C:\Users\WIN11PRO\AppData\Local\Programs\Python\Python311\Lib\site-packages\selenium\webdriver\remote\errorhand
+ler.py", line 234, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element <button 
+type="button" id="btn-activo-cocina1" class="boton chico claro">...</button> is not clickable at point (912, 589). 
+Other element would receive the click: <div class="aviso ok" role="status">...</div>
+  (Session info: MicrosoftEdge=158.0.4370.61); For documentation on this error, please visit: 
+https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff66f5e9365]
+	(No symbol) [0x7ff66f542cf4]
+	(No symbol) [0x7ff67003e64f]
+	(No symbol) [0x7ff66f326a50]
+	(No symbol) [0x7ff66f325059]
+	(No symbol) [0x7ff66f322fc9]
+	(No symbol) [0x7ff66f3225ab]
+	(No symbol) [0x7ff66f3175d8]
+	(No symbol) [0x7ff66f341c2a]
+	(No symbol) [0x7ff66f316e6d]
+	(No symbol) [0x7ff66f316d6a]
+	(No symbol) [0x7ff66f316e6d]
+	(No symbol) [0x7ff66f35f2d8]
+	(No symbol) [0x7ff66f3166ac]
+	(No symbol) [0x7ff66f31588a]
+	(No symbol) [0x7ff66f3164d3]
+	(No symbol) [0x7ff66f459aef]
+	(No symbol) [0x7ff66f4685c2]
+	(No symbol) [0x7ff66f681775]
+	(No symbol) [0x7ff66f687361]
+	(No symbol) [0x7ff66f54eb60]
+	(No symbol) [0x7ff66f549584]
+	(No symbol) [0x7ff66f5496aa]
+	(No symbol) [0x7ff66f53ae78]
+	(No symbol) [0x7ffa5907dda7]
+	(No symbol) [0x7ffa59d59c5c]
+
+exit=1

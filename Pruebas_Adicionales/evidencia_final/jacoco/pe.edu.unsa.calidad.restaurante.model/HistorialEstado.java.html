@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HistorialEstado.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.model</a> &gt; <span class="el_source">HistorialEstado.java</span></div><h1>HistorialEstado.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.model;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+/** Historial de transiciones de estado (RF-19). */
+@Entity
+@Table(name = &quot;historial_estados&quot;)
+public class HistorialEstado {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(nullable = false)
+    private Long pedidoId;
+    @Enumerated(EnumType.STRING) @Column(length = 20)
+    private EstadoPedido desde;
+    @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20)
+    private EstadoPedido hasta;
+    @Column(nullable = false, length = 40)
+    private String usuario;
+<span class="pc" id="L20">    @Column(nullable = false)</span>
+<span class="pc" id="L21">    private LocalDateTime fecha = LocalDateTime.now();</span>
+
+<span class="nc" id="L23">    protected HistorialEstado() { }</span>
+
+<span class="fc" id="L25">    public HistorialEstado(Long pedidoId, EstadoPedido desde, EstadoPedido hasta, String usuario) {</span>
+<span class="fc" id="L26">        this.pedidoId = pedidoId; this.desde = desde; this.hasta = hasta; this.usuario = usuario;</span>
+<span class="fc" id="L27">    }</span>
+
+<span class="nc" id="L29">    public Long getId() { return id; }</span>
+<span class="nc" id="L30">    public Long getPedidoId() { return pedidoId; }</span>
+<span class="nc" id="L31">    public EstadoPedido getDesde() { return desde; }</span>
+<span class="nc" id="L32">    public EstadoPedido getHasta() { return hasta; }</span>
+<span class="nc" id="L33">    public String getUsuario() { return usuario; }</span>
+<span class="nc" id="L34">    public LocalDateTime getFecha() { return fecha; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

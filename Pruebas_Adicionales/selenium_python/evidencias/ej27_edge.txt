@@ -1,0 +1,4 @@
+﻿EJ27 OMITIDO chrome: no esta instalado en este equipo
+EJ27 OK en brave: chrome 158.0.8127.108
+EJ27 OK en edge: MicrosoftEdge 158.0.4370.61
+exit=0

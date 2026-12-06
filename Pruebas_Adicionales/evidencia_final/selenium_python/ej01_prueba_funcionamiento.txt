@@ -1,0 +1,4 @@
+﻿Titulo de la pagina: Ingresar | SaborPedidos
+Campos del formulario: ['username', 'password']
+EJ1 OK: Selenium controla el navegador y el producto responde
+exit=0

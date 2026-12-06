@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SecurityConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.config</a> &gt; <span class="el_source">SecurityConfig.java</span></div><h1>SecurityConfig.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.config;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Set;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.LockedException;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfException;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import pe.edu.unsa.calidad.restaurante.repository.UsuarioRepository;
+
+/**
+ * RF-01, RF-02, RF-20, RNF-02: sesión con cookie y protección CSRF para la interfaz React, HTTP Basic para la API
+ * (JMeter y pruebas), y autorización por rol aplicada en el servidor. Los archivos de la interfaz son públicos;
+ * todos los datos se piden a /api y ahí se controla el acceso.
+ */
+@Configuration
+<span class="nc" id="L35">public class SecurityConfig {</span>
+
+<span class="nc" id="L37">    private static final Set&lt;String&gt; METODOS_SEGUROS = Set.of(&quot;GET&quot;, &quot;HEAD&quot;, &quot;OPTIONS&quot;, &quot;TRACE&quot;);</span>
+
+    @Bean
+<span class="nc" id="L40">    public PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }</span>
+
+    @Bean
+    public UserDetailsService userDetailsService(UsuarioRepository usuarios, IntentosLogin intentos) {
+<span class="nc" id="L44">        return username -&gt; usuarios.findByUsername(username)</span>
+<span class="nc" id="L45">                .map(u -&gt; User.withUsername(u.getUsername())</span>
+<span class="nc" id="L46">                        .password(u.getPasswordHash())</span>
+<span class="nc" id="L47">                        .roles(u.getRol().name())</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">                        .disabled(!u.isActivo())</span>
+<span class="nc" id="L49">                        .accountLocked(intentos.bloqueado(u.getUsername()))</span>
+<span class="nc" id="L50">                        .build())</span>
+<span class="nc" id="L51">                .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;Credenciales inválidas&quot;));</span>
+    }
+
+    /**
+     * Mejora G08: caché de verificación BCrypt (ver ProveedorAutenticacionConCache). Se puede desactivar con
+     * restaurante.seguridad.cache-autenticacion=false para medir &quot;antes/después&quot; con el mismo código.
+     */
+    @Bean
+    @ConditionalOnProperty(name = &quot;restaurante.seguridad.cache-autenticacion&quot;, havingValue = &quot;true&quot;, matchIfMissing = true)
+    public AuthenticationProvider proveedorAutenticacion(UserDetailsService uds, PasswordEncoder encoder) {
+<span class="nc" id="L61">        ProveedorAutenticacionConCache proveedor = new ProveedorAutenticacionConCache(300_000, 1_000);</span>
+<span class="nc" id="L62">        proveedor.setUserDetailsService(uds);</span>
+<span class="nc" id="L63">        proveedor.setPasswordEncoder(encoder);</span>
+<span class="nc" id="L64">        return proveedor;</span>
+    }
+
+    @Bean
+    public SecurityFilterChain filtros(HttpSecurity http, UsuarioRepository usuarios, IntentosLogin intentos)
+            throws Exception {
+<span class="nc" id="L70">        CsrfTokenRequestAttributeHandler manejadorCsrf = new CsrfTokenRequestAttributeHandler();</span>
+<span class="nc" id="L71">        http</span>
+<span class="nc" id="L72">            .csrf(csrf -&gt; csrf</span>
+<span class="nc" id="L73">                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())</span>
+<span class="nc" id="L74">                .csrfTokenRequestHandler(manejadorCsrf)</span>
+<span class="nc" id="L75">                .requireCsrfProtectionMatcher(SecurityConfig::exigeCsrf))</span>
+<span class="nc" id="L76">            .authorizeHttpRequests(a -&gt; a</span>
+<span class="nc" id="L77">                .requestMatchers(&quot;/api/auth/csrf&quot;, &quot;/api/auth/login&quot;).permitAll()</span>
+<span class="nc" id="L78">                .requestMatchers(&quot;/api/reportes/**&quot;, &quot;/api/usuarios/**&quot;, &quot;/api/auditoria/**&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="nc" id="L79">                .requestMatchers(HttpMethod.GET, &quot;/api/productos/todos&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="nc" id="L80">                .requestMatchers(HttpMethod.PATCH, &quot;/api/productos/*/agotado&quot;).hasAnyRole(&quot;COCINA&quot;, &quot;ADMIN&quot;)</span>
+<span class="nc" id="L81">                .requestMatchers(HttpMethod.POST, &quot;/api/mesas/*/cobro&quot;).hasRole(&quot;CAJERO&quot;)</span>
+<span class="nc" id="L82">                .requestMatchers(HttpMethod.POST, &quot;/api/productos/**&quot;, &quot;/api/categorias/**&quot;, &quot;/api/mesas/**&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="nc" id="L83">                .requestMatchers(HttpMethod.PUT, &quot;/api/productos/**&quot;, &quot;/api/categorias/**&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="nc" id="L84">                .requestMatchers(HttpMethod.PATCH, &quot;/api/productos/**&quot;, &quot;/api/categorias/**&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="nc" id="L85">                .requestMatchers(HttpMethod.POST, &quot;/api/pedidos&quot;).hasRole(&quot;MESERO&quot;)</span>
+<span class="nc" id="L86">                .requestMatchers(HttpMethod.POST, &quot;/api/pedidos/*/pagos&quot;).hasRole(&quot;CAJERO&quot;)</span>
+<span class="nc" id="L87">                .requestMatchers(&quot;/api/**&quot;).authenticated()</span>
+<span class="nc" id="L88">                .anyRequest().permitAll())</span>
+<span class="nc" id="L89">            .formLogin(f -&gt; f</span>
+<span class="nc" id="L90">                .loginPage(&quot;/login&quot;)</span>
+<span class="nc" id="L91">                .loginProcessingUrl(&quot;/api/auth/login&quot;)</span>
+<span class="nc" id="L92">                .successHandler((req, res, auth) -&gt; res.setStatus(HttpServletResponse.SC_NO_CONTENT))</span>
+<span class="nc" id="L93">                .failureHandler((req, res, error) -&gt; json(res, 401,</span>
+<span class="nc bnc" id="L94" title="All 4 branches missed.">                        error instanceof LockedException || intentos.bloqueado(req.getParameter(&quot;username&quot;))</span>
+<span class="nc" id="L95">                                ? &quot;Demasiados intentos fallidos. Espere unos minutos e intente otra vez&quot;</span>
+<span class="nc" id="L96">                                : &quot;Credenciales inválidas&quot;))</span>
+<span class="nc" id="L97">                .permitAll())</span>
+            // DEF-07: sin autenticar, la API responde SIEMPRE 401 (nunca redirige ni abre el diálogo del navegador)
+<span class="nc" id="L99">            .httpBasic(b -&gt; b.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))</span>
+<span class="nc" id="L100">            .logout(l -&gt; l</span>
+<span class="nc" id="L101">                .logoutUrl(&quot;/api/auth/logout&quot;)</span>
+<span class="nc" id="L102">                .invalidateHttpSession(true)</span>
+<span class="nc" id="L103">                .logoutSuccessHandler((req, res, auth) -&gt; res.setStatus(HttpServletResponse.SC_NO_CONTENT)))</span>
+<span class="nc" id="L104">            .exceptionHandling(e -&gt; e</span>
+<span class="nc" id="L105">                .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))</span>
+<span class="nc bnc" id="L106" title="All 2 branches missed.">                .accessDeniedHandler((req, res, error) -&gt; json(res, 403, error instanceof CsrfException</span>
+<span class="nc" id="L107">                        ? &quot;La sesión cambió. Vuelva a intentar&quot;</span>
+<span class="nc" id="L108">                        : &quot;Su rol no tiene permiso para realizar esta operación&quot;)))</span>
+<span class="nc" id="L109">            .headers(h -&gt; h.contentSecurityPolicy(c -&gt; c.policyDirectives(</span>
+                    &quot;default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; &quot;
+                            + &quot;object-src 'none'; frame-ancestors 'none'&quot;)))
+<span class="nc" id="L112">            .addFilterBefore(new RevalidacionSesionFilter(usuarios), AuthorizationFilter.class);</span>
+<span class="nc" id="L113">        return http.build();</span>
+    }
+
+    /**
+     * El token se exige en toda escritura hecha con una sesión, y al iniciarla. Con HTTP Basic no hay cookie que un
+     * tercero pueda aprovechar; sin sesión la petición es anónima y recibe 401.
+     */
+    private static boolean exigeCsrf(HttpServletRequest r) {
+<span class="nc bnc" id="L121" title="All 4 branches missed.">        if (METODOS_SEGUROS.contains(r.getMethod()) || esBasic(r)) {</span>
+<span class="nc" id="L122">            return false;</span>
+        }
+<span class="nc bnc" id="L124" title="All 4 branches missed.">        return r.getRequestedSessionId() != null || r.getRequestURI().endsWith(&quot;/api/auth/login&quot;);</span>
+    }
+
+    private static boolean esBasic(HttpServletRequest r) {
+<span class="nc" id="L128">        String cabecera = r.getHeader(&quot;Authorization&quot;);</span>
+<span class="nc bnc" id="L129" title="All 4 branches missed.">        return cabecera != null &amp;&amp; cabecera.regionMatches(true, 0, &quot;Basic &quot;, 0, 6);</span>
+    }
+
+    private static void json(HttpServletResponse res, int estado, String mensaje) throws IOException {
+<span class="nc" id="L133">        res.setStatus(estado);</span>
+<span class="nc" id="L134">        res.setContentType(&quot;application/json&quot;);</span>
+<span class="nc" id="L135">        res.setCharacterEncoding(StandardCharsets.UTF_8.name());</span>
+<span class="nc" id="L136">        res.getWriter().write(&quot;{\&quot;estado\&quot;:&quot; + estado + &quot;,\&quot;mensaje\&quot;:\&quot;&quot; + mensaje + &quot;\&quot;}&quot;);</span>
+<span class="nc" id="L137">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

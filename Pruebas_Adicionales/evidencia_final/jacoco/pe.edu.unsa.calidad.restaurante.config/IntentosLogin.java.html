@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>IntentosLogin.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.config</a> &gt; <span class="el_source">IntentosLogin.java</span></div><h1>IntentosLogin.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.config;
+
+import java.time.Clock;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.event.EventListener;
+import org.springframework.security.authentication.event.AuthenticationFailureBadCredentialsEvent;
+import org.springframework.security.authentication.event.AuthenticationSuccessEvent;
+import org.springframework.stereotype.Component;
+import pe.edu.unsa.calidad.restaurante.service.AuditoriaService;
+
+/**
+ * Bloqueo temporal tras varios intentos fallidos y auditoría de los accesos rechazados (RNF-13).
+ * El contador es por nombre de usuario, exista o no, para no revelar qué cuentas hay.
+ */
+@Component
+public class IntentosLogin {
+
+    static final int MAXIMO = 5;
+    static final long BLOQUEO_MS = 5 * 60_000L;
+    private static final int USUARIOS_VIGILADOS = 10_000;
+
+<span class="fc" id="L24">    private record Estado(int fallos, long ultimo) { }</span>
+
+<span class="fc" id="L26">    private final Map&lt;String, Estado&gt; estados = new ConcurrentHashMap&lt;&gt;();</span>
+    private final AuditoriaService auditoria;
+    private final Clock reloj;
+
+    @Autowired
+<span class="nc" id="L31">    public IntentosLogin(AuditoriaService auditoria) { this(auditoria, Clock.systemUTC()); }</span>
+
+<span class="fc" id="L33">    IntentosLogin(AuditoriaService auditoria, Clock reloj) {</span>
+<span class="fc" id="L34">        this.auditoria = auditoria;</span>
+<span class="fc" id="L35">        this.reloj = reloj;</span>
+<span class="fc" id="L36">    }</span>
+
+    public boolean bloqueado(String usuario) {
+<span class="fc" id="L39">        Estado e = estados.get(clave(usuario));</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">        if (e == null) {</span>
+<span class="fc" id="L41">            return false;</span>
+        }
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        if (reloj.millis() - e.ultimo() &gt;= BLOQUEO_MS) {</span>
+<span class="fc" id="L44">            estados.remove(clave(usuario));</span>
+<span class="fc" id="L45">            return false;</span>
+        }
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        return e.fallos() &gt;= MAXIMO;</span>
+    }
+
+    @EventListener
+    public void alFallar(AuthenticationFailureBadCredentialsEvent evento) {
+<span class="nc" id="L52">        fallo(String.valueOf(evento.getAuthentication().getName()));</span>
+<span class="nc" id="L53">    }</span>
+
+    @EventListener
+    public void alAcertar(AuthenticationSuccessEvent evento) {
+<span class="nc" id="L57">        estados.remove(clave(evento.getAuthentication().getName()));</span>
+<span class="nc" id="L58">    }</span>
+
+    void fallo(String usuario) {
+<span class="fc" id="L61">        long ahora = reloj.millis();</span>
+<span class="pc bpc" id="L62" title="1 of 2 branches missed.">        if (estados.size() &gt;= USUARIOS_VIGILADOS) {</span>
+<span class="nc bnc" id="L63" title="All 2 branches missed.">            estados.values().removeIf(e -&gt; ahora - e.ultimo() &gt;= BLOQUEO_MS);</span>
+        }
+<span class="fc" id="L65">        estados.merge(clave(usuario), new Estado(1, ahora), (previo, nuevo) -&gt;</span>
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">                ahora - previo.ultimo() &gt;= BLOQUEO_MS ? nuevo : new Estado(previo.fallos() + 1, ahora));</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        String nombre = usuario.isBlank() ? &quot;(vacío)&quot; : usuario.substring(0, Math.min(usuario.length(), 40));</span>
+<span class="fc" id="L68">        auditoria.registrar(nombre, &quot;ACCESO_RECHAZADO&quot;, &quot;Sesion&quot;, null, &quot;Credenciales inválidas&quot;);</span>
+<span class="fc" id="L69">    }</span>
+
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">    private static String clave(String usuario) { return usuario == null ? &quot;&quot; : usuario.trim().toLowerCase(); }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

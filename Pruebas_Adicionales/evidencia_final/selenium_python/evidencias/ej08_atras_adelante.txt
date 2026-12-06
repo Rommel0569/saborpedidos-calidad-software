@@ -1,0 +1,2 @@
+﻿EJ8 OK: atras y adelante conservan la sesion y las pantallas
+exit=0

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EstadoPedido.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.model</a> &gt; <span class="el_source">EstadoPedido.java</span></div><h1>EstadoPedido.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.model;
+
+/** Estados del pedido segun regla de negocio 6 (orden estricto). */
+<span class="fc" id="L4">public enum EstadoPedido {</span>
+<span class="fc" id="L5">    PENDIENTE(&quot;Pendiente&quot;), EN_PREPARACION(&quot;En preparación&quot;), LISTO(&quot;Listo&quot;),</span>
+<span class="fc" id="L6">    ENTREGADO(&quot;Entregado&quot;), CERRADO(&quot;Pagado y cerrado&quot;),</span>
+    /** CC-01 (RF-25): pedido anulado por el mesero antes de que cocina lo inicie. */
+<span class="fc" id="L8">    ANULADO(&quot;Anulado&quot;);</span>
+
+    /** Pedidos que mantienen ocupada su mesa: todavía no se cobraron ni se anularon. */
+<span class="fc" id="L11">    public static final java.util.List&lt;EstadoPedido&gt; ABIERTOS =</span>
+<span class="fc" id="L12">            java.util.List.of(PENDIENTE, EN_PREPARACION, LISTO, ENTREGADO);</span>
+
+    private final String etiqueta;
+
+<span class="fc" id="L16">    EstadoPedido(String etiqueta) { this.etiqueta = etiqueta; }</span>
+
+<span class="nc" id="L18">    public String getEtiqueta() { return etiqueta; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

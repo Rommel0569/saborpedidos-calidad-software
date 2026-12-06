@@ -1,0 +1,11 @@
+﻿python : Unable to configure the Chrome sandbox: setup.exe exited with exit code: 78
+At D:\UNSA\Semestre10\Calidad de Software\lab\saborpedidos\Pruebas_Adicionales\fase2_selenium_junit.ps1:39 char:7
++       python "$e.py" 2>&1 | Out-File "evidencias\$e.txt" -Encoding ut ...
++       ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unable to confi...h exit code: 78:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+EJ27 OK en chrome: chrome 158.0.8127.107
+EJ27 OK en brave: chrome 158.0.8127.108
+EJ27 OK en edge: MicrosoftEdge 158.0.4370.61
+exit=0

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CatalogoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema Web de Gestion de Pedidos para Restaurantes</a> &gt; <a href="index.source.html" class="el_package">pe.edu.unsa.calidad.restaurante.service</a> &gt; <span class="el_source">CatalogoService.java</span></div><h1>CatalogoService.java</h1><pre class="source lang-java linenums">package pe.edu.unsa.calidad.restaurante.service;
+
+import java.math.BigDecimal;
+import java.util.Comparator;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import pe.edu.unsa.calidad.restaurante.domain.ReglaNegocioException;
+import pe.edu.unsa.calidad.restaurante.model.Categoria;
+import pe.edu.unsa.calidad.restaurante.model.Mesa;
+import pe.edu.unsa.calidad.restaurante.model.Producto;
+import pe.edu.unsa.calidad.restaurante.repository.CategoriaRepository;
+import pe.edu.unsa.calidad.restaurante.repository.MesaRepository;
+import pe.edu.unsa.calidad.restaurante.repository.ProductoRepository;
+
+/** RF-04, RF-05, RF-06, RF-07, RF-23: gestión y consulta de menú, categorías y mesas. */
+@Service
+public class CatalogoService {
+
+<span class="fc" id="L20">    private static final BigDecimal PRECIO_MAXIMO = new BigDecimal(&quot;99999.99&quot;);</span>
+
+    private final ProductoRepository productos;
+    private final MesaRepository mesas;
+    private final CategoriaRepository categorias;
+    private final AuditoriaService auditoria;
+
+    public CatalogoService(ProductoRepository productos, MesaRepository mesas, CategoriaRepository categorias,
+<span class="fc" id="L28">                           AuditoriaService auditoria) {</span>
+<span class="fc" id="L29">        this.productos = productos;</span>
+<span class="fc" id="L30">        this.mesas = mesas;</span>
+<span class="fc" id="L31">        this.categorias = categorias;</span>
+<span class="fc" id="L32">        this.auditoria = auditoria;</span>
+<span class="fc" id="L33">    }</span>
+
+    // ------------------------------------------------------------------ productos
+
+    @Transactional
+    public Producto crearProducto(String nombre, BigDecimal precio, String categoria, String actor) {
+<span class="fc" id="L39">        String limpio = validarNombreProducto(nombre);</span>
+<span class="fc" id="L40">        validarPrecio(precio);</span>
+<span class="fc" id="L41">        Categoria c = categoriaUtilizable(categoria);</span>
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">        if (productos.existsByNombreIgnoreCase(limpio)) {</span>
+<span class="nc" id="L43">            throw ReglaNegocioException.conflicto(&quot;Ya existe un producto con ese nombre&quot;);</span>
+        }
+<span class="fc" id="L45">        Producto p = productos.save(new Producto(limpio, precio, c.getNombre()));</span>
+<span class="fc" id="L46">        auditoria.registrar(actor, &quot;PRODUCTO_CREADO&quot;, &quot;Producto&quot;, p.getId(), &quot;OK&quot;);</span>
+<span class="fc" id="L47">        return p;</span>
+    }
+
+    /** RF-04: edición. Los pedidos ya registrados conservan su precio histórico (regla 10). */
+    @Transactional
+    public Producto modificarProducto(Long id, String nombre, BigDecimal precio, String categoria, String actor) {
+<span class="fc" id="L53">        Producto p = producto(id);</span>
+<span class="fc" id="L54">        String limpio = validarNombreProducto(nombre);</span>
+<span class="fc" id="L55">        validarPrecio(precio);</span>
+        // un producto puede conservar su categoría aunque esta se haya desactivado, pero no mudarse a una inactiva
+<span class="pc bpc" id="L57" title="1 of 4 branches missed.">        boolean mismaCategoria = categoria != null &amp;&amp; p.getCategoria().equalsIgnoreCase(categoria.trim());</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        Categoria c = mismaCategoria ? categoriaExistente(categoria) : categoriaUtilizable(categoria);</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">        if (productos.existsByNombreIgnoreCaseAndIdNot(limpio, id)) {</span>
+<span class="fc" id="L60">            throw ReglaNegocioException.conflicto(&quot;Ya existe un producto con ese nombre&quot;);</span>
+        }
+<span class="fc" id="L62">        String antes = p.getPrecio().toPlainString();</span>
+<span class="fc" id="L63">        p.setNombre(limpio);</span>
+<span class="fc" id="L64">        p.setPrecio(precio);</span>
+<span class="fc" id="L65">        p.setCategoria(c.getNombre());</span>
+<span class="fc" id="L66">        auditoria.registrar(actor, &quot;PRODUCTO_MODIFICADO&quot;, &quot;Producto&quot;, id,</span>
+<span class="fc" id="L67">                &quot;precio &quot; + antes + &quot; -&gt; &quot; + precio.toPlainString());</span>
+<span class="fc" id="L68">        return productos.save(p);</span>
+    }
+
+    @Transactional
+    public Producto cambiarActivo(Long id, boolean activo, String actor) {
+<span class="fc" id="L73">        Producto p = producto(id);</span>
+<span class="fc" id="L74">        p.setActivo(activo);</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        auditoria.registrar(actor, activo ? &quot;PRODUCTO_ACTIVADO&quot; : &quot;PRODUCTO_DESACTIVADO&quot;, &quot;Producto&quot;, id, &quot;OK&quot;);</span>
+<span class="fc" id="L76">        return productos.save(p);</span>
+    }
+
+    /** Cocina avisa que un plato se acabó, o que vuelve a estar disponible. */
+    @Transactional
+    public Producto cambiarAgotado(Long id, boolean agotado, String actor) {
+<span class="fc" id="L82">        Producto p = producto(id);</span>
+<span class="fc" id="L83">        p.setAgotado(agotado);</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">        auditoria.registrar(actor, agotado ? &quot;PRODUCTO_AGOTADO&quot; : &quot;PRODUCTO_DISPONIBLE&quot;, &quot;Producto&quot;, id, &quot;OK&quot;);</span>
+<span class="fc" id="L85">        return productos.save(p);</span>
+    }
+
+    @Transactional(readOnly = true)
+<span class="fc" id="L89">    public List&lt;Producto&gt; menuActivo() { return productos.menuDisponible(); }</span>
+
+    @Transactional(readOnly = true)
+<span class="fc" id="L92">    public List&lt;Producto&gt; menuCompleto() { return productos.findAllByOrderByCategoriaAscNombreAsc(); }</span>
+
+    private Producto producto(Long id) {
+<span class="fc" id="L95">        return productos.findById(id)</span>
+<span class="fc" id="L96">                .orElseThrow(() -&gt; ReglaNegocioException.noEncontrada(&quot;El producto no existe&quot;));</span>
+    }
+
+    private static String validarNombreProducto(String nombre) {
+<span class="pc bpc" id="L100" title="1 of 4 branches missed.">        if (nombre == null || nombre.isBlank()) {</span>
+<span class="fc" id="L101">            throw ReglaNegocioException.invalida(&quot;El nombre del producto es obligatorio&quot;);</span>
+        }
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">        if (nombre.trim().length() &gt; 80) {</span>
+<span class="nc" id="L104">            throw ReglaNegocioException.invalida(&quot;El nombre admite como máximo 80 caracteres&quot;);</span>
+        }
+<span class="fc" id="L106">        return nombre.trim();</span>
+    }
+
+    private static void validarPrecio(BigDecimal precio) {
+<span class="fc bfc" id="L110" title="All 4 branches covered.">        if (precio == null || precio.signum() &lt;= 0) {</span>
+<span class="fc" id="L111">            throw ReglaNegocioException.invalida(&quot;El precio debe ser mayor que cero&quot;);</span>
+        }
+<span class="pc bpc" id="L113" title="1 of 4 branches missed.">        if (precio.stripTrailingZeros().scale() &gt; 2 || precio.compareTo(PRECIO_MAXIMO) &gt; 0) {</span>
+<span class="fc" id="L114">            throw ReglaNegocioException.invalida(&quot;El precio admite hasta 2 decimales y como máximo 99999.99&quot;);</span>
+        }
+<span class="fc" id="L116">    }</span>
+
+    // ------------------------------------------------------------------ categorías
+
+    @Transactional(readOnly = true)
+<span class="nc" id="L121">    public List&lt;Categoria&gt; categorias() { return categorias.findAllByOrderByNombreAsc(); }</span>
+
+    @Transactional
+    public Categoria crearCategoria(String nombre, String actor) {
+<span class="fc" id="L125">        String limpio = validarNombreCategoria(nombre);</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">        if (categorias.findByNombreIgnoreCase(limpio).isPresent()) {</span>
+<span class="fc" id="L127">            throw ReglaNegocioException.conflicto(&quot;Ya existe la categoría &quot; + limpio);</span>
+        }
+<span class="fc" id="L129">        Categoria c = categorias.save(new Categoria(limpio));</span>
+<span class="fc" id="L130">        auditoria.registrar(actor, &quot;CATEGORIA_CREADA&quot;, &quot;Categoria&quot;, c.getId(), &quot;OK&quot;);</span>
+<span class="fc" id="L131">        return c;</span>
+    }
+
+    @Transactional
+    public Categoria renombrarCategoria(Long id, String nombre, String actor) {
+<span class="fc" id="L136">        Categoria c = categoria(id);</span>
+<span class="fc" id="L137">        String limpio = validarNombreCategoria(nombre);</span>
+<span class="pc bnc" id="L138" title="All 2 branches missed.">        categorias.findByNombreIgnoreCase(limpio).filter(otra -&gt; !id.equals(otra.getId())).ifPresent(otra -&gt; {</span>
+<span class="nc" id="L139">            throw ReglaNegocioException.conflicto(&quot;Ya existe la categoría &quot; + limpio);</span>
+        });
+<span class="fc" id="L141">        String antes = c.getNombre();</span>
+<span class="fc" id="L142">        c.setNombre(limpio);           // la base de datos propaga el cambio a los productos</span>
+<span class="fc" id="L143">        auditoria.registrar(actor, &quot;CATEGORIA_MODIFICADA&quot;, &quot;Categoria&quot;, id, antes + &quot; -&gt; &quot; + limpio);</span>
+<span class="fc" id="L144">        return categorias.save(c);</span>
+    }
+
+    @Transactional
+    public Categoria cambiarCategoriaActiva(Long id, boolean activa, String actor) {
+<span class="fc" id="L149">        Categoria c = categoria(id);</span>
+<span class="fc" id="L150">        c.setActiva(activa);</span>
+<span class="pc bpc" id="L151" title="1 of 2 branches missed.">        auditoria.registrar(actor, activa ? &quot;CATEGORIA_ACTIVADA&quot; : &quot;CATEGORIA_DESACTIVADA&quot;, &quot;Categoria&quot;, id, &quot;OK&quot;);</span>
+<span class="fc" id="L152">        return categorias.save(c);</span>
+    }
+
+    private Categoria categoria(Long id) {
+<span class="fc" id="L156">        return categorias.findById(id)</span>
+<span class="fc" id="L157">                .orElseThrow(() -&gt; ReglaNegocioException.noEncontrada(&quot;La categoría no existe&quot;));</span>
+    }
+
+    private Categoria categoriaExistente(String nombre) {
+<span class="fc" id="L161">        String limpio = validarNombreCategoria(nombre);</span>
+<span class="fc" id="L162">        return categorias.findByNombreIgnoreCase(limpio)</span>
+<span class="fc" id="L163">                .orElseThrow(() -&gt; ReglaNegocioException.invalida(&quot;La categoría &quot; + limpio + &quot; no existe&quot;));</span>
+    }
+
+    private Categoria categoriaUtilizable(String nombre) {
+<span class="fc" id="L167">        Categoria c = categoriaExistente(nombre);</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">        if (!c.isActiva()) {</span>
+<span class="fc" id="L169">            throw ReglaNegocioException.invalida(&quot;La categoría &quot; + c.getNombre() + &quot; está inactiva&quot;);</span>
+        }
+<span class="fc" id="L171">        return c;</span>
+    }
+
+    private static String validarNombreCategoria(String nombre) {
+<span class="pc bpc" id="L175" title="1 of 4 branches missed.">        if (nombre == null || nombre.isBlank()) {</span>
+<span class="fc" id="L176">            throw ReglaNegocioException.invalida(&quot;La categoría es obligatoria&quot;);</span>
+        }
+<span class="pc bpc" id="L178" title="1 of 2 branches missed.">        if (nombre.trim().length() &gt; 40) {</span>
+<span class="nc" id="L179">            throw ReglaNegocioException.invalida(&quot;La categoría admite como máximo 40 caracteres&quot;);</span>
+        }
+<span class="fc" id="L181">        return nombre.trim();</span>
+    }
+
+    // ------------------------------------------------------------------ mesas
+
+    @Transactional
+    public Mesa crearMesa(int numero, String actor) {
+<span class="fc bfc" id="L188" title="All 2 branches covered.">        if (numero &lt;= 0) {</span>
+<span class="fc" id="L189">            throw ReglaNegocioException.invalida(&quot;El número de mesa debe ser positivo&quot;);</span>
+        }
+<span class="fc bfc" id="L191" title="All 4 branches covered.">        if (mesas.findAll().stream().anyMatch(m -&gt; m.getNumero() == numero)) {</span>
+<span class="fc" id="L192">            throw ReglaNegocioException.conflicto(&quot;Ya existe la mesa &quot; + numero);</span>
+        }
+<span class="fc" id="L194">        Mesa m = mesas.save(new Mesa(numero));</span>
+<span class="fc" id="L195">        auditoria.registrar(actor, &quot;MESA_CREADA&quot;, &quot;Mesa&quot;, m.getId(), &quot;OK&quot;);</span>
+<span class="fc" id="L196">        return m;</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;Mesa&gt; mesas() {
+<span class="fc" id="L201">        return mesas.findAll().stream().sorted(Comparator.comparingInt(Mesa::getNumero)).toList();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
